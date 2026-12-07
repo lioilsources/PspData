@@ -259,7 +259,7 @@ func guardData(s string) string {
 
 func llmExport(args []string) error {
 	fs := flag.NewFlagSet("llm export", flag.ContinueOnError)
-	kind := fs.String("kind", "extract", "extract|judge")
+	kind := fs.String("kind", "extract", "extract|judge|struct|paraphrase")
 	obd := fs.String("obdobi", "2021ps,2025ps", "periods")
 	since := fs.String("since", "", "only units on or after this date")
 	out := fs.String("out", "", "output JSONL")
@@ -267,6 +267,7 @@ func llmExport(args []string) error {
 	seed := fs.Int64("seed", 36, "sample seed")
 	withPrint := fs.Bool("with-print", false, "only units linked to a print")
 	keys := fs.String("keys", "", "only units listed in this file (one utterance per line)")
+	qaFile := fs.String("qa", "", "struct/paraphrase: PSP-QA statements file instead of the database")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -275,8 +276,8 @@ func llmExport(args []string) error {
 	}
 	switch *kind {
 	case "extract", "judge":
-	case "struct":
-		return exportStruct(*out)
+	case "struct", "paraphrase":
+		return exportStruct(*kind, *out, *qaFile)
 	default:
 		return fmt.Errorf("kind %q not supported", *kind)
 	}
