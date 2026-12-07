@@ -7,6 +7,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"log/slog"
 	"net"
 	"net/http"
@@ -25,6 +26,7 @@ import (
 	"pspdata/internal/retrieval"
 	"pspdata/internal/tab"
 	"pspdata/llm_prompts"
+	"pspdata/web"
 )
 
 func init() {
@@ -135,17 +137,22 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /v1/prints/changes", s.printChanges)
 	mux.HandleFunc("GET /v1/metrics/weekly", s.weekly)
 	mux.HandleFunc("GET /v1/status", s.status)
+	mux.HandleFunc("GET /v1/clubs", s.clubs)
+	mux.HandleFunc("GET /v1/methodology", s.methodology)
 	mux.HandleFunc("GET /d/vote/{id}", s.page("vote"))
 	mux.HandleFunc("GET /d/print/{id}", s.page("print"))
 	mux.HandleFunc("GET /d/speech/{id}", s.page("speech"))
 	mux.HandleFunc("GET /d/person/{id}", s.page("person"))
 	mux.HandleFunc("GET /d/meeting/{org}/{schuze}", s.page("meeting"))
+	mux.Handle("GET /", spa())
 	return s.middleware(mux)
 }
 
 func (s *server) middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/healthz" && !s.limiter.allow(clientIP(r)) {
+		// the limit applies to the API and evidence pages, not to the site's own assets
+		limited := strings.HasPrefix(r.URL.Path, "/v1/") || strings.HasPrefix(r.URL.Path, "/d/")
+		if limited && !s.limiter.allow(clientIP(r)) {
 			w.Header().Set("Retry-After", "1")
 			writeErr(w, http.StatusTooManyRequests, "rate_limited")
 			return
@@ -154,7 +161,7 @@ func (s *server) middleware(next http.Handler) http.Handler {
 		if strings.HasPrefix(r.URL.Path, "/d/") {
 			w.Header().Set("Cache-Control", "public, max-age=86400")
 		} else {
-			w.Header().Set("Cache-Control", "public, max-age=300")
+			w.Header().Set("Cache-Control", "public, max-age=60")
 		}
 		s.mu.Lock()
 		defer s.mu.Unlock()
@@ -792,4 +799,64 @@ func (s *server) page(kind string) http.HandlerFunc {
 		}
 		w.Write([]byte(buf.String()))
 	}
+}
+
+func (s *server) clubs(w http.ResponseWriter, r *http.Request) {
+	rows, err := s.db.Query(`SELECT DISTINCT k.id_klub, o.zkratka, k.id_obdobi FROM psp.x_klub k JOIN psp.organy o ON o.id_organ = k.id_klub
+		WHERE k.id_obdobi IN (173,174) ORDER BY k.id_obdobi DESC, k.id_klub`)
+	if err != nil {
+		writeErr(w, 500, "query_failed")
+		return
+	}
+	defer rows.Close()
+	var list []map[string]any
+	for rows.Next() {
+		var id int64
+		var z string
+		var org int
+		rows.Scan(&id, &z, &org)
+		list = append(list, map[string]any{"id_klub": id, "zkratka": z, "obdobi": pspurl.PeriodByOrg[org]})
+	}
+	writeJSONResp(w, 200, map[string]any{"clubs": list})
+}
+
+// methodology returns the measured numbers the /metodika page shows.
+func (s *server) methodology(w http.ResponseWriter, r *http.Request) {
+	out := map[string]any{}
+	for key, file := range map[string]string{"uc34": "uc34_eval.json", "uc36": "uc36_eval.json", "uc38": "uc38_eval.json",
+		"uc38_chain": "uc38_eval_chain.json", "gates": "publication_gates.json"} {
+		var v map[string]any
+		if readJSON(P("recon", file), &v) == nil {
+			delete(v, "failures")
+			delete(v, "failures_sample")
+			out[key] = v
+		}
+	}
+	writeJSONResp(w, 200, out)
+}
+
+// spa serves the embedded web site; unknown paths get index.html (client-side routing).
+func spa() http.Handler {
+	sub, _ := fs.Sub(web.Build, "build/site")
+	files := http.FileServer(http.FS(sub))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		p := strings.TrimPrefix(r.URL.Path, "/")
+		if p != "" {
+			if st, err := fs.Stat(sub, p); err == nil && !st.IsDir() {
+				if strings.HasPrefix(p, "_app/immutable/") {
+					w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+				}
+				files.ServeHTTP(w, r)
+				return
+			}
+		}
+		b, err := fs.ReadFile(sub, "index.html")
+		if err != nil {
+			http.Error(w, "web not built (cd web && npm run build)", 503)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-cache")
+		w.Write(b)
+	})
 }
