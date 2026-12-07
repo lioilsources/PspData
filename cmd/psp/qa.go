@@ -65,6 +65,8 @@ func runQA(args []string) error {
 		return qaEval(args[1:])
 	case "natural":
 		return qaNatural()
+	case "bench":
+		return qaBench(args[1:])
 	}
 	return fmt.Errorf("unknown qa subcommand %q", args[0])
 }
