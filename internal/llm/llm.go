@@ -302,7 +302,8 @@ func runItem(ctx context.Context, c *Client, it Item, system string) Output {
 	}
 	o, err := c.Chat(ctx, system, it.User, maxTok, nil)
 	if err == nil {
-		if _, ok := ExtractJSON(o.Content); !ok {
+		// a cut-off answer would be cut off again; the importer salvages it
+		if _, ok := ExtractJSON(o.Content); !ok && o.FinishReason != "length" {
 			o2, err2 := c.Chat(ctx, system, it.User, maxTok, []message{{"assistant", o.Content}, {"user", "Odpověď nebyla platný JSON objekt. Vrať pouze jeden platný JSON objekt podle zadání."}})
 			if err2 == nil {
 				o2.PromptTokens += o.PromptTokens
@@ -317,4 +318,70 @@ func runItem(ctx context.Context, c *Client, it Item, system string) Output {
 		o.Error = err.Error()
 	}
 	return o
+}
+
+// Salvage repairs an answer cut off by max_tokens: it keeps every array element and
+// top-level member completed before the cut and closes the open brackets. It returns
+// false when nothing usable remains.
+func Salvage(s string) (json.RawMessage, bool) {
+	if i := strings.Index(s, "{"); i >= 0 {
+		s = s[i:]
+	} else {
+		return nil, false
+	}
+	var stack []byte
+	inStr, esc := false, false
+	lastCut, lastStack := -1, []byte(nil)
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if inStr {
+			switch {
+			case esc:
+				esc = false
+			case c == '\\':
+				esc = true
+			case c == '"':
+				inStr = false
+			}
+			continue
+		}
+		switch c {
+		case '"':
+			inStr = true
+		case '{', '[':
+			stack = append(stack, c)
+		case '}', ']':
+			if len(stack) == 0 {
+				return nil, false
+			}
+			stack = stack[:len(stack)-1]
+			if len(stack) == 0 {
+				return json.RawMessage(s[:i+1]), true
+			}
+			if stack[len(stack)-1] == '[' || len(stack) == 1 {
+				lastCut, lastStack = i+1, append([]byte(nil), stack...)
+			}
+		case ',':
+			// cut only between array elements or top-level members: no half objects
+			if stack[len(stack)-1] == '[' || len(stack) == 1 {
+				lastCut, lastStack = i, append([]byte(nil), stack...)
+			}
+		}
+	}
+	if lastCut < 0 {
+		return nil, false
+	}
+	out := strings.TrimRight(s[:lastCut], " \n\t,")
+	for i := len(lastStack) - 1; i >= 0; i-- {
+		if lastStack[i] == '{' {
+			out += "}"
+		} else {
+			out += "]"
+		}
+	}
+	var obj map[string]any
+	if json.Unmarshal([]byte(out), &obj) != nil {
+		return nil, false
+	}
+	return json.RawMessage(out), true
 }

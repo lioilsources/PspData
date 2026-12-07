@@ -56,3 +56,21 @@ func TestRunResumesAndRetries(t *testing.T) {
 		t.Fatalf("calls %d", calls)
 	}
 }
+
+func TestSalvage(t *testing.T) {
+	cut := `{"stance": {"label": "for", "quote": "a", "confidence": 0.9}, "statements": [{"quote": "q1", "claim": "c1"}, {"quote": "q2", "cla`
+	raw, ok := Salvage(cut)
+	if !ok {
+		t.Fatal("not salvaged")
+	}
+	var v struct {
+		Stance     map[string]any   `json:"stance"`
+		Statements []map[string]any `json:"statements"`
+	}
+	if err := json.Unmarshal(raw, &v); err != nil || len(v.Statements) != 1 || v.Stance["label"] != "for" {
+		t.Fatalf("%s %v", raw, err)
+	}
+	if _, ok := Salvage(`{"stance": {"lab`); ok {
+		t.Fatal("salvaged nothing usable")
+	}
+}

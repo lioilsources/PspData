@@ -28,7 +28,7 @@ func init() {
 	register("llm", "llm export --kind extract|judge|struct|paraphrase … | run --in F --out G | import G --in F", runLLM)
 }
 
-const chunkMax = 5000
+const chunkMax = 3500 // with extract-v1 and 1200 answer tokens this fits a 4096-token context
 
 // segment maps a part of a chunk back to a speech.
 type segment struct {
@@ -328,7 +328,7 @@ func llmExport(args []string) error {
 	defer f.Close()
 	w := bufio.NewWriter(f)
 	n := 0
-	prompt, maxTok := "extract-v1", 900
+	prompt, maxTok := "extract-v1", 1200
 	if *kind == "judge" {
 		prompt, maxTok = "judge-v1", 400
 	}
@@ -566,6 +566,11 @@ func importExtract(items map[string]llm.Item, outs []llm.Output, prompt string) 
 			continue
 		}
 		raw, ok := llm.ExtractJSON(o.Content)
+		if !ok && o.FinishReason == "length" {
+			if raw, ok = llm.Salvage(o.Content); ok {
+				st["salvaged_truncated"]++
+			}
+		}
 		var a extractAnswer
 		if !ok || json.Unmarshal(raw, &a) != nil || !stanceLabels[a.Stance.Label] {
 			st["invalid_json"]++
