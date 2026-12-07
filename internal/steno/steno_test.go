@@ -67,3 +67,26 @@ func TestParse2025Links(t *testing.T) {
 		}
 	}
 }
+
+func TestParse2006TableLayout(t *testing.T) {
+	raw, err := os.ReadFile("testdata/s050003_2006ps.htm")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := ParsePart(raw)
+	if p.Chars == 0 || len(p.Speeches) < 4 {
+		t.Fatalf("chars %d, speeches %d", p.Chars, len(p.Speeches))
+	}
+	var anames []int
+	for _, s := range p.Speeches {
+		if s.Aname > 0 {
+			anames = append(anames, s.Aname)
+		}
+	}
+	if len(anames) < 4 || anames[0] != 1 {
+		t.Fatalf("anames %v", anames)
+	}
+	if p.Speeches[1].Label != "Poslanec Ladislav Šustr:" && !strings.HasPrefix(p.Speeches[1].Label, "Poslanec Ladislav Šustr") {
+		t.Logf("labels: %q %q", p.Speeches[0].Label, p.Speeches[1].Label)
+	}
+}

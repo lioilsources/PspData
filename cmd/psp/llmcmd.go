@@ -540,7 +540,7 @@ func llmImport(args []string) error {
 		return importExtract(items, outs, prompt)
 	case strings.HasPrefix(prompt, "judge-"):
 		return importJudge(items, outs, prompt)
-	case strings.HasPrefix(prompt, "struct-"):
+	case strings.HasPrefix(prompt, "struct-"), strings.HasPrefix(prompt, "paraphrase-"):
 		return importStruct(items, outs, prompt)
 	}
 	return fmt.Errorf("no importer for prompt %q", prompt)

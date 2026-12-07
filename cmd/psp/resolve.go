@@ -319,7 +319,19 @@ func labelHasSurname(label, folded string) bool {
 		}
 	}
 	// multi-word surnames
-	return strings.Contains(" "+strings.Join(norm.Words(norm.Fold(strings.ToLower(label))), " ")+" ", " "+folded+" ")
+	lab := " " + strings.Join(norm.Words(norm.Fold(strings.ToLower(label))), " ") + " "
+	if strings.Contains(lab, " "+folded+" ") {
+		return true
+	}
+	// a double surname in osoby ("pokorna jermanova") vs. one part of it in older headers
+	if parts := strings.Fields(folded); len(parts) > 1 {
+		for _, w := range parts {
+			if len([]rune(w)) >= 4 && strings.Contains(lab, " "+w+" ") {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // alignSeq aligns a (speeches) to b (rec rows) by Needleman–Wunsch with matches only on

@@ -80,3 +80,12 @@ func TestPickBySurname(t *testing.T) {
 		t.Fatalf("got %d", k)
 	}
 }
+
+func TestLabelDoubleSurname(t *testing.T) {
+	if !labelHasSurname("Místopředsedkyně PSP Jaroslava Jermanová", "pokorna jermanova") {
+		t.Fatal("one part of a double surname must match")
+	}
+	if labelHasSurname("Poslanec Jan Novák", "pokorna jermanova") {
+		t.Fatal("unrelated label matched")
+	}
+}
