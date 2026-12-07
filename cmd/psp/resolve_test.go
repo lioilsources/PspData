@@ -43,3 +43,21 @@ func TestRole(t *testing.T) {
 		t.Error("druh not applied")
 	}
 }
+
+func TestVoteLabel(t *testing.T) {
+	cases := []struct{ stance, vote, want string }{
+		{"for", "A", "match"}, {"against", "B", "match"}, {"against", "N", "match"},
+		{"for", "N", "differ"}, {"against", "A", "differ"},
+		{"for", "C", "abstained"}, {"against", "K", "abstained"},
+		{"for", "@", "not_voted"}, {"for", "M", "not_voted"}, {"for", "F", "not_voted"},
+		{"conditional", "A", "unclear"},
+	}
+	for _, c := range cases {
+		if got := voteLabel(c.stance, c.vote); got != c.want {
+			t.Errorf("%s/%s = %s", c.stance, c.vote, got)
+		}
+	}
+	if isoWeek("2026-01-01") != "2026-W01" || isoWeek("2025-12-29") != "2026-W01" {
+		t.Error(isoWeek("2025-12-29"))
+	}
+}
