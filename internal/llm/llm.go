@@ -48,12 +48,16 @@ type Client struct {
 	HTTP            *http.Client
 	// ThinkingOff sends chat_template_kwargs.enable_thinking=false (Qwen3 reasoning models).
 	ThinkingOff bool
+	// JSONMode sends response_format json_object. Off by default: with vLLM guided decoding
+	// Qwen3-30B-A3B answered every extract-v1 item with empty statements (pilot, 2026-12-07).
+	JSONMode bool
 }
 
 // NewFromEnv reads PSP_LLM_URL, PSP_LLM_MODEL, PSP_LLM_KEY.
 func NewFromEnv() (*Client, error) {
 	c := &Client{URL: strings.TrimRight(os.Getenv("PSP_LLM_URL"), "/"), Model: os.Getenv("PSP_LLM_MODEL"), Key: os.Getenv("PSP_LLM_KEY"),
-		HTTP: &http.Client{Timeout: 10 * time.Minute}, ThinkingOff: os.Getenv("PSP_LLM_THINKING") != "on"}
+		HTTP: &http.Client{Timeout: 10 * time.Minute}, ThinkingOff: os.Getenv("PSP_LLM_THINKING") != "on",
+		JSONMode: os.Getenv("PSP_LLM_JSON_MODE") == "on"}
 	if c.URL == "" {
 		return nil, errors.New("PSP_LLM_URL is not set")
 	}
@@ -93,12 +97,14 @@ type message struct {
 	Content string `json:"content"`
 }
 
-// Chat sends one request with temperature 0 and json_object output.
+// Chat sends one request with temperature 0.
 func (c *Client) Chat(ctx context.Context, system, user string, maxTokens int, extra []message) (Output, error) {
 	msgs := []message{{"system", system}, {"user", user}}
 	msgs = append(msgs, extra...)
-	body := map[string]any{"model": c.Model, "messages": msgs, "temperature": 0, "max_tokens": maxTokens,
-		"response_format": map[string]string{"type": "json_object"}}
+	body := map[string]any{"model": c.Model, "messages": msgs, "temperature": 0, "max_tokens": maxTokens}
+	if c.JSONMode {
+		body["response_format"] = map[string]string{"type": "json_object"}
+	}
 	if c.ThinkingOff {
 		body["chat_template_kwargs"] = map[string]any{"enable_thinking": false}
 	}
