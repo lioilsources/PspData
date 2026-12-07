@@ -44,3 +44,4 @@
 - 2026-12-07 11:48 `psp handoff` ok — 0s, budget total 761.6 MB
 - 2026-12-07 13:38 `psp heads` ok — 17s, budget total 761.6 MB
 - 2026-12-07 13:38 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB
+- 2026-12-07 13:38 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB
