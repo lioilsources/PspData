@@ -1,0 +1,14 @@
+{
+  "base": "openai/whisper-large-v3-turbo",
+  "out": "models/whisper-psp-turbo/run",
+  "batch": 16,
+  "accum": 4,
+  "lr": 1e-5,
+  "warmup": 500,
+  "max_epochs": 3,
+  "max_gpu_hours": 36,
+  "eval_every": 1000,
+  "save_every": 500,
+  "mask_time_prob": 0.05,
+  "workers": 5
+}
