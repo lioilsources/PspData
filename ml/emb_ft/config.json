@@ -1,0 +1,10 @@
+{
+  "base": "Qwen/Qwen3-Embedding-0.6B",
+  "out": "models/emb-psp/run",
+  "lr": 1e-5,
+  "batch": 64,
+  "dims": [1024, 512, 256],
+  "warmup": 100,
+  "eval_every": 500,
+  "save_every": 500
+}
