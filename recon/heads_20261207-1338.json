@@ -1,0 +1,146 @@
+[
+  {
+    "checked_at": "2026-12-07T12:37:48.860328872Z",
+    "content_length": 424432,
+    "etag": "\"6b1603c0-679f0\"",
+    "file": "poslanci.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:24 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:49.829196509Z",
+    "content_length": 3660199,
+    "etag": "\"6b1603c1-37d9a7\"",
+    "file": "hl-2025ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:25 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:50.825603082Z",
+    "content_length": 6444349,
+    "etag": "\"6b1603c2-62553d\"",
+    "file": "hl-2021ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:26 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:51.846630256Z",
+    "content_length": 7059751,
+    "etag": "\"6b1603c4-6bb927\"",
+    "file": "hl-2017ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:28 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:52.825704245Z",
+    "content_length": 6348352,
+    "etag": "\"6b1603c6-60de40\"",
+    "file": "hl-2013ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:30 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:53.829482171Z",
+    "content_length": 5025255,
+    "etag": "\"6b1603c7-4cade7\"",
+    "file": "hl-2010ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:31 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:54.831074844Z",
+    "content_length": 6386912,
+    "etag": "\"6b1603c9-6174e0\"",
+    "file": "hl-2006ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:33 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:55.824284337Z",
+    "content_length": 9703525,
+    "etag": "\"6b1603cc-941065\"",
+    "file": "hl-2002ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:36 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:56.836564999Z",
+    "content_length": 8897131,
+    "etag": "\"6b1603ce-87c26b\"",
+    "file": "hl-1998ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:38 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:57.832548191Z",
+    "content_length": 4546113,
+    "etag": "\"6b1603cf-455e41\"",
+    "file": "hl-1996ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:39 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:58.829995673Z",
+    "content_length": 4489269,
+    "etag": "\"6b1603d0-448035\"",
+    "file": "hl-1993ps.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:40 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:37:59.828021751Z",
+    "content_length": 4165765,
+    "etag": "\"6b1603d1-3f9085\"",
+    "file": "tisky.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:41 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:38:00.960897089Z",
+    "content_length": 512663,
+    "etag": "\"6b1603d1-7d297\"",
+    "file": "interp.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:41 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:38:01.832566451Z",
+    "content_length": 2416454,
+    "etag": "\"6b1603d2-24df46\"",
+    "file": "steno.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:42 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:38:02.829230039Z",
+    "content_length": 143711,
+    "etag": "\"6b1603d2-2315f\"",
+    "file": "sd.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:42 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:38:03.830511152Z",
+    "content_length": 393188,
+    "etag": "\"6b1603d1-5ffe4\"",
+    "file": "sbirka.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:41 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:38:04.83089762Z",
+    "content_length": 2760504,
+    "etag": "\"6b1603d2-2a1f38\"",
+    "file": "schuze.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:42 GMT",
+    "status": 200
+  },
+  {
+    "checked_at": "2026-12-07T12:38:05.849977475Z",
+    "content_length": 269521,
+    "etag": "\"6b1603d1-41cd1\"",
+    "file": "se_tisk.zip",
+    "last_modified": "Mon, 07 Dec 2026 00:54:41 GMT",
+    "status": 200
+  }
+]

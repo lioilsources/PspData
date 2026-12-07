@@ -1,0 +1,316 @@
+{
+  "method": "R7c — false-alarm rate of synthetic-speech detectors on genuine parliament speech (S4).\n\nDetectors (Pravdoměr PRAVDOMER_MODELS.md §7): W2V2-AASIST and XLSR-SLS, ONNX exports from\nSpeechAntiSpoofingBenchmarks (MIT). Input = first 64,600 samples (16 kHz) of each segment, as in the model\ncards; output log-softmax, index 1 = bona fide; default decision = argmax.\n600 random 10 s segments (seed 32): 300 from 2023 days, 300 from 2018-02-27; each scored on the original\nMP3 and after an AAC 128 kb/s re-encode. No synthetic speech is produced. Nothing is labelled fake:\nthe output only records what the detectors return.\nusage: python -I run.py\n",
+  "segments": 600,
+  "detectors": {
+    "W2V2-AASIST": {
+      "onnx": "models--SpeechAntiSpoofingBenchmarks--W2V2-AASIST/snapshots/28cd1839f4b5c85ba7c5f09c2e12c3b1a835c4cc/w2v2-aasist.onnx",
+      "provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.22.0",
+      "by_codec": {
+        "mp3_orig": {
+          "all": {
+            "n": 600,
+            "flagged_synthetic_share": 0.7317,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0001,
+              "0.05": 0.0003,
+              "0.25": 0.0027,
+              "0.5": 0.0264,
+              "0.75": 0.6082,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              370,
+              28,
+              18,
+              10,
+              13,
+              10,
+              12,
+              9,
+              7,
+              123
+            ]
+          },
+          "2023": {
+            "n": 300,
+            "flagged_synthetic_share": 0.78,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0001,
+              "0.05": 0.0002,
+              "0.25": 0.0017,
+              "0.5": 0.0107,
+              "0.75": 0.2745,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              208,
+              12,
+              5,
+              3,
+              6,
+              5,
+              7,
+              7,
+              1,
+              46
+            ]
+          },
+          "2018": {
+            "n": 300,
+            "flagged_synthetic_share": 0.6833,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0002,
+              "0.05": 0.0009,
+              "0.25": 0.006,
+              "0.5": 0.0737,
+              "0.75": 0.9283,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              162,
+              16,
+              13,
+              7,
+              7,
+              5,
+              5,
+              2,
+              6,
+              77
+            ]
+          }
+        },
+        "aac128": {
+          "all": {
+            "n": 600,
+            "flagged_synthetic_share": 0.735,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0001,
+              "0.05": 0.0003,
+              "0.25": 0.0024,
+              "0.5": 0.023,
+              "0.75": 0.5803,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              373,
+              32,
+              15,
+              11,
+              10,
+              11,
+              10,
+              8,
+              8,
+              122
+            ]
+          },
+          "2023": {
+            "n": 300,
+            "flagged_synthetic_share": 0.7833,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0,
+              "0.05": 0.0002,
+              "0.25": 0.0013,
+              "0.5": 0.009,
+              "0.75": 0.2293,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              209,
+              15,
+              2,
+              6,
+              3,
+              6,
+              6,
+              6,
+              1,
+              46
+            ]
+          },
+          "2018": {
+            "n": 300,
+            "flagged_synthetic_share": 0.6867,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0001,
+              "0.05": 0.0007,
+              "0.25": 0.0055,
+              "0.5": 0.0651,
+              "0.75": 0.9088,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              164,
+              17,
+              13,
+              5,
+              7,
+              5,
+              4,
+              2,
+              7,
+              76
+            ]
+          }
+        }
+      }
+    },
+    "XLSR-SLS": {
+      "onnx": "models--SpeechAntiSpoofingBenchmarks--XLSR-SLS/snapshots/844363f40209dc5421be5f2f82d15cb345d7424d/xlsr-sls.onnx",
+      "provider": "CUDAExecutionProvider",
+      "onnxruntime": "1.22.0",
+      "by_codec": {
+        "mp3_orig": {
+          "all": {
+            "n": 600,
+            "flagged_synthetic_share": 0.1433,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0012,
+              "0.05": 0.0279,
+              "0.25": 0.8379,
+              "0.5": 0.9869,
+              "0.75": 0.9988,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              43,
+              10,
+              11,
+              6,
+              16,
+              10,
+              17,
+              19,
+              41,
+              427
+            ]
+          },
+          "2023": {
+            "n": 300,
+            "flagged_synthetic_share": 0.1133,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0007,
+              "0.05": 0.0769,
+              "0.25": 0.9079,
+              "0.5": 0.9917,
+              "0.75": 0.9989,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              17,
+              4,
+              4,
+              3,
+              6,
+              4,
+              5,
+              11,
+              19,
+              227
+            ]
+          },
+          "2018": {
+            "n": 300,
+            "flagged_synthetic_share": 0.1733,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0014,
+              "0.05": 0.013,
+              "0.25": 0.7627,
+              "0.5": 0.9789,
+              "0.75": 0.9987,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              26,
+              6,
+              7,
+              3,
+              10,
+              6,
+              12,
+              8,
+              22,
+              200
+            ]
+          }
+        },
+        "aac128": {
+          "all": {
+            "n": 600,
+            "flagged_synthetic_share": 0.1967,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0001,
+              "0.05": 0.0052,
+              "0.25": 0.6801,
+              "0.5": 0.9741,
+              "0.75": 0.9982,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              64,
+              11,
+              12,
+              17,
+              14,
+              18,
+              20,
+              26,
+              46,
+              372
+            ]
+          },
+          "2023": {
+            "n": 300,
+            "flagged_synthetic_share": 0.1667,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0001,
+              "0.05": 0.0063,
+              "0.25": 0.7667,
+              "0.5": 0.9783,
+              "0.75": 0.9984,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              29,
+              4,
+              5,
+              7,
+              5,
+              7,
+              8,
+              15,
+              28,
+              192
+            ]
+          },
+          "2018": {
+            "n": 300,
+            "flagged_synthetic_share": 0.2267,
+            "p_bonafide_quantiles": {
+              "0.01": 0.0004,
+              "0.05": 0.0051,
+              "0.25": 0.5635,
+              "0.5": 0.9646,
+              "0.75": 0.9979,
+              "0.95": 1.0
+            },
+            "histogram_p_bonafide_10bins": [
+              35,
+              7,
+              7,
+              10,
+              9,
+              11,
+              12,
+              11,
+              18,
+              180
+            ]
+          }
+        }
+      }
+    }
+  }
+}

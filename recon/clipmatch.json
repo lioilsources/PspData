@@ -1,0 +1,1089 @@
+{
+  "summary": {
+    "faithful_found_text": 12,
+    "faithful_correct_part": 12,
+    "faithful_total": 12,
+    "faithful_offset_errors_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "splices_detected": 2,
+    "faithful_false_splice": 0,
+    "foreign_correctly_not_found": 0,
+    "mean_seconds_per_clip": 1.93,
+    "thresholds": {
+      "text_trigram_share": 0.25,
+      "ncc": 0.5
+    },
+    "splice_same_speaker_available": false
+  },
+  "clips": [
+    {
+      "id": "faithful0_aac128",
+      "kind": "faithful",
+      "codec": "aac128",
+      "truth": {
+        "window": "2023053110481102.mp3",
+        "cast": 181,
+        "offset_s": 392.76
+      },
+      "text": {
+        "best_cast": 181,
+        "score": 0.721,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065181.htm"
+      },
+      "audio": {
+        "window": "2023053110481102.mp3",
+        "offset_s": 392.76,
+        "ncc": 0.978,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 392.76,
+          "ncc": 0.941
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 397.76,
+          "ncc": 0.988
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 402.76,
+          "ncc": 0.983
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 407.76,
+          "ncc": 0.986
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 412.76,
+          "ncc": 0.986
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 417.76,
+          "ncc": 0.985
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 2.08,
+      "seconds_text_path": 1.02
+    },
+    {
+      "id": "faithful0_mp3_64_16k",
+      "kind": "faithful",
+      "codec": "mp3_64_16k",
+      "truth": {
+        "window": "2023053110481102.mp3",
+        "cast": 181,
+        "offset_s": 392.76
+      },
+      "text": {
+        "best_cast": 181,
+        "score": 0.721,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065181.htm"
+      },
+      "audio": {
+        "window": "2023053110481102.mp3",
+        "offset_s": 392.76,
+        "ncc": 0.983,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 392.76,
+          "ncc": 0.959
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 397.76,
+          "ncc": 0.989
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 402.76,
+          "ncc": 0.984
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 407.76,
+          "ncc": 0.987
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 412.76,
+          "ncc": 0.987
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110481102.mp3",
+          "offset_s": 417.76,
+          "ncc": 0.986
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.69,
+      "seconds_text_path": 0.62
+    },
+    {
+      "id": "faithful1_aac128",
+      "kind": "faithful",
+      "codec": "aac128",
+      "truth": {
+        "window": "2023053110281042.mp3",
+        "cast": 179,
+        "offset_s": 363.49
+      },
+      "text": {
+        "best_cast": 179,
+        "score": 0.814,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065179.htm"
+      },
+      "audio": {
+        "window": "2023053110281042.mp3",
+        "offset_s": 363.49,
+        "ncc": 0.987,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 363.49,
+          "ncc": 0.988
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 368.49,
+          "ncc": 0.983
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 373.49,
+          "ncc": 0.991
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 378.49,
+          "ncc": 0.991
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 383.49,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 388.49,
+          "ncc": 0.981
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.77,
+      "seconds_text_path": 0.68
+    },
+    {
+      "id": "faithful1_mp3_64_16k",
+      "kind": "faithful",
+      "codec": "mp3_64_16k",
+      "truth": {
+        "window": "2023053110281042.mp3",
+        "cast": 179,
+        "offset_s": 363.49
+      },
+      "text": {
+        "best_cast": 179,
+        "score": 0.814,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065179.htm"
+      },
+      "audio": {
+        "window": "2023053110281042.mp3",
+        "offset_s": 363.49,
+        "ncc": 0.989,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 363.49,
+          "ncc": 0.988
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 368.49,
+          "ncc": 0.983
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 373.49,
+          "ncc": 0.991
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 378.49,
+          "ncc": 0.991
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 383.49,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 388.49,
+          "ncc": 0.981
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.73,
+      "seconds_text_path": 0.7
+    },
+    {
+      "id": "faithful2_aac128",
+      "kind": "faithful",
+      "codec": "aac128",
+      "truth": {
+        "window": "2023053111181132.mp3",
+        "cast": 184,
+        "offset_s": 133.28
+      },
+      "text": {
+        "best_cast": 184,
+        "score": 0.809,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065184.htm"
+      },
+      "audio": {
+        "window": "2023053111181132.mp3",
+        "offset_s": 133.28,
+        "ncc": 0.99,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 133.28,
+          "ncc": 0.976
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 138.28,
+          "ncc": 0.995
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 143.28,
+          "ncc": 0.995
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 148.28,
+          "ncc": 0.996
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 153.28,
+          "ncc": 0.992
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 158.28,
+          "ncc": 0.996
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.81,
+      "seconds_text_path": 0.75
+    },
+    {
+      "id": "faithful2_mp3_64_16k",
+      "kind": "faithful",
+      "codec": "mp3_64_16k",
+      "truth": {
+        "window": "2023053111181132.mp3",
+        "cast": 184,
+        "offset_s": 133.28
+      },
+      "text": {
+        "best_cast": 184,
+        "score": 0.864,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065184.htm"
+      },
+      "audio": {
+        "window": "2023053111181132.mp3",
+        "offset_s": 133.28,
+        "ncc": 0.993,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 133.28,
+          "ncc": 0.984
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 138.28,
+          "ncc": 0.995
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 143.28,
+          "ncc": 0.995
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 148.28,
+          "ncc": 0.996
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 153.28,
+          "ncc": 0.993
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053111181132.mp3",
+          "offset_s": 158.28,
+          "ncc": 0.996
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.67,
+      "seconds_text_path": 0.61
+    },
+    {
+      "id": "faithful3_aac128",
+      "kind": "faithful",
+      "codec": "aac128",
+      "truth": {
+        "window": "2023053113281342.mp3",
+        "cast": 197,
+        "offset_s": 498.32
+      },
+      "text": {
+        "best_cast": 197,
+        "score": 0.974,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065197.htm"
+      },
+      "audio": {
+        "window": "2023053113281342.mp3",
+        "offset_s": 498.32,
+        "ncc": 0.976,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 498.32,
+          "ncc": 0.93
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 503.32,
+          "ncc": 0.987
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 508.32,
+          "ncc": 0.991
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 513.32,
+          "ncc": 0.981
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 518.32,
+          "ncc": 0.975
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 523.32,
+          "ncc": 0.985
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 3.32,
+      "seconds_text_path": 2.28
+    },
+    {
+      "id": "faithful3_mp3_64_16k",
+      "kind": "faithful",
+      "codec": "mp3_64_16k",
+      "truth": {
+        "window": "2023053113281342.mp3",
+        "cast": 197,
+        "offset_s": 498.32
+      },
+      "text": {
+        "best_cast": 197,
+        "score": 0.935,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065197.htm"
+      },
+      "audio": {
+        "window": "2023053113281342.mp3",
+        "offset_s": 498.32,
+        "ncc": 0.98,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 498.32,
+          "ncc": 0.947
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 503.32,
+          "ncc": 0.987
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 508.32,
+          "ncc": 0.991
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 513.32,
+          "ncc": 0.981
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 518.32,
+          "ncc": 0.975
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053113281342.mp3",
+          "offset_s": 523.32,
+          "ncc": 0.985
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.9,
+      "seconds_text_path": 0.85
+    },
+    {
+      "id": "faithful4_aac128",
+      "kind": "faithful",
+      "codec": "aac128",
+      "truth": {
+        "window": "2023053110181032.mp3",
+        "cast": 178,
+        "offset_s": 263.2
+      },
+      "text": {
+        "best_cast": 178,
+        "score": 0.744,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065178.htm"
+      },
+      "audio": {
+        "window": "2023053110181032.mp3",
+        "offset_s": 263.2,
+        "ncc": 0.993,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 263.2,
+          "ncc": 0.995
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 268.2,
+          "ncc": 0.997
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 273.2,
+          "ncc": 0.998
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 278.2,
+          "ncc": 0.997
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 283.2,
+          "ncc": 0.998
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 288.2,
+          "ncc": 0.998
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.85,
+      "seconds_text_path": 0.78
+    },
+    {
+      "id": "faithful4_mp3_64_16k",
+      "kind": "faithful",
+      "codec": "mp3_64_16k",
+      "truth": {
+        "window": "2023053110181032.mp3",
+        "cast": 178,
+        "offset_s": 263.2
+      },
+      "text": {
+        "best_cast": 178,
+        "score": 0.724,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065178.htm"
+      },
+      "audio": {
+        "window": "2023053110181032.mp3",
+        "offset_s": 263.2,
+        "ncc": 0.997,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 263.2,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 268.2,
+          "ncc": 0.997
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 273.2,
+          "ncc": 0.998
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 278.2,
+          "ncc": 0.997
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 283.2,
+          "ncc": 0.998
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 288.2,
+          "ncc": 0.998
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.99,
+      "seconds_text_path": 0.91
+    },
+    {
+      "id": "faithful5_aac128",
+      "kind": "faithful",
+      "codec": "aac128",
+      "truth": {
+        "window": "2023053110081022.mp3",
+        "cast": 177,
+        "offset_s": 135.67
+      },
+      "text": {
+        "best_cast": 177,
+        "score": 0.794,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065177.htm"
+      },
+      "audio": {
+        "window": "2023053110081022.mp3",
+        "offset_s": 135.67,
+        "ncc": 0.993,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 135.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 140.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 145.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 150.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 155.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 160.67,
+          "ncc": 0.995
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.77,
+      "seconds_text_path": 0.71
+    },
+    {
+      "id": "faithful5_mp3_64_16k",
+      "kind": "faithful",
+      "codec": "mp3_64_16k",
+      "truth": {
+        "window": "2023053110081022.mp3",
+        "cast": 177,
+        "offset_s": 135.67
+      },
+      "text": {
+        "best_cast": 177,
+        "score": 0.794,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065177.htm"
+      },
+      "audio": {
+        "window": "2023053110081022.mp3",
+        "offset_s": 135.67,
+        "ncc": 0.994,
+        "found": true
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 135.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 140.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 145.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 150.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 155.67,
+          "ncc": 0.994
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 160.67,
+          "ncc": 0.996
+        }
+      ],
+      "splice_detected": false,
+      "acoustic_all_segments_strong": true,
+      "correct_part": true,
+      "offset_error_s": 0.0,
+      "seconds": 1.7,
+      "seconds_text_path": 0.67
+    },
+    {
+      "id": "splice0_aac128",
+      "kind": "splice",
+      "codec": "aac128",
+      "truth": {
+        "first": {
+          "window": "2023053109481002.mp3",
+          "cast": 175,
+          "offset_s": 557.46
+        },
+        "second": {
+          "window": "2023053113181332.mp3",
+          "cast": 196,
+          "offset_s": 483.36
+        }
+      },
+      "text": {
+        "best_cast": 196,
+        "score": 0.493,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065196.htm"
+      },
+      "audio": {
+        "window": "2023053113181332.mp3",
+        "offset_s": 468.36,
+        "ncc": 0.496,
+        "found": false
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053109481002.mp3",
+          "offset_s": 557.46,
+          "ncc": 0.967
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053109481002.mp3",
+          "offset_s": 562.46,
+          "ncc": 0.98
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053109481002.mp3",
+          "offset_s": 567.46,
+          "ncc": 0.986
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053113181332.mp3",
+          "offset_s": 483.36,
+          "ncc": 0.988
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053113181332.mp3",
+          "offset_s": 488.36,
+          "ncc": 0.992
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053113181332.mp3",
+          "offset_s": 493.36,
+          "ncc": 0.99
+        }
+      ],
+      "splice_detected": true,
+      "acoustic_all_segments_strong": true,
+      "seconds": 1.89,
+      "seconds_text_path": 0.84
+    },
+    {
+      "id": "splice1_aac128",
+      "kind": "splice",
+      "codec": "aac128",
+      "truth": {
+        "first": {
+          "window": "2023053112081222.mp3",
+          "cast": 189,
+          "offset_s": 451.05
+        },
+        "second": {
+          "window": "2023053112281242.mp3",
+          "cast": 191,
+          "offset_s": 161.09
+        }
+      },
+      "text": {
+        "best_cast": 189,
+        "score": 0.383,
+        "found": true,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065189.htm"
+      },
+      "audio": {
+        "window": "2023053112081222.mp3",
+        "offset_s": 451.06,
+        "ncc": 0.482,
+        "found": false
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053112081222.mp3",
+          "offset_s": 451.05,
+          "ncc": 0.988
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053112081222.mp3",
+          "offset_s": 456.05,
+          "ncc": 0.984
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053112081222.mp3",
+          "offset_s": 461.05,
+          "ncc": 0.982
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053112281242.mp3",
+          "offset_s": 161.09,
+          "ncc": 0.99
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053112281242.mp3",
+          "offset_s": 166.09,
+          "ncc": 0.998
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053112281242.mp3",
+          "offset_s": 171.09,
+          "ncc": 0.998
+        }
+      ],
+      "splice_detected": true,
+      "acoustic_all_segments_strong": true,
+      "seconds": 1.86,
+      "seconds_text_path": 0.81
+    },
+    {
+      "id": "foreign0_aac128",
+      "kind": "foreign",
+      "codec": "aac128",
+      "truth": {
+        "note": "parliament speech from 2018-02-27, not in the searched index (2023-05-31)"
+      },
+      "text": {
+        "best_cast": 173,
+        "score": 0.013,
+        "found": false,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065173.htm"
+      },
+      "audio": {
+        "found": false,
+        "note": "not searched: text path returned 'nenalezeno'"
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053113381352.mp3",
+          "offset_s": 357.49,
+          "ncc": 0.699
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110281042.mp3",
+          "offset_s": 413.7,
+          "ncc": 0.703
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053113081322.mp3",
+          "offset_s": 811.03,
+          "ncc": 0.58
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053113381352.mp3",
+          "offset_s": 253.91,
+          "ncc": 0.677
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053112181232.mp3",
+          "offset_s": 39.4,
+          "ncc": 0.65
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053112581312.mp3",
+          "offset_s": 779.92,
+          "ncc": 0.73
+        }
+      ],
+      "splice_detected": true,
+      "acoustic_all_segments_strong": true,
+      "correctly_not_found": false,
+      "seconds": 2.0,
+      "seconds_text_path": 0.98
+    },
+    {
+      "id": "foreign1_aac128",
+      "kind": "foreign",
+      "codec": "aac128",
+      "truth": {
+        "note": "parliament speech from 2018-02-27, not in the searched index (2023-05-31)"
+      },
+      "text": {
+        "best_cast": 170,
+        "score": 0.0,
+        "found": false,
+        "url": "https://www.psp.cz/eknih/2021ps/stenprot/065schuz/s065170.htm"
+      },
+      "audio": {
+        "found": false,
+        "note": "not searched: text path returned 'nenalezeno'"
+      },
+      "segments": [
+        {
+          "seg_start_s": 0.0,
+          "window": "2023053112381252.mp3",
+          "offset_s": 307.11,
+          "ncc": 0.697
+        },
+        {
+          "seg_start_s": 5.0,
+          "window": "2023053110081022.mp3",
+          "offset_s": 717.92,
+          "ncc": 0.744
+        },
+        {
+          "seg_start_s": 10.0,
+          "window": "2023053110181032.mp3",
+          "offset_s": 493.55,
+          "ncc": 0.637
+        },
+        {
+          "seg_start_s": 15.0,
+          "window": "2023053110581112.mp3",
+          "offset_s": 338.33,
+          "ncc": 0.555
+        },
+        {
+          "seg_start_s": 20.0,
+          "window": "2023053113081322.mp3",
+          "offset_s": 325.56,
+          "ncc": 0.709
+        },
+        {
+          "seg_start_s": 25.0,
+          "window": "2023053109180932.mp3",
+          "offset_s": 318.77,
+          "ncc": 0.513
+        }
+      ],
+      "splice_detected": true,
+      "acoustic_all_segments_strong": true,
+      "correctly_not_found": false,
+      "seconds": 1.88,
+      "seconds_text_path": 0.82
+    }
+  ],
+  "method": "R7b — clip → archive microtest (S3): can a re-encoded clip be traced to its steno part and MP3 offset?\n\n16 clips (seed 16): 6 faithful 30 s excerpts × 2 encodings (AAC 128k; MP3 64k @16 kHz),\n2 splices (two non-adjacent passages joined), 2 \"foreign\" clips (speech not in the searched index:\na different day, 2018-02-27). The searched archive = all parts of 2023-05-31.\nText path: Whisper transcript → word-trigram overlap with each part → best part.\nAudio path: 10 ms log-energy envelope, normalised cross-correlation against every window of the day;\n5 s sub-segments checked for consistency (splice detection). chromaprint/fpcalc is not installed on the VM.\nNothing is labelled fake: the output only records what the tools return.\nusage: python -I run.py\n"
+}

@@ -60,8 +60,8 @@ Jak má dokument vypadat:
 
 - Stroj: L40S VM, hostname `ubuntu-l40s`, Ubuntu 24.04 LTS, 8 vCPU, 23 GB RAM, 1× NVIDIA L40S 46 068 MiB, driver 595.112.07. Go 1.27.3 (`/usr/local/go/bin`), Python 3.12.3, uv 0.13.9, ffmpeg 6.1.1, **fpcalc (chromaprint) není nainstalovaný**. (recon/env.json)
 - Disk při startu průzkumu: `/` 186 GB volno; `/data` = `/srv` (stejný svazek vdb 639 GB) **65 GB volno (90 %)**; `/cold` (vdc 984 GB) 253 GB volno → konec průzkumu 243 GB. Data průzkumu leží v `/cold/datasets/psp` (konvence stroje: výstupy na `/cold`). (recon/env.json)
-- Síť ze sandboxu (VM, curl, 7. 12. 10:52): `www.psp.cz/robots.txt` 200 za 0,03 s; `lindat.mff.cuni.cz` 200, 0,04 s; `huggingface.co` 200, 0,08 s; `www.hlidacstatu.cz` 200, 0,04 s; `data.gov.cz` 200, 0,21 s. Rozsahové stažení z LINDATu jelo ~70 MB/s, HF podle MODEL_NOTES ~600 MB/s. Odchozí síť ze sandboxu funguje, vše běželo z VM. (recon/env.json, recon/audio_sample.json)
-- Celkem staženo z psp.cz + LINDAT: **0,76 GB** (audio 0,67 GB z LINDAT, ZIPy 74 MB, stránky 4 MB, steno ZIPy vzorku 6 MB). Modely navíc 2,6 GB (dva detektory ONNX z HF). Žádné 429/503. (recon/budget.json, recon/log.md)
+- Síť ze sandboxu (VM, curl, 7. 12. 10:52): `www.psp.cz/robots.txt` 200 za 0,03 s; `lindat.mff.cuni.cz` 200, 0,04 s; `huggingface.co` 200, 0,08 s; `www.hlidacstatu.cz` 200, 0,04 s; `data.gov.cz` 200, 0,21 s. Stahování z HF podle MODEL_NOTES ~600 MB/s. Odchozí síť ze sandboxu funguje, vše běželo z VM. (recon/env.json, recon/audio_sample.json)
+- Celkem staženo z psp.cz + LINDAT: **0,76 GB** (audio 0,67 GB z LINDAT, ZIPy 74 MB, stránky 4 MB, steno ZIPy vzorku 8 MB). Modely navíc 2,6 GB (dva detektory ONNX z HF). Žádné 429/503. (recon/budget.json, recon/log.md)
 - **robots.txt doslova** (https://www.psp.cz/robots.txt, Last-Modified Sat, 02 Jul 2022; recon/robots.json):
 
 ```
@@ -185,7 +185,7 @@ Hlavní nálezy:
 
 (2010ps, 2013ps a starší období extrapolované průměrem 7 000 znaků/část ze vzorku 2017–2021.)
 
-**Čerstvost (Q27.4, P8):** 7. 12. ráno obsahuje `steno` části z jednacího dne 4. 12. 2026 (32 částí) a `hl_hlasovani` hlasování z 4. 12. do 14:12; `rec` (řečníci) má poslední den 3. 12. → **index řečníků zaostává aspoň o 1 jednací den**. ZIPy otevřených dat se generují jednou denně kolem 00:54 GMT (01:54 SEČ), Last-Modified všech 18 ZIPů 7. 12. 00:54:2x GMT; druhý HEAD na konci průzkumu viz recon/heads_*.json. Zpoždění HTML stenozáznamu „do hodiny“ (P8) jsem nezměřil (vyžaduje sledování během jednání) – sekce 14. (recon/freshness.json, recon/inventory.json)
+**Čerstvost (Q27.4, P8):** 7. 12. ráno obsahuje `steno` části z jednacího dne 4. 12. 2026 (32 částí) a `hl_hlasovani` hlasování z 4. 12. do 14:12; `rec` (řečníci) má poslední den 3. 12. → **index řečníků zaostává aspoň o 1 jednací den**. ZIPy otevřených dat se generují jednou denně kolem 00:54 GMT (01:54 SEČ), Last-Modified všech 18 ZIPů 7. 12. 00:54:2x GMT; druhý HEAD na konci průzkumu (13:38 SEČ) vrátil stejné Last-Modified → během dne se ZIPy nemění (recon/heads_20261207-1338.json). Zpoždění HTML stenozáznamu „do hodiny“ (P8) jsem nezměřil (vyžaduje sledování během jednání) – sekce 14. (recon/freshness.json, recon/inventory.json)
 
 ## 7. Audio
 
@@ -310,7 +310,7 @@ Odpovědi doplní Olin. U každé otázky je moje doporučení z dat.
 9. **Hlasové otisky poslanců:** doporučení vynechat. → ___
 10. **Napsat Kanceláři PS o svolení ke stažení MP3 a dokumentů tisků (robots.txt)?** Doporučení: ano, pokud má UC26/UC30 jít za 7/2023, resp. k plným textům. → ___
 11. **Číslování:** UC26–UC32 už na stroji existují (BestBet, agenttune, …). Přečíslovat PSP vlnu (např. UC33–UC39), nebo dát reportům prefix `PSP-UC26`? → ___
-12. **Snapshot VM a rsync na JODA po průzkumu:** udělat (Director je v tomto kroku neudělal)? Pozn.: JODA záloha kryje `/srv/work`, data průzkumu jsou na `/cold/datasets/psp` (~2,3 GB vč. `psp.sqlite`). → ___
+12. **Snapshot VM a rsync na JODA po průzkumu:** udělat (Director je v tomto kroku neudělal)? Pozn.: JODA záloha kryje `/srv/work`, data průzkumu jsou na `/cold/datasets/psp` (2,9 GB vč. `psp.sqlite` a audio vzorku). → ___
 
 ## Příloha K — kontext a konvence
 

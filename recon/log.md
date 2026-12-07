@@ -41,5 +41,6 @@
 - 2026-12-07 11:41 `psp page https://videoarchiv.psp.cz/` ok — 0s, budget total 761.6 MB
 - 2026-12-07 11:41 `psp page https://videoarchiv.psp.cz/podminky.php` ok — 0s, budget total 761.6 MB
 - 2026-12-07 11:41 `psp page https://videoarchiv.psp.cz/navod.php` ok — 0s, budget total 761.6 MB
-- 2026-12-07 11:47 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB
-- 2026-12-07 11:48 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:48 `psp handoff` ok — 0s, budget total 761.6 MB
+- 2026-12-07 13:38 `psp heads` ok — 17s, budget total 761.6 MB
+- 2026-12-07 13:38 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB

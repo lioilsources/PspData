@@ -64,7 +64,9 @@ def main():
     for name, pat in DETECTORS.items():
         path = glob.glob(pat)[0]
         sess = ort.InferenceSession(path, providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
-        det = {"onnx": path.split("/hub/")[1], "provider": sess.get_providers()[0], "by_codec": {}}
+        if sess.get_providers()[0] != "CUDAExecutionProvider":
+            raise SystemExit(f"{name}: CUDAExecutionProvider not active ({sess.get_providers()}), refusing CPU fallback")
+        det = {"onnx": path.split("/hub/")[1], "provider": sess.get_providers()[0], "onnxruntime": ort.__version__, "by_codec": {}}
         for codec, xs in audio.items():
             scores = []
             for b in range(0, len(xs), 16):

@@ -1,0 +1,447 @@
+{
+  "model": "deepdml/faster-whisper-large-v3-turbo-ct2 (CTranslate2, float16, beam 5, VAD on, language cs)",
+  "method": "9 consecutive windows; each cut to [120 s, 720 s] = its steno part (window starts 2 min before the part); reference = text of the same parts without notes in parentheses; lowercase, no punctuation; first/last 100 words trimmed; WER/CER over the whole run. Audio from AudioPSP 24.01 (CC0), since psp.cz robots.txt disallows *.mp3.",
+  "current_parts_full_10min": true,
+  "current": {
+    "day": "2023-05-31",
+    "period": "2021ps",
+    "windows": [
+      "2023053108580912.mp3",
+      "2023053109080922.mp3",
+      "2023053109180932.mp3",
+      "2023053109280942.mp3",
+      "2023053109380952.mp3",
+      "2023053109481002.mp3",
+      "2023053109581012.mp3",
+      "2023053110081022.mp3",
+      "2023053110181032.mp3"
+    ],
+    "parts": [
+      "65/170 9:00-9:10",
+      "65/171 9:10-9:20",
+      "65/172 9:20-9:30",
+      "65/173 9:30-9:40",
+      "65/174 9:40-9:50",
+      "65/175 9:50-10:00",
+      "65/176 10:00-10:10",
+      "65/177 10:10-10:20",
+      "65/178 10:20-10:30"
+    ],
+    "audio_seconds": 5400.0,
+    "transcribe_seconds": 173.2,
+    "rtf": 0.0321,
+    "ref_words": 10028,
+    "hyp_words": 10414,
+    "wer": 0.1183,
+    "cer": 0.0606,
+    "substitutions": 534,
+    "deletions": 133,
+    "insertions": 519,
+    "hits": 9361,
+    "substitutions_with_digits": 29,
+    "top30_substitutions": [
+      {
+        "steno": "pobídky",
+        "asr": "pobítky",
+        "n": 16
+      },
+      {
+        "steno": "pobídkách",
+        "asr": "pobítkách",
+        "n": 6
+      },
+      {
+        "steno": "liniového",
+        "asr": "linijového",
+        "n": 6
+      },
+      {
+        "steno": "teď",
+        "asr": "teďka",
+        "n": 6
+      },
+      {
+        "steno": "ten",
+        "asr": "tnt",
+        "n": 6
+      },
+      {
+        "steno": "abychom",
+        "asr": "jsme",
+        "n": 6
+      },
+      {
+        "steno": "liniových",
+        "asr": "linijových",
+        "n": 5
+      },
+      {
+        "steno": "ztišení",
+        "asr": "stišení",
+        "n": 4
+      },
+      {
+        "steno": "č",
+        "asr": "číslo",
+        "n": 4
+      },
+      {
+        "steno": "čtyřistašestnáctky",
+        "asr": "416",
+        "n": 4
+      },
+      {
+        "steno": "čtyřistašestnáctka",
+        "asr": "416",
+        "n": 4
+      },
+      {
+        "steno": "eia",
+        "asr": "eje",
+        "n": 4
+      },
+      {
+        "steno": "tisk",
+        "asr": "tis",
+        "n": 3
+      },
+      {
+        "steno": "liniový",
+        "asr": "linijový",
+        "n": 3
+      },
+      {
+        "steno": "shodu",
+        "asr": "schodu",
+        "n": 3
+      },
+      {
+        "steno": "tedy",
+        "asr": "teda",
+        "n": 3
+      },
+      {
+        "steno": "děkuju",
+        "asr": "děkuji",
+        "n": 3
+      },
+      {
+        "steno": "ministr",
+        "asr": "minister",
+        "n": 3
+      },
+      {
+        "steno": "výstavby",
+        "asr": "výstavy",
+        "n": 3
+      },
+      {
+        "steno": "zda",
+        "asr": "zde",
+        "n": 3
+      },
+      {
+        "steno": "konstatuji",
+        "asr": "konstatuju",
+        "n": 3
+      },
+      {
+        "steno": "jozef",
+        "asr": "josef",
+        "n": 2
+      },
+      {
+        "steno": "zákoníku",
+        "asr": "zákonníku",
+        "n": 2
+      },
+      {
+        "steno": "místopředsedkyně",
+        "asr": "předsedkyně",
+        "n": 2
+      },
+      {
+        "steno": "zahajuji",
+        "asr": "zahajuju",
+        "n": 2
+      },
+      {
+        "steno": "sb",
+        "asr": "zbírky",
+        "n": 2
+      },
+      {
+        "steno": "znění",
+        "asr": "změní",
+        "n": 2
+      },
+      {
+        "steno": "tisk",
+        "asr": "těz",
+        "n": 2
+      },
+      {
+        "steno": "ten",
+        "asr": "tentí",
+        "n": 2
+      },
+      {
+        "steno": "přeshraničních",
+        "asr": "přezraničních",
+        "n": 2
+      }
+    ],
+    "diff_examples_first10_len_ge5": [
+      {
+        "type": "insert",
+        "context_before": "bod 18 toho původního návrhu programu",
+        "steno": "",
+        "asr": "tak abychom tento bod posunuli",
+        "context_after": "před včera zařazený bod novela občanského"
+      },
+      {
+        "type": "insert",
+        "context_before": "před včera zařazený bod novela občanského",
+        "steno": "",
+        "asr": "zákonníku a já se teď omlouvám z hlavy jestli nepamatuji",
+        "context_after": "zákoníku číslo 24 čili abychom tento"
+      },
+      {
+        "type": "delete",
+        "context_before": "mihola a tak dál a tak",
+        "steno": "dál byly tam tehdy všechny",
+        "asr": "",
+        "context_after": "politické subjekty které tady ve sněmovně"
+      },
+      {
+        "type": "delete",
+        "context_before": "koridorech bavíme se vlastně o směrech",
+        "steno": "které jsou i v příloze zákona 416 zatím ve fázi nějakého draftu pracuji v tom zákoně s 5d e a f které právě definují nově takzvaný dílčí územní rozvojový plán",
+        "asr": "",
+        "context_after": "který by bylo možné přijmout na"
+      },
+      {
+        "type": "delete",
+        "context_before": "tomu tak je tomu tak prosím",
+        "steno": "ministr spravedlnosti čr pavel blažek",
+        "asr": "",
+        "context_after": "dobrý den já nechci teď rozesmávat"
+      },
+      {
+        "type": "delete",
+        "context_before": "s přednostním právem můžete vystoupit prosím",
+        "steno": "ministr spravedlnosti čr pavel blažek",
+        "asr": "",
+        "context_after": "děkuji my jsme akční vláda to"
+      },
+      {
+        "type": "insert",
+        "context_before": "nebo ne já vám fakt lepší",
+        "steno": "",
+        "asr": "spolekne že evropská unie v tuto chvíli neumím nabídnout a já prostě jenom říkám že buď budeme hrát i s tím šestým hráčem to znamená s možností přilákat zahraničního investora s vysokou přidanou hodnotou formou investiční pobítky anebo se to budeme snažit uhrát bez toho",
+        "context_after": "spolek než je evropská unie"
+      },
+      {
+        "type": "insert",
+        "context_before": "vám fakt lepší spolek než je",
+        "steno": "",
+        "asr": "možné já jenom říkám že když máte o jednoho hráče na ledě méně většinou prohrajete děkuji já děkuji jenom upozorním že členové vlády nemají tu povinnost oslohovat prostředně svým předsedajících a zkonstatuji že v",
+        "context_after": "evropská unie"
+      }
+    ],
+    "diff_regions_len_ge5": 8,
+    "hyp_sample_first_400_chars": "Vážené paní poslankyně, vážení páni poslanci, vážení členové vlády, zahajují další jednací den 65. schůze poslanecké sněmovny a všechny vás zde srdečně vítám. Aby byla zaznamená na naše účast, nejprve vás všetky odhlásím a poprosím, abyste se všichni přihlásili svými identifikačními kartami a případně mi oznámili, kdo žádá o vydání karty náhradní. Ještě sdělím, že o omluvení své neúčasti na jednán"
+  },
+  "y2018": {
+    "day": "2018-02-27",
+    "period": "2017ps",
+    "windows": [
+      "2018022714381452.mp3"
+    ],
+    "parts": [
+      "7/5 14:40-14:50"
+    ],
+    "audio_seconds": 600.0,
+    "transcribe_seconds": 14.2,
+    "rtf": 0.0237,
+    "ref_words": 1014,
+    "hyp_words": 1084,
+    "wer": 0.2643,
+    "cer": 0.2001,
+    "substitutions": 80,
+    "deletions": 59,
+    "insertions": 129,
+    "hits": 875,
+    "substitutions_with_digits": 4,
+    "top30_substitutions": [
+      {
+        "steno": "správu",
+        "asr": "zprávu",
+        "n": 7
+      },
+      {
+        "steno": "příspěvku",
+        "asr": "příspěvků",
+        "n": 4
+      },
+      {
+        "steno": "zájmů",
+        "asr": "zájmu",
+        "n": 4
+      },
+      {
+        "steno": "znění",
+        "asr": "změní",
+        "n": 3
+      },
+      {
+        "steno": "cestovních",
+        "asr": "cestovní",
+        "n": 3
+      },
+      {
+        "steno": "4",
+        "asr": "čtvrté",
+        "n": 2
+      },
+      {
+        "steno": "střet",
+        "asr": "sřed",
+        "n": 2
+      },
+      {
+        "steno": "střet",
+        "asr": "střed",
+        "n": 2
+      },
+      {
+        "steno": "pokrýt",
+        "asr": "pokryt",
+        "n": 1
+      },
+      {
+        "steno": "shledala",
+        "asr": "skladala",
+        "n": 1
+      },
+      {
+        "steno": "s",
+        "asr": "z",
+        "n": 1
+      },
+      {
+        "steno": "ní",
+        "asr": "ním",
+        "n": 1
+      },
+      {
+        "steno": "do",
+        "asr": "k",
+        "n": 1
+      },
+      {
+        "steno": "garančního",
+        "asr": "dogarančního",
+        "n": 1
+      },
+      {
+        "steno": "z",
+        "asr": "stržev",
+        "n": 1
+      },
+      {
+        "steno": "týkal",
+        "asr": "týká",
+        "n": 1
+      },
+      {
+        "steno": "hrazeny",
+        "asr": "hrazeno",
+        "n": 1
+      },
+      {
+        "steno": "které",
+        "asr": "kteří",
+        "n": 1
+      },
+      {
+        "steno": "projevily",
+        "asr": "projevili",
+        "n": 1
+      },
+      {
+        "steno": "vstřícnost",
+        "asr": "střísnost",
+        "n": 1
+      },
+      {
+        "steno": "tak",
+        "asr": "tým",
+        "n": 1
+      },
+      {
+        "steno": "ministryně",
+        "asr": "ministrině",
+        "n": 1
+      },
+      {
+        "steno": "návrhu",
+        "asr": "návrů",
+        "n": 1
+      },
+      {
+        "steno": "pozměňovací",
+        "asr": "návry",
+        "n": 1
+      },
+      {
+        "steno": "návrhy",
+        "asr": "o",
+        "n": 1
+      },
+      {
+        "steno": "odůvodnil",
+        "asr": "důvodnil",
+        "n": 1
+      },
+      {
+        "steno": "zpravodaji",
+        "asr": "zpravodaj",
+        "n": 1
+      },
+      {
+        "steno": "paní",
+        "asr": "páni",
+        "n": 1
+      },
+      {
+        "steno": "přednést",
+        "asr": "přednes",
+        "n": 1
+      },
+      {
+        "steno": "zpravodajskou",
+        "asr": "spravodajskou",
+        "n": 1
+      }
+    ],
+    "diff_examples_first10_len_ge5": [
+      {
+        "type": "delete",
+        "context_before": "",
+        "steno": "kanceláří v případě jejich úpadku u zájezdů a u spojených cestovních služeb resp té části těchto služeb které klient zaplatí přímo cestovní kanceláři která je zprostředkovává pro naplnění tohoto úkolu se upravují činnosti které vykonává garanční fond cestovních kanceláří činnost garančního fondu zajišťuje státní fond rozvoje bydlení cestovní kanceláře budou platit příspěvek",
+        "asr": "",
+        "context_after": "do tohoto fondu který by měl"
+      },
+      {
+        "type": "insert",
+        "context_before": "řekli s paní ministryní že se",
+        "steno": "",
+        "asr": "domluvíme a předložíme tedy po dohodě kompromisní pozměňující návrh k tomu došlo takže v tomto ohledu musím pochopitelně poděkovat paní ministrině za hnutí ano že se postavila k tomu problému dle dohody a čelem a to si myslím že je dobře že se tady dokážeme dohodnout i skrz politické spektrum ten pozměňující návrh na základě tedy toho jednání zohledňuje dlouhodobý požadavek asociací cestovních kanceláří a agentůr na snížení ročního příspěvku do garančního fondu znavrhovaných žádná 0 25 na nejvýše 0 1 z ročních tržeb za zájezdy sazba vyvýši 0 1 je kompromisní variantou na základě dohody mezi ministerstvem a profesními organizacemi když se ještě jednou vrátím na začátek tak bych jenom chtěl říci že česká republika",
+        "context_after": ""
+      }
+    ],
+    "diff_regions_len_ge5": 2,
+    "hyp_sample_first_400_chars": "díky kterému dojde i ke zvýšení standardu ochrany spotřebitele. Bude tak posílen nejen vnitřní trh v rámci EU, ale díky srovnatelným podmínkách v jednotlivých členských státech i důvěra zákazníků přes raniční nákupy. Směrnice stanoví pro členské státy povinnost zajistit plnou, to znamená 100% uhradu zákonných nároků klientů cestovních kanceláří v případě jejich úpadků u zájezdů a uspojených cestov"
+  }
+}

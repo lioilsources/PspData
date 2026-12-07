@@ -1,0 +1,12 @@
+{
+ "label": "uc26_recon",
+ "csv": "/srv/work/bench/logs/uc26_recon_20261207-125744.csv",
+ "sekund": 1311,
+ "gpu_util_avg": 0.0,
+ "gpu_util_p95": 0.0,
+ "gpu_util_idle_podil": 0.998,
+ "power_avg_w": 39.3,
+ "energie_wh": 14.32,
+ "vram_peak_mib": 2403.0,
+ "teplota_max": 40.0
+}
