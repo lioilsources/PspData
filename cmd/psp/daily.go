@@ -26,6 +26,7 @@ var dailySteps = [][]string{
 	{"align"},
 	{"check"},
 	{"agg"},
+	{"backup"},
 }
 
 func runDaily(args []string) error {

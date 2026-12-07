@@ -138,6 +138,8 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /v1/metrics/weekly", s.weekly)
 	mux.HandleFunc("GET /v1/status", s.status)
 	mux.HandleFunc("GET /v1/clubs", s.clubs)
+	mux.HandleFunc("GET /internal/llm/export", s.internal(s.llmExport))
+	mux.HandleFunc("POST /internal/llm/import", s.internal(s.llmImport))
 	mux.HandleFunc("GET /v1/methodology", s.methodology)
 	mux.HandleFunc("GET /d/vote/{id}", s.page("vote"))
 	mux.HandleFunc("GET /d/print/{id}", s.page("print"))
@@ -715,6 +717,8 @@ func (s *server) status(w http.ResponseWriter, r *http.Request) {
 	one("last_speech_day", `SELECT max(date) FROM part`)
 	one("last_vote_day", `SELECT max(date) FROM psp.x_vote`)
 	one("last_steno_day", `SELECT max(substr(od_steno,1,10)) FROM psp.steno`)
+	pending, oldest := s.llmQueue()
+	out["llm_queue"] = map[string]any{"pending_units": pending, "oldest": oldest}
 	rows, err := s.db.Query(`SELECT id, kind, coalesce(model,''), coalesce(prompt,''), started_at, coalesce(finished_at,''), coalesce(stats,'') FROM run ORDER BY id DESC LIMIT 10`)
 	if err == nil {
 		var runs []map[string]any

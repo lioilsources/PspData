@@ -25,7 +25,7 @@ import (
 )
 
 func init() {
-	register("llm", "llm export --kind extract|judge|struct|paraphrase … | run --in F --out G | import G --in F", runLLM)
+	register("llm", "llm export --kind extract|judge|struct|paraphrase … | run --in F --out G | import G --in F | sync --api URL", runLLM)
 }
 
 const chunkMax = 3500 // with extract-v1 and 1200 answer tokens this fits a 4096-token context
@@ -65,6 +65,8 @@ func runLLM(args []string) error {
 		return llmRun(args[1:])
 	case "import":
 		return llmImport(args[1:])
+	case "sync":
+		return llmSync(args[1:])
 	}
 	return fmt.Errorf("unknown llm subcommand %q", args[0])
 }
@@ -328,19 +330,45 @@ func llmExport(args []string) error {
 	defer f.Close()
 	w := bufio.NewWriter(f)
 	n := 0
+	items, err := unitItems(db, *kind, units, nil)
+	if err != nil {
+		return err
+	}
+	for _, it := range items {
+		b, _ := json.Marshal(it)
+		w.Write(append(b, '\n'))
+		n++
+	}
+	if err := w.Flush(); err != nil {
+		return err
+	}
+	slog.Info("llm export", "kind", *kind, "units", len(units), "items", n, "out", *out)
+	return nil
+}
+
+// unitItems builds extract-v1 or judge-v1 items; keys in skip are left out.
+func unitItems(db *sql.DB, kind string, units []unit, skip map[string]bool) ([]llm.Item, error) {
 	prompt, maxTok := "extract-v1", 1200
-	if *kind == "judge" {
+	if kind == "judge" {
 		prompt, maxTok = "judge-v1", 400
 	}
+	var out []llm.Item
 	for _, u := range units {
+		if skip != nil && skip[fmt.Sprintf("%s:%d:0", prompt, u.utterance)] {
+			continue
+		}
 		texts, err := speechTexts(db, u.speeches)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		agenda, print := agendaName(db, u.idBod), printName(db, u.idTisk)
 		for ci, segs := range chunks(texts, u.speeches) {
-			if *kind == "judge" && ci > 0 {
+			if kind == "judge" && ci > 0 {
 				break // the judge sees the first chunk, like the annotation sheet
+			}
+			key := fmt.Sprintf("%s:%d:%d", prompt, u.utterance, ci)
+			if skip != nil && skip[key] {
+				continue
 			}
 			text := chunkText(texts, segs)
 			p := print
@@ -350,18 +378,11 @@ func llmExport(args []string) error {
 			meta := unitMeta{Utterance: u.utterance, Chunk: ci, Obdobi: u.obdobi, Date: u.date, Role: u.role, IDTisk: u.idTisk.Int64,
 				IDKlub: u.idKlub.Int64, Reading: u.rdg.Int64, Agenda: agenda, Print: print, Segments: segs}
 			mb, _ := json.Marshal(meta)
-			it := llm.Item{Key: fmt.Sprintf("%s:%d:%d", prompt, u.utterance, ci), Prompt: prompt, MaxTokens: maxTok, Meta: mb,
-				User: fmt.Sprintf("Bod: %s\nTisk: %s\nRole řečníka: %s\nDatum: %s\n<projev>\n%s\n</projev>", agenda, p, roleCz[u.role], u.date, guardData(text))}
-			b, _ := json.Marshal(it)
-			w.Write(append(b, '\n'))
-			n++
+			out = append(out, llm.Item{Key: key, Prompt: prompt, MaxTokens: maxTok, Meta: mb,
+				User: fmt.Sprintf("Bod: %s\nTisk: %s\nRole řečníka: %s\nDatum: %s\n<projev>\n%s\n</projev>", agenda, p, roleCz[u.role], u.date, guardData(text))})
 		}
 	}
-	if err := w.Flush(); err != nil {
-		return err
-	}
-	slog.Info("llm export", "kind", *kind, "units", len(units), "items", n, "out", *out)
-	return nil
+	return out, nil
 }
 
 // stratified draws n units with the same count per (period, club) stratum where possible.
@@ -574,10 +595,17 @@ func importExtract(items map[string]llm.Item, outs []llm.Output, prompt string) 
 		var a extractAnswer
 		if !ok || json.Unmarshal(raw, &a) != nil || !stanceLabels[a.Stance.Label] {
 			st["invalid_json"]++
+			// attempted: it does not go back to the queue (plan 1, §13.2 counts it)
+			if _, err := tx.Exec(`INSERT OR REPLACE INTO llm_item (key, run_id) VALUES (?, ?)`, o.Key, run); err != nil {
+				return err
+			}
 			continue
 		}
 		if o.Retried {
 			st["retried"]++
+		}
+		if _, err := tx.Exec(`INSERT OR REPLACE INTO llm_item (key, run_id) VALUES (?, ?)`, o.Key, run); err != nil {
+			return err
 		}
 		texts := map[int64]string{}
 		for _, s := range m.Segments {
