@@ -110,6 +110,7 @@ func resolvePeriod(db *sql.DB, obdobi string, org int, st map[string]int) error 
 			return err
 		}
 		byAname := map[int]recRow{}
+		usedRec := map[int]bool{}
 		for _, r := range recs {
 			byAname[r.aname] = r
 		}
@@ -121,17 +122,44 @@ func resolvePeriod(db *sql.DB, obdobi string, org int, st map[string]int) error 
 			switch s.source {
 			case "aname":
 				if r, ok := byAname[int(s.aname.Int64)]; ok {
+					if r.idOsoba > 0 && !labelHasSurname(s.label, surname[r.idOsoba]) {
+						// anchor numbering of the HTML and rec disagree: repair by surname within the part
+						s.idOsoba, s.idBod, s.druh = sql.NullInt64{}, sql.NullInt64{}, 0
+						pos := 0
+						for k, x := range recs {
+							if x.aname == r.aname {
+								pos = k
+							}
+						}
+						if k := pickBySurname(recs, usedRec, s.label, surname, pos); k >= 0 {
+							r = recs[k]
+							s.aname = sql.NullInt64{Int64: int64(r.aname), Valid: true}
+							st["aname_repaired_by_surname"]++
+						} else {
+							st["aname_surname_mismatch_unresolved"]++
+							break
+						}
+					}
 					s.idOsoba = sql.NullInt64{Int64: int64(r.idOsoba), Valid: r.idOsoba > 0}
 					s.idBod = nz(r.idBod)
 					s.druh = r.druh
 				}
 			case "order":
-				k := int(-s.aname.Int64) - 1
-				if s.aname.Int64 < 0 && k < len(recs) {
-					r := recs[k]
-					s.aname = sql.NullInt64{Int64: int64(r.aname), Valid: true}
-					s.idOsoba = sql.NullInt64{Int64: int64(r.idOsoba), Valid: r.idOsoba > 0}
-					s.idBod, s.druh = nz(r.idBod), r.druh
+				// 2017ps anonymous anchors (plan 2, §5.3): the rec row of this part whose surname
+				// appears in the header; order decides only between several matches; no match → NULL.
+				if s.aname.Int64 < 0 {
+					k := pickBySurname(recs, usedRec, s.label, surname, int(-s.aname.Int64)-1)
+					s.aname, s.idOsoba, s.idBod, s.druh = sql.NullInt64{}, sql.NullInt64{}, sql.NullInt64{}, 0
+					if k >= 0 {
+						r := recs[k]
+						usedRec[k] = true
+						s.aname = sql.NullInt64{Int64: int64(r.aname), Valid: true}
+						s.idOsoba = sql.NullInt64{Int64: int64(r.idOsoba), Valid: r.idOsoba > 0}
+						s.idBod, s.druh = nz(r.idBod), r.druh
+						st["order_surname_matched"]++
+					} else {
+						st["order_surname_unmatched"]++
+					}
 				}
 			case "href":
 				hrefIdx = append(hrefIdx, i)
@@ -262,6 +290,25 @@ func countOrder(ss []speechRow) int {
 
 // labelHasSurname reports whether a header such as "pokračuje Marek Novák" contains the
 // folded surname as a word.
+// pickBySurname returns the index of the rec row whose surname is in the label: the unused
+// match closest to the anchor's position `pos` (order breaks ties); -1 when none matches.
+func pickBySurname(recs []recRow, used map[int]bool, label string, surname map[int]string, pos int) int {
+	best, bestDist := -1, 1<<30
+	for k, r := range recs {
+		if used[k] || !labelHasSurname(label, surname[r.idOsoba]) {
+			continue
+		}
+		d := k - pos
+		if d < 0 {
+			d = -d
+		}
+		if d < bestDist {
+			best, bestDist = k, d
+		}
+	}
+	return best
+}
+
 func labelHasSurname(label, folded string) bool {
 	if folded == "" {
 		return false

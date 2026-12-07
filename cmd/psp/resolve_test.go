@@ -61,3 +61,22 @@ func TestVoteLabel(t *testing.T) {
 		t.Error(isoWeek("2025-12-29"))
 	}
 }
+
+func TestPickBySurname(t *testing.T) {
+	recs := []recRow{{aname: 1, idOsoba: 10}, {aname: 2, idOsoba: 20}, {aname: 3, idOsoba: 10}}
+	sn := map[int]string{10: "novak", 20: "svoboda"}
+	used := map[int]bool{}
+	if k := pickBySurname(recs, used, "Poslanec Jan Novák", sn, 2); k != 2 {
+		t.Fatalf("closest match by order: got %d", k)
+	}
+	used[2] = true
+	if k := pickBySurname(recs, used, "Poslanec Jan Novák", sn, 2); k != 0 {
+		t.Fatalf("next unused match: got %d", k)
+	}
+	if k := pickBySurname(recs, used, "Ministr Petr Dvořák", sn, 0); k != -1 {
+		t.Fatalf("no match must be -1, got %d", k)
+	}
+	if k := pickBySurname(recs, used, "Místopředsedkyně PSP Svoboda", sn, 0); k != 1 {
+		t.Fatalf("got %d", k)
+	}
+}
