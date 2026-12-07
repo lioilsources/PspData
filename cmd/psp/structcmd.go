@@ -237,11 +237,13 @@ func runCheck(args []string) error {
 	rows.Close()
 	c := checker(db, envOr("PSP_PROCESSED", ""))
 	counts := map[string]int{}
-	tx, err := db.Begin()
-	if err != nil {
-		return err
+	// evaluate first: the checker reads through db, and the app database has one connection,
+	// so a transaction held open during the checks would deadlock
+	type result struct {
+		id string
+		v  tab.Verdict
 	}
-	defer tx.Rollback()
+	var results []result
 	for _, r := range todo {
 		var v tab.Verdict
 		switch {
@@ -257,12 +259,21 @@ func runCheck(args []string) error {
 				v = c.Check(s, tab.Context{IDOsoba: r.osoba, Date: r.date, IDTisk: r.tisk, Obdobi: r.obdobi})
 			}
 		}
+		results = append(results, result{r.id, v})
+	}
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	for _, x := range results {
+		v := x.v
 		ev, _ := json.Marshal(v.Evidence)
-		if _, err := tx.Exec(`UPDATE verdict SET superseded_by = ? WHERE statement_id = ? AND superseded_by IS NULL`, run, r.id); err != nil {
+		if _, err := tx.Exec(`UPDATE verdict SET superseded_by = ? WHERE statement_id = ? AND superseded_by IS NULL`, run, x.id); err != nil {
 			return err
 		}
 		if _, err := tx.Exec(`INSERT INTO verdict (statement_id, method, label, reason, evidence, run_id) VALUES (?,?,?,?,?,?)`,
-			r.id, tab.Method, v.Label, nullStr(v.Reason), string(ev), run); err != nil {
+			x.id, tab.Method, v.Label, nullStr(v.Reason), string(ev), run); err != nil {
 			return err
 		}
 		counts[v.Label]++
