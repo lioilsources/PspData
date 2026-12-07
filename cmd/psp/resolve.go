@@ -143,6 +143,19 @@ func resolvePeriod(db *sql.DB, obdobi string, org int, st map[string]int) error 
 					s.idOsoba = sql.NullInt64{Int64: int64(r.idOsoba), Valid: r.idOsoba > 0}
 					s.idBod = nz(r.idBod)
 					s.druh = r.druh
+				} else if len(recs) > 0 {
+					// the anchor number is not in rec (2006ps numbers anchors differently): pick
+					// the rec row by surname, the anchor number only breaks ties
+					pos := min(max(int(s.aname.Int64)-1, 0), len(recs)-1)
+					if k := pickBySurname(recs, usedRec, s.label, surname, pos); k >= 0 {
+						r := recs[k]
+						s.aname = sql.NullInt64{Int64: int64(r.aname), Valid: true}
+						s.idOsoba = sql.NullInt64{Int64: int64(r.idOsoba), Valid: r.idOsoba > 0}
+						s.idBod, s.druh = nz(r.idBod), r.druh
+						st["aname_missing_matched_by_surname"]++
+					} else {
+						st["aname_missing_unmatched"]++
+					}
 				}
 			case "order":
 				// 2017ps anonymous anchors (plan 2, §5.3): the rec row of this part whose surname

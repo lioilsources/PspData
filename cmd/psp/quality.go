@@ -63,7 +63,13 @@ func runQuality(args []string) error {
 		n := one(db, `SELECT count(*) `+sp, o)
 		noID := one(db, `SELECT count(*) `+sp+` AND s.id_osoba IS NULL`, o)
 		add(gate{"speeches", n, "measure", nil})
-		add(gate{"speeches_without_id_osoba_pct", pct(noID, n), "≤ 1", pass(pct(noID, n) <= 1)})
+		// anchors are numbered in psp.rec order: without rec a speech cannot be attributed, so the
+		// gate counts parts covered by rec; the rest is a measure (parts_waiting_for_rec)
+		recOnly := ` AND EXISTS (SELECT 1 FROM psp.rec r WHERE r.id_steno = s.id_steno)`
+		nRec := one(db, `SELECT count(*) `+sp+recOnly, o)
+		noIDRec := one(db, `SELECT count(*) `+sp+recOnly+` AND s.id_osoba IS NULL`, o)
+		add(gate{"speeches_without_id_osoba_pct (all parts)", pct(noID, n), "measure", nil})
+		add(gate{"speeches_without_id_osoba_pct", pct(noIDRec, nRec), "≤ 1 (parts with rec)", pass(pct(noIDRec, nRec) <= 1)})
 		cont := one(db, `SELECT count(*) `+sp+` AND s.id_source = 'continuation'`, o)
 		contLinked := one(db, `SELECT count(*) `+sp+` AND s.id_source = 'continuation' AND s.continues IS NOT NULL`, o)
 		add(gate{"continuations_linked_pct", pct(contLinked, cont), "measure", nil})
@@ -75,8 +81,7 @@ func runQuality(args []string) error {
 		add(gate{"label_contains_surname_pct", pct(ok, tot), fmt.Sprintf("≥ %v", labelTarget[o]), pass(pct(ok, tot) >= labelTarget[o])})
 		// id_bod comes from psp.rec, which psp.cz publishes days after the part: the gate counts
 		// only parts that rec already covers, the rest is reported as waiting.
-		withRec := ` AND EXISTS (SELECT 1 FROM psp.rec r WHERE r.id_steno = s.id_steno)`
-		nRec := one(db, `SELECT count(*) `+sp+withRec, o)
+		withRec := recOnly
 		bod := one(db, `SELECT count(*) `+sp+withRec+` AND s.id_bod IS NOT NULL`, o)
 		add(gate{"speeches_with_id_bod_pct", pct(bod, nRec), fmt.Sprintf("≥ %v", bodTarget[o]), pass(pct(bod, nRec) >= bodTarget[o])})
 		add(gate{"parts_waiting_for_rec", one(db, `SELECT count(*) FROM part p WHERE obdobi = ? AND NOT EXISTS (SELECT 1 FROM psp.rec r WHERE r.id_steno = p.id_steno)`, o), "measure", nil})
