@@ -25,7 +25,7 @@ import common_text as T  # noqa: E402
 DATA = os.environ.get("PSP_DATA", "/cold/datasets/psp")
 SR = 16000
 MODELS = {"fw-turbo": "deepdml/faster-whisper-large-v3-turbo-ct2", "hf-turbo": "openai/whisper-large-v3-turbo",
-          "hf-v3": "openai/whisper-large-v3"}
+          "hf-v3": "openai/whisper-large-v3", "nemo-canary": "nvidia/canary-1b-v2", "nemo-parakeet": "nvidia/parakeet-tdt-0.6b-v3"}
 
 
 def load_audio_bytes(b, ext):
@@ -108,6 +108,12 @@ class Model:
         src = MODELS.get(name, name)
         if not torch.cuda.is_available():
             sys.exit("CUDA not available: refusing to run on CPU")
+        if name.startswith("nemo-"):  # separate venv /cold/venvs/nemo (U14)
+            import nemo.collections.asr as nemo_asr
+            self.kind = "nemo"
+            self.m = nemo_asr.models.ASRModel.from_pretrained(src).to("cuda").eval()
+            self.nemo_kw = {"source_lang": "cs", "target_lang": "cs"} if "canary" in name else {}
+            return
         if name.startswith("fw-") or os.path.exists(os.path.join(src, "model.bin")):
             from faster_whisper import WhisperModel
             self.kind, self.m = "fw", WhisperModel(src, device="cuda", compute_type="float16")
@@ -120,8 +126,22 @@ class Model:
                                  feature_extractor=self.proc.feature_extractor, chunk_length_s=30, batch_size=16,
                                  torch_dtype=torch.float16, device="cuda")
 
+    def _nemo(self, audios):
+        import tempfile
+        import soundfile as sf
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for i, a in enumerate(audios):
+                p = os.path.join(d, f"{i}.wav")
+                sf.write(p, a, SR)
+                paths.append(p)
+            out = self.m.transcribe(paths, batch_size=len(paths), verbose=False, **self.nemo_kw)
+        return [o.text if hasattr(o, "text") else str(o) for o in out]
+
     def short(self, audios):
         """Batch of ≤ 30 s clips → texts."""
+        if self.kind == "nemo":
+            return self._nemo(audios)
         if self.kind == "fw":
             out = []
             for a in audios:
@@ -137,6 +157,9 @@ class Model:
         return self.proc.batch_decode(ids, skip_special_tokens=True)
 
     def long(self, audio):
+        if self.kind == "nemo":  # plain 30 s chunks; no overlap merging
+            chunks = [audio[i:i + 30 * SR] for i in range(0, len(audio), 30 * SR)]
+            return " ".join(t for k in range(0, len(chunks), 16) for t in self._nemo(chunks[k:k + 16]))
         if self.kind == "fw":
             segs, _ = self.m.transcribe(audio, language="cs", beam_size=1, vad_filter=True)
             return " ".join(s.text.strip() for s in segs)

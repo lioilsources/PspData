@@ -152,7 +152,8 @@ def main():
     model.generation_config.forced_decoder_ids = None
     model.gradient_checkpointing_enable()
     model.config.use_cache = False
-    prefix = proc.tokenizer.convert_tokens_to_ids(["<|startoftranscript|>", "<|cs|>", "<|transcribe|>", "<|notimestamps|>"])
+    # labels start after <|startoftranscript|>: the model shifts labels right and prepends it itself
+    prefix = proc.tokenizer.convert_tokens_to_ids(["<|cs|>", "<|transcribe|>", "<|notimestamps|>"])
 
     train = load_jsonl(os.path.join(DATA, "asr", "train.jsonl"))
     dev = load_jsonl(os.path.join(DATA, "asr", "dev.jsonl"))
