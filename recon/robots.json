@@ -1,0 +1,157 @@
+{
+  "content": "User-agent: *\nDisallow: /pics/\nDisallow: /img/\nDisallow: /css2/\nDisallow: /css/\nDisallow: /vz/\nDisallow: /ib\nDisallow: /cgi-bin/ascii/ib\nDisallow: /cgi-bin/win/ib\nDisallow: /cgi-bin/mac/ib\nDisallow: /cgi-bin/pcl2/ib\nDisallow: /cgi-bin/eng/eknih\nDisallow: /cgi-bin/eng/rapid\nDisallow: /cgi-bin/listek\nDisallow: /archiv2\nDisallow: /cgi-bin/win/archiv2\nDisallow: /cgi-bin/eng/archiv2\nDisallow: /cgi-bin/ascii/archiv2\nDisallow: /sqw/hl.sqw\nDisallow: /sqw/hlasovani.sqw\nDisallow: /sqw/hlasy.sqw\nDisallow: /sqw/phlasa.sqw\nDisallow: /sqw/pstat.sqw\nDisallow: /sqw/sbirka.sqw?k=2\nDisallow: /doc/\nDisallow: /sqw/hp.sqw/\nDisallow: /sqw/text/orig2.sqw\nDisallow: /*.mp3$\n",
+  "crawl_delay": "",
+  "fetched_at": "2026-12-07T09:50:07.975752565Z",
+  "last_modified": "Sat, 02 Jul 2022 16:52:54 GMT",
+  "needed_paths": {
+    "/doc/": "DISALLOWED by /doc/",
+    "/eknih/2021ps/audio/2022/01/05/2022010509080922.mp3": "DISALLOWED by /*.mp3$",
+    "/eknih/2021ps/audio/2022/01/05/index.htm": "allowed",
+    "/eknih/2021ps/stenprot/001schuz/s001001.htm": "allowed",
+    "/eknih/cdrom/opendata/poslanci.zip": "allowed",
+    "/sqw/historie.sqw?o=9\u0026t=1": "allowed",
+    "/sqw/hlasy.sqw?g=1": "DISALLOWED by /sqw/hlasy.sqw",
+    "/sqw/hp.sqw?k=1300": "allowed",
+    "/sqw/text/orig2.sqw?idd=1": "DISALLOWED by /sqw/text/orig2.sqw",
+    "/sqw/text/tiskt.sqw?O=9\u0026CT=1": "allowed"
+  },
+  "rules": [
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/pics/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/img/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/css2/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/css/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/vz/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/ib"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/ascii/ib"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/win/ib"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/mac/ib"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/pcl2/ib"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/eng/eknih"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/eng/rapid"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/listek"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/archiv2"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/win/archiv2"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/eng/archiv2"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/cgi-bin/ascii/archiv2"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/hl.sqw"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/hlasovani.sqw"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/hlasy.sqw"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/phlasa.sqw"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/pstat.sqw"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/sbirka.sqw?k=2"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/doc/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/hp.sqw/"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/sqw/text/orig2.sqw"
+    },
+    {
+      "agent": "*",
+      "kind": "disallow",
+      "path": "/*.mp3$"
+    }
+  ],
+  "status": 304,
+  "url": "https://www.psp.cz/robots.txt"
+}

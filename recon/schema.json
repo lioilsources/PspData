@@ -1,0 +1,2747 @@
+{
+  "tables": [
+    {
+      "table": "typ_organu",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Orgány mají svůj typ, tyto typy mají hiearchickou strukturu.",
+      "columns": [
+        {
+          "name": "id_typ_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu orgánu"
+        },
+        {
+          "name": "typ_id_typ_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor nadřazeného typu orgánu (typ_organu:id_typ_org), pokud je null či nevyplněno, pak nemá nadřazený typ"
+        },
+        {
+          "name": "nazev_typ_org_cz",
+          "type": "char(X)",
+          "description_verbatim": "Název typu orgánu v češtině"
+        },
+        {
+          "name": "nazev_typ_org_en",
+          "type": "char(X)",
+          "description_verbatim": "Název typu orgánu v angličtině"
+        },
+        {
+          "name": "typ_org_obecny",
+          "type": "int",
+          "description_verbatim": "Obecný typ orgánu, pokud je vyplněný, odpovídá záznamu v typ_organu:id_typ_org. Pomocí tohoto sloupce lze najít např. všechny výbory v různých typech zastupitelských sborů."
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita při výpisu"
+        }
+      ],
+      "refs": [
+        {
+          "column": "typ_id_typ_org",
+          "ref_table": "typ_organu",
+          "ref_column": "id_typ_org"
+        },
+        {
+          "column": "typ_org_obecny",
+          "ref_table": "typ_organu",
+          "ref_column": "id_typ_org"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "typ_funkce",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Tabulka definuje typ funkce v orgánu - pro každý typ orgánu jsou definovány typy funkcí. Texty názvů typu funkce se používají při výpisu namísto textů v funkce:nazev_funkce_LL .",
+      "columns": [
+        {
+          "name": "id_typ_funkce",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu funkce"
+        },
+        {
+          "name": "id_typ_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu orgánu, viz typ_organu:id_typ_org"
+        },
+        {
+          "name": "typ_funkce_cz",
+          "type": "char(X)",
+          "description_verbatim": "Název typu funkce v češtině"
+        },
+        {
+          "name": "typ_funkce_en",
+          "type": "char(X)",
+          "description_verbatim": "Název typu funkce v angličtině"
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita při výpisu"
+        },
+        {
+          "name": "typ_funkce_obecny",
+          "type": "int",
+          "description_verbatim": "Obecný typ funkce, 1 - předseda, 2 - místopředseda, 3 - ověřovatel, jiné hodnoty se nepoužívají."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_typ_org",
+          "ref_table": "typ_organu",
+          "ref_column": "id_typ_org"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "funkce",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Tabulka funkce vytváří záznam mezi orgánem a typem funkce, názvy v funkce:nazev_funkce_LL se používají pouze interně slouží k definování pořadí funkcionářů v případech, kdy je toto pořadí určeno.",
+      "columns": [
+        {
+          "name": "id_funkce",
+          "type": "int",
+          "description_verbatim": "Identifikátor funkce, používá se v zarazeni:id_fo"
+        },
+        {
+          "name": "id_organ",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu, viz organy:id_organ"
+        },
+        {
+          "name": "id_typ_funkce",
+          "type": "int",
+          "description_verbatim": "Typ funkce, viz typ_funkce:id_typ_funkce"
+        },
+        {
+          "name": "nazev_funkce_cz",
+          "type": "char(X)",
+          "description_verbatim": "Název funkce, pouze pro interní použití"
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita výpisu"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_funkce",
+          "ref_table": "zarazeni",
+          "ref_column": "id_fo"
+        },
+        {
+          "column": "id_organ",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_typ_funkce",
+          "ref_table": "typ_funkce",
+          "ref_column": "id_typ_funkce"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "organy",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Některé orgány mají nadřazený orgán a pak je položka organy:organ_id_organ vyplněna, přičemž pouze v některých případech se tyto vazby využívají.",
+      "columns": [
+        {
+          "name": "id_organ",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu"
+        },
+        {
+          "name": "organ_id_organ",
+          "type": "int",
+          "description_verbatim": "Identifikátor nadřazeného orgánu, viz organy:id_organ"
+        },
+        {
+          "name": "id_typ_organu",
+          "type": "int",
+          "description_verbatim": "Typ orgánu, viz typ_organu:id_typ_organu"
+        },
+        {
+          "name": "zkratka",
+          "type": "char(X)",
+          "description_verbatim": "Zkratka orgánu, bez diakritiky, v některých připadech se zkratka při zobrazení nahrazuje jiným názvem"
+        },
+        {
+          "name": "nazev_organu_cz",
+          "type": "char(X)",
+          "description_verbatim": "Název orgánu v češtině"
+        },
+        {
+          "name": "nazev_organu_en",
+          "type": "char(X)",
+          "description_verbatim": "Název orgánu v angličtině"
+        },
+        {
+          "name": "od_organ",
+          "type": "date",
+          "description_verbatim": "Ustavení orgánu"
+        },
+        {
+          "name": "do_organ",
+          "type": "date",
+          "description_verbatim": "Ukončení orgánu"
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita výpisu orgánů"
+        },
+        {
+          "name": "cl_organ_base",
+          "type": "int",
+          "description_verbatim": "Pokud je nastaveno na 1, pak při výpisu členů se nezobrazují záznamy v tabulkce zarazeni kde cl_funkce == 0. Toto chování odpovídá tomu, že v některých orgánech nejsou členové a teprve z nich se volí funkcionáři, ale přímo se volí do určité funkce."
+        }
+      ],
+      "refs": [
+        {
+          "column": "organ_id_organ",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_typ_organu",
+          "ref_table": "typ_organu",
+          "ref_column": "id_typ_organu"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "osoby",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Obsahuje jména osob, které jsou zařazeni v orgánech. Vzhledem k tomu, že k jednoznačnému rozlišení osob často není dostatek informací, je možné, že ne všechny záznamy odkazují na jedinečné osoby, tj. některé osoby jsou v tabulce vícekrát.",
+      "columns": [
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Identifikátor osoby"
+        },
+        {
+          "name": "pred",
+          "type": "char(X)",
+          "description_verbatim": "Titul pred jmenem"
+        },
+        {
+          "name": "prijmeni",
+          "type": "char(X)",
+          "description_verbatim": "Příjmení, v některých případech obsahuje i dodatek typu \"st.\", \"ml.\""
+        },
+        {
+          "name": "jmeno",
+          "type": "char(X)",
+          "description_verbatim": "Jméno"
+        },
+        {
+          "name": "za",
+          "type": "char(X)",
+          "description_verbatim": "Titul za jménem"
+        },
+        {
+          "name": "narozeni",
+          "type": "date",
+          "description_verbatim": "Datum narození, pokud neznámo, pak 1. 1. 1900."
+        },
+        {
+          "name": "pohlavi",
+          "type": "char(X)",
+          "description_verbatim": "Pohlaví, \"M\" jako muž, ostatní hodnoty žena"
+        },
+        {
+          "name": "zmena",
+          "type": "date",
+          "description_verbatim": "Datum posledni změny"
+        },
+        {
+          "name": "umrti",
+          "type": "date",
+          "description_verbatim": "Datum úmrtí"
+        }
+      ],
+      "refs": null,
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "zarazeni",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Obsahuje data zařazení v orgánu nebo data funkcí osoby v orgánu. Pokud je zarazeni:do_o typu null, pak jde o aktuální zařazení.",
+      "columns": [
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Identifikátor osoby, viz osoba:id_osoba"
+        },
+        {
+          "name": "id_of",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu či funkce: pokud je zároveň nastaveno zarazeni:cl_funkce == 0, pak id_o odpovídá organy:id_organ, pokud cl_funkce == 1, pak odpovídá funkce:id_funkce."
+        },
+        {
+          "name": "cl_funkce",
+          "type": "int",
+          "description_verbatim": "Status členství nebo funce: pokud je rovno 0, pak jde o členství, pokud 1, pak jde o funkci."
+        },
+        {
+          "name": "od_o",
+          "type": "datetime(year to hour)",
+          "description_verbatim": "Zařazení od"
+        },
+        {
+          "name": "do_o",
+          "type": "datetime(year to hour)",
+          "description_verbatim": "Zařazení do"
+        },
+        {
+          "name": "od_f",
+          "type": "date",
+          "description_verbatim": "Mandát od. Nemusí být vyplněno a pokud je vyplněno, pak určuje datum vzniku mandátu a zarazeni:od_o obsahuje datum volby."
+        },
+        {
+          "name": "do_f",
+          "type": "date",
+          "description_verbatim": "Mandát do. Nemusí být vyplněno a pokud je vyplněno, určuje datum konce mandátu a zarazeni:do_o obsahuje datum ukončení zařazení."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "id_of",
+          "ref_table": "zarazeni",
+          "ref_column": "cl_funkce"
+        },
+        {
+          "column": "id_of",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_of",
+          "ref_table": "funkce",
+          "ref_column": "id_funkce"
+        },
+        {
+          "column": "od_f",
+          "ref_table": "zarazeni",
+          "ref_column": "od_o"
+        },
+        {
+          "column": "do_f",
+          "ref_table": "zarazeni",
+          "ref_column": "do_o"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "poslanec",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Uchovává další informace o poslanci vzhledem k volebnímu období: kontaktní údaje, adresa regionální kanceláře a podobně. Některé údaje jsou pouze v aktuálním volebním období.",
+      "columns": [
+        {
+          "name": "id_poslanec",
+          "type": "int",
+          "description_verbatim": "Identifikátor poslance"
+        },
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Identifikátor osoby, viz osoba:id_osoba"
+        },
+        {
+          "name": "id_kraj",
+          "type": "int",
+          "description_verbatim": "Volební kraj, viz organy:id_organ"
+        },
+        {
+          "name": "id_kandidatka",
+          "type": "int",
+          "description_verbatim": "Volební strana/hnutí, viz organy:id_organ, pouze odkazuje na stranu/hnutí, za kterou byl zvolen a nemusí mít souvislost s členstvím v poslaneckém klubu."
+        },
+        {
+          "name": "id_obdobi",
+          "type": "int",
+          "description_verbatim": "Volební období, viz organy:id_organ"
+        },
+        {
+          "name": "web",
+          "type": "char(X)",
+          "description_verbatim": "URL vlastních stránek poslance"
+        },
+        {
+          "name": "ulice",
+          "type": "char(X)",
+          "description_verbatim": "Adresa regionální kanceláře, ulice."
+        },
+        {
+          "name": "obec",
+          "type": "char(X)",
+          "description_verbatim": "Adresa regionální kanceláře, obec."
+        },
+        {
+          "name": "psc",
+          "type": "char(X)",
+          "description_verbatim": "Adresa regionální kanceláře, PSČ."
+        },
+        {
+          "name": "email",
+          "type": "char(X)",
+          "description_verbatim": "E-mailová adresa poslance, případně obecná posta@psp.cz."
+        },
+        {
+          "name": "telefon",
+          "type": "char(X)",
+          "description_verbatim": "Adresa regionální kanceláře, telefon."
+        },
+        {
+          "name": "fax",
+          "type": "char(X)",
+          "description_verbatim": "Adresa regionální kanceláře, fax."
+        },
+        {
+          "name": "psp_telefon",
+          "type": "char(X)",
+          "description_verbatim": "Telefonní číslo do kanceláře v budovách PS."
+        },
+        {
+          "name": "facebook",
+          "type": "char(X)",
+          "description_verbatim": "URL stránky služby Facebook."
+        },
+        {
+          "name": "foto",
+          "type": "int",
+          "description_verbatim": "Pokud je rovno 1, pak existuje fotografie poslance, viz níže."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "id_kraj",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_kandidatka",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_obdobi",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "pkgps",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Obsahuje GPS souřadnice regionálních kanceláří poslanců.",
+      "columns": [
+        {
+          "name": "id_poslanec",
+          "type": "int",
+          "description_verbatim": "Identifikátor poslance, viz poslanec:id_poslanec"
+        },
+        {
+          "name": "adresa",
+          "type": "char(X)",
+          "description_verbatim": "Adresa kanceláře, jednotlivé položky jsou odděleny středníkem"
+        },
+        {
+          "name": "sirka",
+          "type": "char(X)",
+          "description_verbatim": "Severní šířka, WGS 84, formát GG.AABBCCC, GG = stupně, AA - minuty, BB - vteřiny, CCC - tisíciny vteřin"
+        },
+        {
+          "name": "delka",
+          "type": "char(X)",
+          "description_verbatim": "Východní délka, WGS 84, formát GG.AABBCCC, GG = stupně, AA - minuty, BB - vteřiny, CCC - tisíciny vteřin"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_poslanec",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "osoba_extra",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "intro_verbatim": "Obsahuje vazby na externí systémy. Je-li typ = 1, pak jde o vazbu na evidenci senátorů na senat.cz",
+      "columns": [
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Identifikátor osoby, viz osoba:id_osoba"
+        },
+        {
+          "name": "id_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu, viz organy:id_organ"
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ záznamu, viz výše."
+        },
+        {
+          "name": "obvod",
+          "type": "int",
+          "description_verbatim": "Je-li typ = 1, pak jde o číslo senátního obvodu"
+        },
+        {
+          "name": "strana",
+          "type": "char(X)",
+          "description_verbatim": "Je-li typ = 1, pak jde o název volební strany/hnutí či označení nezávislého kandidáta"
+        },
+        {
+          "name": "id_external",
+          "type": "int",
+          "description_verbatim": "Je-li typ = 1, pak je to identifikátor senátora na senat.cz"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "id_org",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "hl_hlasovani",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "V souborech uložena jako hlXXXXs.unl, kde XXXX je reference volebního období.",
+      "file_note": "V souborech uložena jako hlXXXXs.unl, kde XXXX je reference volebního období.",
+      "columns": [
+        {
+          "name": "id_hlasovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování"
+        },
+        {
+          "name": "id_organ",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu, viz organy:id_organ"
+        },
+        {
+          "name": "schuze",
+          "type": "int",
+          "description_verbatim": "Číslo schůze"
+        },
+        {
+          "name": "cislo",
+          "type": "int",
+          "description_verbatim": "Číslo hlasování"
+        },
+        {
+          "name": "bod",
+          "type": "int",
+          "description_verbatim": "Bod pořadu schůze; je-li menší než 1, pak jde o procedurální hlasování nebo o hlasování k bodům, které v době hlasování neměly přiděleno číslo."
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "description_verbatim": "Datum hlasování"
+        },
+        {
+          "name": "čas",
+          "type": "datetime(hour to minute)",
+          "description_verbatim": "Čas hlasování"
+        },
+        {
+          "name": "pro",
+          "type": "int",
+          "description_verbatim": "Počet hlasujících pro"
+        },
+        {
+          "name": "proti",
+          "type": "int",
+          "description_verbatim": "Počet hlasujících proti"
+        },
+        {
+          "name": "zdrzel",
+          "type": "int",
+          "description_verbatim": "Počet hlasujících zdržel se, tj. stiskl tlačítko X"
+        },
+        {
+          "name": "nehlasoval",
+          "type": "int",
+          "description_verbatim": "Počet přihlášených, kteří nestiskli žádné tlačítko"
+        },
+        {
+          "name": "prihlaseno",
+          "type": "int",
+          "description_verbatim": "Počet přihlášených poslanců"
+        },
+        {
+          "name": "kvorum",
+          "type": "int",
+          "description_verbatim": "Kvórum, nejmenší počet hlasů k přijetí návrhu"
+        },
+        {
+          "name": "druh_hlasovani",
+          "type": "char(X)",
+          "description_verbatim": "Druh hlasování: N - normální, R - ruční (nejsou známy hlasování jednotlivých poslanců), E - vinou technické závady nejsou dostupná všechna data k hlasování, např. výsledky hlasování jednotlivých poslanců."
+        },
+        {
+          "name": "vysledek",
+          "type": "char(X)",
+          "description_verbatim": "Výsledek: A - přijato, R - zamítnuto, jinak zmatečné hlasování (X = výsledek neznámý, Q = výsledek neznámý u neveřejného hlasování, K = nedosaženo kvóra)"
+        },
+        {
+          "name": "nazev_dlouhy",
+          "type": "char(X)",
+          "description_verbatim": "Dlouhý název bodu hlasování"
+        },
+        {
+          "name": "nazev_kratky",
+          "type": "char(X)",
+          "description_verbatim": "Krátký název bodu hlasování"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_organ",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "hl_poslanec",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "Tabulka zaznamenává výsledek hlasování jednotlivého poslance. V souborech uložena jako hlXXXXhN.unl, kde XXXX je reference volebního období a N je číslo části. V 6. a 7. volebním období obsahuje část č. 1 hlasování 1. až 50. schůze, část č. 2 hlasování od 51. schůze.",
+      "file_note": "V souborech uložena jako hlXXXXhN.unl, kde XXXX je reference volebního období a N je číslo části.",
+      "columns": [
+        {
+          "name": "id_poslanec",
+          "type": "int",
+          "description_verbatim": "Identifikátor poslance, viz poslanec:id_poslanec"
+        },
+        {
+          "name": "id_hlasovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování, viz hl_hlasovani:id_hlasovani"
+        },
+        {
+          "name": "vysledek",
+          "type": "char(X)",
+          "description_verbatim": "Hlasování jednotlivého poslance. 'A' - ano, 'B' nebo 'N' - ne, 'C' - zdržel se (stiskl tlačítko X), 'F' - nehlasoval (byl přihlášen, ale nestiskl žádné tlačítko), '@' - nepřihlášen, 'M' - omluven, 'W' - hlasování před složením slibu poslance, 'K' - zdržel se/nehlasoval. Viz úvodní vysvětlení zpracování výsledků hlasování."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_poslanec",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        },
+        {
+          "column": "id_hlasovani",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "omluvy",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "Tabulka zaznamenává časové ohraničení omluv poslanců z jednání Poslanecké sněmovny. Omluvy poslanců sděluje předsedající na začátku nebo v průběhu jednacího dne. Data z tabulky se použijí pouze k nahrazení výsledku typu '@', tj. pokud výsledek hlasování jednotlivého poslance je nepřihlášen, pak pokud zároveň čas hlasování spadá do časového intervalu omluvy, pak se za výsledek považuje 'M', tj. omluven. Pokud je poslanec omluven a zároveň je přihlášen, pak výsledek jeho hlasování má přednost před omluvou.",
+      "columns": [
+        {
+          "name": "id_organ",
+          "type": "int",
+          "description_verbatim": "Identifikátor volebního období, viz organy:id_organ"
+        },
+        {
+          "name": "id_poslanec",
+          "type": "int",
+          "description_verbatim": "Identifikátor poslance, viz poslanec:id_poslanec"
+        },
+        {
+          "name": "den",
+          "type": "date",
+          "description_verbatim": "Datum omluvy"
+        },
+        {
+          "name": "od",
+          "type": "datetime(hour to minute)",
+          "description_verbatim": "Čas začátku omluvy, pokud je null, pak i omluvy:do je null a jedná se o omluvu na celý jednací den."
+        },
+        {
+          "name": "do",
+          "type": "datetime(hour to minute)",
+          "description_verbatim": "Čas konce omluvy, pokud je null, pak i omluvy:od je null a jedná se o omluvu na celý jednací den."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_organ",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_poslanec",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        },
+        {
+          "column": "od",
+          "ref_table": "omluvy",
+          "ref_column": "do"
+        },
+        {
+          "column": "do",
+          "ref_table": "omluvy",
+          "ref_column": "od"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "hl_check",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "Tabulka eviduje zpochybnění výsledků hlasování a případné opakované hlasování. V souborech uložena jako hlXXXXz.unl, kde XXXX je reference volebního období.",
+      "file_note": "V souborech uložena jako hlXXXXz.unl, kde XXXX je reference volebního období.",
+      "columns": [
+        {
+          "name": "id_hlasovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování, viz hl_hlasovani:id_hlasovani, které bylo zpochybněno."
+        },
+        {
+          "name": "turn",
+          "type": "int",
+          "description_verbatim": "Číslo stenozáznamu, ve kterém je první zmínka o zpochybnění hlasování."
+        },
+        {
+          "name": "mode",
+          "type": "int",
+          "description_verbatim": "Typ zpochybnění: 0 - žádost o opakování hlasování - v tomto případě se o této žádosti neprodleně hlasuje a teprve je-li tato žádost přijata, je hlasování opakováno; 1 - pouze sdělení pro stenozáznam, není požadováno opakování hlasování."
+        },
+        {
+          "name": "id_h2",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování o žádosti o opakování hlasování, viz hl_hlasovani:id_hlasovani. Zaznamenává se poslední takové, které nebylo zpochybněno."
+        },
+        {
+          "name": "id_h3",
+          "type": "int",
+          "description_verbatim": "Identifikátor opakovaného hlasování, viz hl_hlasovani:id_hlasovani a hl_check:id_hlasovani. Zaznamenává se poslední takové, které nebylo zpochybněno."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_hlasovani",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        },
+        {
+          "column": "id_h2",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        },
+        {
+          "column": "id_h3",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        },
+        {
+          "column": "id_h3",
+          "ref_table": "hl_check",
+          "ref_column": "id_hlasovani"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "hl_zposlanec",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "Tabulka zaznamenává poslance, kteří oznámili zpochybnění hlasování, viz hl_check. V souborech uložena jako hlXXXXx.unl, kde XXXX je reference volebního období.",
+      "file_note": "V souborech uložena jako hlXXXXx.unl, kde XXXX je reference volebního období.",
+      "columns": [
+        {
+          "name": "id_hlasovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování, viz hl_hlasovani:id_hlasovani a hl_check:id_hlasovani, které bylo zpochybněno."
+        },
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Identifikátor poslance, který zpochybnil hlasování; viz osoby:id_osoba."
+        },
+        {
+          "name": "mode",
+          "type": "int",
+          "description_verbatim": "Typ zpochybnění, viz hl_check:mode."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_hlasovani",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        },
+        {
+          "column": "id_hlasovani",
+          "ref_table": "hl_check",
+          "ref_column": "id_hlasovani"
+        },
+        {
+          "column": "id_osoba",
+          "ref_table": "osoby",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "mode",
+          "ref_table": "hl_check",
+          "ref_column": "mode"
+        }
+      ],
+      "notes_after": [
+        ""
+      ]
+    },
+    {
+      "table": "hl_vazby",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "Uchovává vazbu mezi stenozázamem a hlasováním, tj. ve kterém stenozáznamu proběhlo hlasování. V souborech uložena jako hlXXXXv.unl, kde XXXX je reference volebního období.",
+      "file_note": "V souborech uložena jako hlXXXXv.unl, kde XXXX je reference volebního období.",
+      "columns": [
+        {
+          "name": "id_hlasovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování, viz hl_hlasovani:id_hlasovani"
+        },
+        {
+          "name": "turn",
+          "type": "int",
+          "description_verbatim": "Číslo stenozáznamu"
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ vazby: 0 - hlasování je v textu explicitně zmíněno a lze tedy vytvořit odkaz přímo na začátek hlasování, 1 - hlasování není v textu explicitně zmíněno, odkaz lze vytvořit pouze na stenozáznam jako celek."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_hlasovani",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        }
+      ]
+    },
+    {
+      "table": "zmatecne",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "intro_verbatim": "Uchovává hlasování, která byla prohlášena za zmatečné, tj. na jejich výsledek nebyl brán zřetel.",
+      "columns": [
+        {
+          "name": "id_hlasovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování, viz hl_hlasovani:id_hlasovani"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_hlasovani",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        }
+      ]
+    },
+    {
+      "table": "druh_tisku",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_druh",
+          "type": "int",
+          "description_verbatim": "Identifikátor druhu tisku"
+        },
+        {
+          "name": "druh_t",
+          "type": "char(X)",
+          "description_verbatim": "Typ druhu tisku: T - \"hlavní tisk\", Z - \"následný tisk\", X - historické druhy tisků"
+        },
+        {
+          "name": "nazev_druh",
+          "type": "char(X)",
+          "description_verbatim": "Název druhu tisku"
+        }
+      ],
+      "refs": null,
+      "notes_after": [
+        "Na základě druhu tisku se mění i reference sněmovního tisku: pro sněmovní tisky obsahující záležitosti Evropské unie (druh_tisku:id_druh in (41,45,46,47)) se za číslo tisku doplňuje -E, viz dále."
+      ]
+    },
+    {
+      "table": "typ_zakon",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Pokud se jedná o návrh zákona (druh_tisku in (1,2)), pak se dále rozlišuje typ navrhovatele, viz tisk:id_navrh (resp. se využívá pouze v případě druh_tisku = 2).",
+      "columns": [
+        {
+          "name": "id_navrh",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu navrhovatele"
+        },
+        {
+          "name": "druh_navrhovatele",
+          "type": "char(X)",
+          "description_verbatim": "Popis typu navrhovatele"
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "typ_stavu",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Projednávání sněmovního tisku probíhá jako stavový automat mezi jednotlivými stavy, které vyplývají z jednacího řádu. Tyto stavy jsou definovány typem stavu a druhem tisku. Tabulka typ_stavu obsahuje číselník typů stavů.",
+      "columns": [
+        {
+          "name": "id_typ",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu stavu projednávání tisku"
+        },
+        {
+          "name": "popis_stavu",
+          "type": "char(X)",
+          "description_verbatim": "Název typu stavu"
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "stavy",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_stav",
+          "type": "int",
+          "description_verbatim": "Identifikátor stavu"
+        },
+        {
+          "name": "id_typ",
+          "type": "int",
+          "description_verbatim": "Typ druhu stavu,typ_stavu:id_typ"
+        },
+        {
+          "name": "id_druh",
+          "type": "int",
+          "description_verbatim": "Typ druhu tisku, druh_tisku:id_druh"
+        },
+        {
+          "name": "popis",
+          "type": "char(X)",
+          "description_verbatim": "Popis stavu, případně informace k dalšímu projednávání"
+        },
+        {
+          "name": "lhuta",
+          "type": "int",
+          "description_verbatim": "Počet dní k možnému dalšímu postupu v projednávání tisku, viz stavy:lhuta_where"
+        },
+        {
+          "name": "lhuta_where",
+          "type": "int",
+          "description_verbatim": "Identifikátor přechodu, od něhož se bude počítat lhůta k dalšímu možnému postupu v projednávání tisku (viz prechody:id_prechod a stavy:lhuta). Výpočet není nutno provádět, je prováděn automaticky u každého tisku, viz tisk:dal. Navíc, pro některé stavy se použijí speciální vyjímky a lhůta může záviset na více údajích, viz tabulka hist."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_typ",
+          "ref_table": "typ_stavu",
+          "ref_column": "id_typ"
+        },
+        {
+          "column": "id_druh",
+          "ref_table": "druh_tisku",
+          "ref_column": "id_druh"
+        },
+        {
+          "column": "lhuta",
+          "ref_table": "stavy",
+          "ref_column": "lhuta_where"
+        },
+        {
+          "column": "lhuta_where",
+          "ref_table": "prechody",
+          "ref_column": "id_prechod"
+        },
+        {
+          "column": "lhuta_where",
+          "ref_table": "stavy",
+          "ref_column": "lhuta"
+        },
+        {
+          "column": "lhuta_where",
+          "ref_table": "tisk",
+          "ref_column": "dal"
+        }
+      ]
+    },
+    {
+      "table": "typ_akce",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Sněmovní tisk prochází při projednávání mezi jednotlivými stavy nebo v rámci stavu pomocí přechodů, tabulka typ_akce obsahuje textový popis typu přechodu.",
+      "columns": [
+        {
+          "name": "id_akce",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu přechodu"
+        },
+        {
+          "name": "popis_akce",
+          "type": "char(X)",
+          "description_verbatim": "Název typu přechodu"
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "prechody",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_prechod",
+          "type": "int",
+          "description_verbatim": "Identifikátor přechodu"
+        },
+        {
+          "name": "odkud",
+          "type": "int",
+          "description_verbatim": "Výchozí stav, viz stavy:id_stav"
+        },
+        {
+          "name": "kam",
+          "type": "int",
+          "description_verbatim": "Koncový stav, viz stavy:id_stav"
+        },
+        {
+          "name": "id_akce",
+          "type": "int",
+          "description_verbatim": "Typ akce, viz typ_prechodu:id_akce"
+        },
+        {
+          "name": "typ_prechodu",
+          "type": "int",
+          "description_verbatim": "Typ přechodu; 1 - dle aktuálního jednacího řádu, 2 - staré jednací řády, 3 - vyjímky a speciální přechody"
+        }
+      ],
+      "refs": [
+        {
+          "column": "odkud",
+          "ref_table": "stavy",
+          "ref_column": "id_stav"
+        },
+        {
+          "column": "kam",
+          "ref_table": "stavy",
+          "ref_column": "id_stav"
+        },
+        {
+          "column": "id_akce",
+          "ref_table": "typ_prechodu",
+          "ref_column": "id_akce"
+        }
+      ],
+      "notes_after": [
+        "Přechody určují způsob projednávání sněmovního tisku, resp. určují další možné legislativní kroky. Pokud je prechody:odkud rovno prechody:kam, pak tisk zůstává v témže stavu, ale v tom případě je důležité pořadí použití přechodů (viz tabulka hist).",
+        "Některé přechody vedou do stavů, které jsou více strukturované než by požadoval jednací řád právě z důvodu stanovení nutného způsobu projednávání a k zamezení nejednoznačnosti.",
+        "Vzhledem k nutnosti určovat lhůty k dalšímu projednávání, je ve stavech s nastavenou hodnotvou v stavy:lhuta_where obvykle požadováno vložení přechodu s touto hodnotou, tak, aby lhůtu bylo možno nastavit."
+      ]
+    },
+    {
+      "table": "tisky",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor tisku"
+        },
+        {
+          "name": "id_druh",
+          "type": "int",
+          "description_verbatim": "Druh tisku, viz druh_tisku:id_druh"
+        },
+        {
+          "name": "id_stav",
+          "type": "int",
+          "description_verbatim": "Stav tisku, viz stavy:id_stav. Tisk je projednaný, pokud je u tisky:id_stav = stavy:id_stav a stavy:id_typ == 6, stav tisku odpovídá výstupnímu stavu posledního přechodu v historii projednávání, viz tabulka hist."
+        },
+        {
+          "name": "ct",
+          "type": "int",
+          "description_verbatim": "Číslo tisku, resp. část reference tisku. Pokud je tisk:id_druh in (41,45,46,47), pak do reference k číslu tisku patří i -E."
+        },
+        {
+          "name": "cislo_za",
+          "type": "int",
+          "description_verbatim": "Číslo \"za lomítkem\", resp. část reference tisku. Obvykle je rovno 0, v jiných hodnotách se zpravidla jedná o opravené/přepracované verze dokumentu. Zobrazuje se u tisků od poloviny 1. volebního období PS, 1993-1996, viz výše."
+        },
+        {
+          "name": "id_navrh",
+          "type": "int",
+          "description_verbatim": "Typ navrhovatele, viz typ_zakon:id_typ, vyplněno pouze je-li tisky:id_druh = 2 (nevládní návrhy zákonů)."
+        },
+        {
+          "name": "id_org",
+          "type": "int",
+          "description_verbatim": "Orgán navrhovatele, viz organy:id_org. Vyplněno pouze pokud navrhovatelem je instituce či orgán."
+        },
+        {
+          "name": "id_org_obd",
+          "type": "int",
+          "description_verbatim": "Volební období, viz organy:id_org."
+        },
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Navrhovatel či jeho zástupce, viz osoba:id_osoba. Pokud je více navrhovatelů, pak záznamy o nich jsou uloženy v tabulce predkladatel."
+        },
+        {
+          "name": "navrhovatel",
+          "type": "char(X)",
+          "description_verbatim": "Textový popis navrhovatele. Používá se k doplnění navrhovatele, resp. jeho zástupce, který vychází z typu tisku a druhu navrhovatele, viz tisky:id_druh a tisky:id_navrh, případně u skupiny poslanců ze seznamu předkladatelů, viz tabulka predkladatel."
+        },
+        {
+          "name": "nazev_tisku",
+          "type": "char(X)",
+          "description_verbatim": "Zkrácený název sněmovního tisku."
+        },
+        {
+          "name": "predlozeno",
+          "type": "datum",
+          "description_verbatim": "Datum předložení tisku."
+        },
+        {
+          "name": "rozeslano",
+          "type": "datum",
+          "description_verbatim": "Datum rozeslání tisku poslancům. Od prosince 2011 se používá tisky:roz (určení rozeslání poslancům v elektronické verzi s přesností na minuty)."
+        },
+        {
+          "name": "dal",
+          "type": "datetime(year to minute)",
+          "description_verbatim": "Pokud je vyplněno, určuje nejbližší možný začátek dalšího projednávání tisku, jak plyne z lhůt jednacího řádu, viz např. tabulka stavy."
+        },
+        {
+          "name": "tech_nos_dat",
+          "type": "date",
+          "description_verbatim": "Datum zpřístupnění elektronické verze sněmovního tisku, od prosince 2011 nepoužíváno."
+        },
+        {
+          "name": "uplny_nazev_tisku",
+          "type": "char(X)",
+          "description_verbatim": "Úplný název sněmovního tisku, X \u003e 1340."
+        },
+        {
+          "name": "zm_lhuty",
+          "type": "int",
+          "description_verbatim": "Příznak změny lhůty k projednání výbory. 1 - zkrácení, 2 - prodloužení, viz též tisky:lhuta."
+        },
+        {
+          "name": "lhuta",
+          "type": "int",
+          "description_verbatim": "Změna lhůty k projednání výbory, viz tisky:zm_lhuty."
+        },
+        {
+          "name": "rj",
+          "type": "int",
+          "description_verbatim": "Příznak navržení k projednání dle paragrafu 90, odst. 2 (\"rychlé jednání\"), které navrhuje předkladatel a Sněmovna to potvrzuje v prvém čtení. V bodech pořadu schůze je tento příznak v případech potřeby zkopírován, viz tabulka i_bod_schuze."
+        },
+        {
+          "name": "t_url",
+          "type": "char(X)",
+          "description_verbatim": "URL k textu sněmovního tisku, pokud není vyplněno, vytváří se dle vzoru."
+        },
+        {
+          "name": "is_eu",
+          "type": "int",
+          "description_verbatim": "Příznak vztahu sněmovního tisku k členství v EU."
+        },
+        {
+          "name": "roz",
+          "type": "datetime(year to minute)",
+          "description_verbatim": "Datum rozeslání sněmovního tisku, používáno od prosince 2011. Rozesláním se rozumí zveřejněním v elektronické podobě."
+        },
+        {
+          "name": "is_sdv",
+          "type": "int",
+          "description_verbatim": "Příznak spojení projednávání sněmovního tisku s důvěrou vládě."
+        },
+        {
+          "name": "status",
+          "type": "int",
+          "description_verbatim": "Pokud je vyplněno, pak uchovává status sněmovního tisku; 1 nebo 2: revokováno."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_druh",
+          "ref_table": "druh_tisku",
+          "ref_column": "id_druh"
+        },
+        {
+          "column": "id_stav",
+          "ref_table": "stavy",
+          "ref_column": "id_stav"
+        },
+        {
+          "column": "id_stav",
+          "ref_table": "tisky",
+          "ref_column": "id_stav"
+        },
+        {
+          "column": "id_stav",
+          "ref_table": "stavy",
+          "ref_column": "id_stav"
+        },
+        {
+          "column": "id_stav",
+          "ref_table": "stavy",
+          "ref_column": "id_typ"
+        },
+        {
+          "column": "ct",
+          "ref_table": "tisk",
+          "ref_column": "id_druh"
+        },
+        {
+          "column": "id_navrh",
+          "ref_table": "typ_zakon",
+          "ref_column": "id_typ"
+        },
+        {
+          "column": "id_navrh",
+          "ref_table": "tisky",
+          "ref_column": "id_druh"
+        },
+        {
+          "column": "id_org",
+          "ref_table": "organy",
+          "ref_column": "id_org"
+        },
+        {
+          "column": "id_org_obd",
+          "ref_table": "organy",
+          "ref_column": "id_org"
+        },
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "navrhovatel",
+          "ref_table": "tisky",
+          "ref_column": "id_druh"
+        },
+        {
+          "column": "navrhovatel",
+          "ref_table": "tisky",
+          "ref_column": "id_navrh"
+        },
+        {
+          "column": "rozeslano",
+          "ref_table": "tisky",
+          "ref_column": "roz"
+        },
+        {
+          "column": "zm_lhuty",
+          "ref_table": "tisky",
+          "ref_column": "lhuta"
+        },
+        {
+          "column": "lhuta",
+          "ref_table": "tisky",
+          "ref_column": "zm_lhuty"
+        }
+      ]
+    },
+    {
+      "table": "hist",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "V tabulce hist se uchovávají záznamy o krocích v projednávání sněmovního tisku. Záznamy se řadí podle hist:id_hist. V položkách zaver_* se v určitých případech uchovávají informace o vazbě na Sbírku zákonů/mezinárodních smluv a v určitých případech i jiná data.",
+      "columns": [
+        {
+          "name": "id_hist",
+          "type": "int",
+          "description_verbatim": "Identifikátor kroku v historii projednávání"
+        },
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního tisku, viz tisky:id_tisk"
+        },
+        {
+          "name": "datum",
+          "type": "datetime(year to minute)",
+          "description_verbatim": "Datum a čas kroku; pokud je údaj hodina roven nule, pak se zobrazuje pouze den, bez časové specifikace."
+        },
+        {
+          "name": "id_hlas",
+          "type": "int",
+          "description_verbatim": "Identifikátor hlasování, viz hl_hlasovani:id_hlasovani"
+        },
+        {
+          "name": "id_prechod",
+          "type": "int",
+          "description_verbatim": "Identifikátor přechodu, viz prechody:id_prechod"
+        },
+        {
+          "name": "id_bod",
+          "type": "int",
+          "description_verbatim": "Identifikátor bodu pořadu schůze, viz i_bod_schuze:id_bod, kde i_bod_schuze:pozvanka is null."
+        },
+        {
+          "name": "schuze",
+          "type": "int",
+          "description_verbatim": "Číslo schůze, na které bylo projednáváno."
+        },
+        {
+          "name": "usnes_ps",
+          "type": "int",
+          "description_verbatim": "Číslo usnesení PS."
+        },
+        {
+          "name": "orgv_id_posl",
+          "type": "int",
+          "description_verbatim": "Zpravodaj k tisku určený organizačním výborem, viz poslanec:id_poslanec."
+        },
+        {
+          "name": "ps_id_posl",
+          "type": "int",
+          "description_verbatim": "Zpravodaj k tisku určený předsedou sněmovny, viz poslanec:id_poslanec."
+        },
+        {
+          "name": "orgv_p_usn",
+          "type": "int",
+          "description_verbatim": "Číslo usnesení organizačního výboru nebo číslo rozhodnutí předsedy sněmovny."
+        },
+        {
+          "name": "zaver_publik",
+          "type": "date",
+          "description_verbatim": "Datum vydání Sbírky, viz další."
+        },
+        {
+          "name": "zaver_sb_castka",
+          "type": "int",
+          "description_verbatim": "Číslo částky Sbírky."
+        },
+        {
+          "name": "zaver_sb_cislo",
+          "type": "int",
+          "description_verbatim": "Čislo ve Sbírce, číslo za lomítkem se vezme jako část rok z hist:datum."
+        },
+        {
+          "name": "poznamka",
+          "type": "char(X)",
+          "description_verbatim": "Poznámka ke kroku."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_tisk",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "id_hlas",
+          "ref_table": "hl_hlasovani",
+          "ref_column": "id_hlasovani"
+        },
+        {
+          "column": "id_prechod",
+          "ref_table": "prechody",
+          "ref_column": "id_prechod"
+        },
+        {
+          "column": "id_bod",
+          "ref_table": "i_bod_schuze",
+          "ref_column": "id_bod"
+        },
+        {
+          "column": "id_bod",
+          "ref_table": "i_bod_schuze",
+          "ref_column": "pozvanka"
+        },
+        {
+          "column": "orgv_id_posl",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        },
+        {
+          "column": "ps_id_posl",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        },
+        {
+          "column": "zaver_sb_cislo",
+          "ref_table": "hist",
+          "ref_column": "datum"
+        }
+      ]
+    },
+    {
+      "table": "hist_vybory",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Projednávání sněmovních tisků probíhá také v orgánech Poslanecké sněmovny. Tabulka hist_vybory uchovává vazby přikázání tisku k projednání, resp. všechny orgány, které se tiskem v určitém kroku projednávání tisku zabývaly.",
+      "columns": [
+        {
+          "name": "id_tisku",
+          "type": "int",
+          "description_verbatim": "Identifikátor tisku, viz tisky:id_tisk"
+        },
+        {
+          "name": "id_organ",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu, viz organ:id_organ"
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ vazby: 1 - navrženo k přikázání, 2 - přikázáno, 3 - projednáno iniciativně"
+        },
+        {
+          "name": "id_hist",
+          "type": "int",
+          "description_verbatim": "Identifikátor kroku, viz hist:id_hist, ke kterému se přikázání vztahují."
+        },
+        {
+          "name": "id_posl",
+          "type": "int",
+          "description_verbatim": "Identifikátor zpravodaje výboru k tisku, viz poslanec:id_poslanec"
+        },
+        {
+          "name": "poradi",
+          "type": "int",
+          "description_verbatim": "Pořadí orgánů"
+        },
+        {
+          "name": "garancni",
+          "type": "int",
+          "description_verbatim": "Je-li hodnota 1 nebo 2, jedná se o garanční nebo věcně příslušný výbor, resp. dle typu vazby, tj. je-li typ vazby 1, jde o navržení garančního/věcně příslušného výboru. Garanční výbor je u návrhů zákonů a mezinárodních smluv, věcně příslušný u zpráv a obdobných dokumentů."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_tisku",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "id_organ",
+          "ref_table": "organ",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_hist",
+          "ref_table": "hist",
+          "ref_column": "id_hist"
+        },
+        {
+          "column": "id_posl",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        }
+      ]
+    },
+    {
+      "table": "vysledek",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Tabulka vysledek uchovává typy výsledků některých dokumentů rozdaných jako sněmovní tisk, viz tisky_za:id_vysledek, např. usnesení výborů/komisí nebo stanovisek vlády.",
+      "columns": [
+        {
+          "name": "id_vysledek",
+          "type": "int",
+          "description_verbatim": "Identifikátor druhu výsledku"
+        },
+        {
+          "name": "druh_vysledek",
+          "type": "char(X)",
+          "description_verbatim": "Popis druhu výsledku"
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "tisky_za",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Tabulka obsahuje informace o následných sněmovních tiscích, tj. závislých na hlavních sněmovních tiscích.",
+      "columns": [
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního tisku, viz tisky:id_tisk"
+        },
+        {
+          "name": "cislo_za",
+          "type": "int",
+          "description_verbatim": "\"Číslo za lomítkem\" v referenci sněmovního tisku. Pokud je menší než nula, pak se pro zápis použije: -1 = Z, -2 = Z1, -3 = Z2. Viz též tisky_za:cislo_za_post."
+        },
+        {
+          "name": "id_hist",
+          "type": "int",
+          "description_verbatim": "Identifikátor kroku projednávání tisku, ke kterému se tisk vztahuje nebo po kterém byl tisk rozeslán, viz hist:id_hist a případně hist_vybory:id_hist"
+        },
+        {
+          "name": "id_druh",
+          "type": "int",
+          "description_verbatim": "Typ sněmovního tisku, viz druh_tisku:id_druh"
+        },
+        {
+          "name": "nazev_za",
+          "type": "char(X)",
+          "description_verbatim": "Zkrácený název tisku, obvykle je tvořen pomocí šablony."
+        },
+        {
+          "name": "uplny_nazev_za",
+          "type": "char(X)",
+          "description_verbatim": "Úplný název tisku, X \u003e 1340."
+        },
+        {
+          "name": "rozeslano",
+          "type": "datetime(year to minute)",
+          "description_verbatim": "Čas rozeslání sněmovního tisku, od prosince 2011 se používá tisky_za:roz, podobně jako tisky:roz."
+        },
+        {
+          "name": "id_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgnánu původce tisku, viz organy:id_organ a případně hist_vybory:id_org"
+        },
+        {
+          "name": "usn_vybor",
+          "type": "int",
+          "description_verbatim": "Číslo usnesení orgánu (výboru, komise), které tvoří sněmovní tisk"
+        },
+        {
+          "name": "id_posl",
+          "type": "int",
+          "description_verbatim": "Identifikátor zpravodaje k tisku, viz poslanec:id_poslanec"
+        },
+        {
+          "name": "t_url",
+          "type": "char(X)",
+          "description_verbatim": "URL k dokumentu tisku, pokud není uvededno, pak se URL vytvoří pomocí šablony."
+        },
+        {
+          "name": "id_vysledek",
+          "type": "int",
+          "description_verbatim": "Identifikátor druhu výsledku, viz vysledek:id_vysledek, pouze pro určité druhy sněmovního tisku"
+        },
+        {
+          "name": "cislo_za_post",
+          "type": "int",
+          "description_verbatim": "Část reference sněmovního tisku, pokud je vyplněno, použije se za \"číslo za lomítkem\": 1 = a (tj. reference pak může být 123/1a)."
+        },
+        {
+          "name": "sort_it",
+          "type": "int",
+          "description_verbatim": "Pořadí sněmovního tisku v řadě následných tisků: následné tisky by se měly ve výpisu řadit nejdříve podle tisky_za:sort_it, pak podle tisky_za:cislo_za a podle tisky_za:cislo_za_post"
+        },
+        {
+          "name": "roz",
+          "type": "datetime(year to minute)",
+          "description_verbatim": "Čas rozeslání tisku, používáno od prosince 2011."
+        },
+        {
+          "name": "status",
+          "type": "int",
+          "description_verbatim": "Stav sněmovního tisku, popis viz tisky:status."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_tisk",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "cislo_za",
+          "ref_table": "tisky_za",
+          "ref_column": "cislo_za_post"
+        },
+        {
+          "column": "id_hist",
+          "ref_table": "hist",
+          "ref_column": "id_hist"
+        },
+        {
+          "column": "id_hist",
+          "ref_table": "hist_vybory",
+          "ref_column": "id_hist"
+        },
+        {
+          "column": "id_druh",
+          "ref_table": "druh_tisku",
+          "ref_column": "id_druh"
+        },
+        {
+          "column": "rozeslano",
+          "ref_table": "tisky_za",
+          "ref_column": "roz"
+        },
+        {
+          "column": "rozeslano",
+          "ref_table": "tisky",
+          "ref_column": "roz"
+        },
+        {
+          "column": "id_org",
+          "ref_table": "organy",
+          "ref_column": "id_organ"
+        },
+        {
+          "column": "id_org",
+          "ref_table": "hist_vybory",
+          "ref_column": "id_org"
+        },
+        {
+          "column": "id_posl",
+          "ref_table": "poslanec",
+          "ref_column": "id_poslanec"
+        },
+        {
+          "column": "id_vysledek",
+          "ref_table": "vysledek",
+          "ref_column": "id_vysledek"
+        },
+        {
+          "column": "sort_it",
+          "ref_table": "tisky_za",
+          "ref_column": "sort_it"
+        },
+        {
+          "column": "sort_it",
+          "ref_table": "tisky_za",
+          "ref_column": "cislo_za"
+        },
+        {
+          "column": "sort_it",
+          "ref_table": "tisky_za",
+          "ref_column": "cislo_za_post"
+        },
+        {
+          "column": "status",
+          "ref_table": "tisky",
+          "ref_column": "status"
+        }
+      ]
+    },
+    {
+      "table": "predkladatel",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Pro některé návrhy zákonů a některé odpovědi na písemné interpelace se udržuje seznam předkladatelů, který je uložen v tabulce predkladatel pokud počet předkladatelů je větší než jeden, jinak je přímo v záznamu sněmovního tisku. U vládních návrhů zákonů se sice zapisuje přímo příslušný člen vlády, ale zobrazuje se spíše funkce (vládní návrhy nejsou vázány na osobu předkladatele).",
+      "columns": [
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního tisku, viz tisky:id_tisk"
+        },
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Předkladatel nebo jeho zástupce, viz osoba:id_osoba."
+        },
+        {
+          "name": "poradi",
+          "type": "int",
+          "description_verbatim": "Pořadí osoby v seznamu."
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ záznamu: 0 - předkladatel, 1 - jako předkladatel se připojil později."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_tisk",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        }
+      ]
+    },
+    {
+      "table": "navrh_podpis",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Pro návrhy, které podává skupina poslanců, se k datům z tabulky predkladatel doplňují další informace, zvláště v případě, že poslanec vezme svůj podpis pod návrhem zpět. V rámci jednoho tisku může být pro jednoho předkladatele více záznamů.",
+      "columns": [
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního tisku, viz tisky:id_tisk"
+        },
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Předkladatel nebo jeho zástupce, viz osoba:id_osoba."
+        },
+        {
+          "name": "stav",
+          "type": "int",
+          "description_verbatim": "Typ záznamu: 1 - připojil podpis, 10 - vzal podpis zpět."
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "description_verbatim": "Datum záznamu."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_tisk",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        }
+      ]
+    },
+    {
+      "table": "tisk_eklep, tz_eklep",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "intro_verbatim": "Obsahuje vazbu na dokumenty eKLEPu, tj. dokumenty Vlády ČR, z nichž některé jsou dostupné na jeho veřejné části, URL je pak ve tvaru https://odok.cz/portal/veklep/material/(PID)/ , kde (PID) je identifikátor, viz níže - stránka existuje jen u dokumentů níže označených jako veřejné. Číslo jednací, pod kterým jsou evidovány Odborem vládní agendy (OVA), je uvedeno rozdělené na číslo a rok. V tabulce tisk_eklep jsou data odpovídající tabulce tisk, v tz_eklep odpovídá tabulce tisk_za (hlavně stanoviska k nevládním návrhům zákonů).",
+      "columns": [
+        {
+          "name": "PID",
+          "type": "char(X)",
+          "description_verbatim": "Identifikátor dokumentu v systému eKLEP"
+        },
+        {
+          "name": "ova_c",
+          "type": "int",
+          "description_verbatim": "Jednací číslo OVA, číslo"
+        },
+        {
+          "name": "ova_r",
+          "type": "int",
+          "description_verbatim": "Jednací číslo OVA, rok"
+        },
+        {
+          "name": "verejne",
+          "type": "int",
+          "description_verbatim": "Přístupno na veřejné části eKLEPu, tj. lze zobrazit stránku s detaily dokumentu: 1 - přístupno, jiná hodnota - nepřístupno"
+        },
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor tisku, viz tisk"
+        },
+        {
+          "name": "cislo_za",
+          "type": "int",
+          "description_verbatim": "Číslo \"za lomítkem\", viz tisk"
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "uitypv",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1305",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_ui_stav",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu výsledku projednávání ústní interpelace"
+        },
+        {
+          "name": "nazev",
+          "type": "char(X)",
+          "description_verbatim": "Název typu výsledku ústní interpelace"
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita výpisu typu výsledku"
+        }
+      ],
+      "refs": null,
+      "notes_after": [
+        "Výsledek projednávání interpelace odpovídá v prvé řadě jednacímu řádu PS, dále pro účely statistiky a indexování obsahu interpleací se rozlišují podrobnější typy. Při označování typu projednávání interpelace je důraz kladen na vlastní obsah interpelace, tj. na přednesení interpelace a odpovědi na ní."
+      ]
+    },
+    {
+      "table": "los_interpelaci",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1305",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_los",
+          "type": "int",
+          "description_verbatim": "Identifikátor losování interpelací."
+        },
+        {
+          "name": "datum_los",
+          "type": "date",
+          "description_verbatim": "Datum interpelací. Změnou jednacího řádu se losování interpelací přesunulo ze začátku schůze na den projednávání interpelací a tak tento datum již není používán."
+        },
+        {
+          "name": "typ_los",
+          "type": "char(1)",
+          "description_verbatim": "Typ interpelací: \"M\" - na členy vlády, \"P\" - na předsedu vlády. Interpelace se projednávají v pořadí na předsedu vlády a pak na členy vlády."
+        },
+        {
+          "name": "cas_los",
+          "type": "datetime(year to second, fraction)",
+          "description_verbatim": "Čas losování interpelací, v současné době též datum projednávání interpelací."
+        },
+        {
+          "name": "id_schuze",
+          "type": "int",
+          "description_verbatim": "Identifikátor schůze, viz i_schuze:id_schuze."
+        },
+        {
+          "name": "id_bod",
+          "type": "int",
+          "description_verbatim": "Identifikátor bodu schůze, viz i_bod_schuze:id_bod."
+        },
+        {
+          "name": "schuze",
+          "type": "int",
+          "description_verbatim": "Číslo schůze, odvozeno od id_schuze."
+        },
+        {
+          "name": "id_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor volebního období, viz organy:id_org."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_schuze",
+          "ref_table": "i_schuze",
+          "ref_column": "id_schuze"
+        },
+        {
+          "column": "id_bod",
+          "ref_table": "i_bod_schuze",
+          "ref_column": "id_bod"
+        },
+        {
+          "column": "id_org",
+          "ref_table": "organy",
+          "ref_column": "id_org"
+        }
+      ]
+    },
+    {
+      "table": "poradi",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1305",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_poradi",
+          "type": "int",
+          "description_verbatim": "Identifikátor pořadí interpelací."
+        },
+        {
+          "name": "id_losovani",
+          "type": "int",
+          "description_verbatim": "Identifikátor losování interpelací, viz los_interpelaci:id_los."
+        },
+        {
+          "name": "id_poslanec",
+          "type": "int",
+          "description_verbatim": "Identifikátor poslance, viz osoba:id_osoba."
+        },
+        {
+          "name": "id_ministr",
+          "type": "int",
+          "description_verbatim": "Identifikátor člena vlády, viz osoba:id_osoba."
+        },
+        {
+          "name": "vec",
+          "type": "char(X)",
+          "description_verbatim": "Téma interpelace."
+        },
+        {
+          "name": "poradi_l",
+          "type": "int",
+          "description_verbatim": "Pořadí interpelace, dáno losováním. V současné době se losují interpelace po skupinách dle priorit, viz poradi:priorita."
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita interpelace daná interpelovaným: před losováním interpelací označí interpelovaný prioritu interpelace a interpelace se pak losují postupně ve skupinách podle priorit, tak, aby se zamezilo stavu, kdy interpelace jednoho poslance by následovaly za sebou."
+        },
+        {
+          "name": "vec32",
+          "type": "char(X)",
+          "description_verbatim": "Zkrácený popis tématu interpelace."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_losovani",
+          "ref_table": "los_interpelaci",
+          "ref_column": "id_los"
+        },
+        {
+          "column": "id_poslanec",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "id_ministr",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "poradi_l",
+          "ref_table": "poradi",
+          "ref_column": "priorita"
+        }
+      ]
+    },
+    {
+      "table": "ui_stav",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1305",
+      "intro_verbatim": "Tabulka je postupně doplňována.",
+      "columns": [
+        {
+          "name": "id_poradi",
+          "type": "int",
+          "description_verbatim": "Identifikátor přihlášky k interpelaci, viz poradi:id_poradi."
+        },
+        {
+          "name": "id_typ",
+          "type": "int",
+          "description_verbatim": "Typ výsledku projednávání interpelace, viz uitypv:id_ui_stav."
+        },
+        {
+          "name": "steno",
+          "type": "int",
+          "description_verbatim": "Číslo stenozáznamu, ve kterém bylo zahájeno projednávání interpelace, pokud je větší než nula, viz vytváření odkazů na zdroje PS."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_poradi",
+          "ref_table": "poradi",
+          "ref_column": "id_poradi"
+        },
+        {
+          "column": "id_typ",
+          "ref_table": "uitypv",
+          "ref_column": "id_ui_stav"
+        }
+      ]
+    },
+    {
+      "table": "druh_predpisu",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1306",
+      "intro_verbatim": "Obsahuje druh předpisu Sbírky zákonů.",
+      "columns": [
+        {
+          "name": "id_dp",
+          "type": "int",
+          "description_verbatim": "Identifikátor druhu předpisu."
+        },
+        {
+          "name": "nazev_druhu",
+          "type": "char(X)",
+          "description_verbatim": "Název druhu předpisu"
+        },
+        {
+          "name": "priorita",
+          "type": "int",
+          "description_verbatim": "Priorita výpisu druhu předpisu."
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "sbirka",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1306",
+      "intro_verbatim": "Obsahuje položky ve Sbírkce zákonů. Od 1. 1. 2000 jsou oznámení o mezinárodních smlouvách a podobná oznámení uveřejňována ve Sbírce mezinárodních smluv.",
+      "columns": [
+        {
+          "name": "id_sbirka",
+          "type": "int",
+          "description_verbatim": "Identifikátor položky ve Sbírce"
+        },
+        {
+          "name": "cislo",
+          "type": "int",
+          "description_verbatim": "Číslo položky ve Sbírce"
+        },
+        {
+          "name": "rok",
+          "type": "int",
+          "description_verbatim": "Rok položky ve Sbírce"
+        },
+        {
+          "name": "id_dp",
+          "type": "int",
+          "description_verbatim": "Druh předpisu, viz druh_predpisu:id_dp"
+        },
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor tisku, viz tisky:id_tisk; vazba na sněmovní tisk (vyplněno pouze v případě, že předpis je výsledkem jednání sněmovního tisku. V současné době jsou dostupná data sněmovních tisků pouze aktuálního období, tj. ne všechny reference budou správné)"
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "description_verbatim": "Datum vydání ve Sbírce"
+        },
+        {
+          "name": "castka",
+          "type": "int",
+          "description_verbatim": "Částka Sbírky"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_dp",
+          "ref_table": "druh_predpisu",
+          "ref_column": "id_dp"
+        },
+        {
+          "column": "id_tisk",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        }
+      ]
+    },
+    {
+      "table": "sb_pre",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1306",
+      "intro_verbatim": "Obsahuje záznamy o navržených změnách předpisů Sbírky v tiscích. Záznamy o změnách se vztahují k celému tisku a eviduje se první tisk, ve kterém je navržena změna či zrušení předpisu.",
+      "columns": [
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor tisku. Pokud je sb_pre:zdroj = 1, pak se jedná o sněmovní tisk, viz tisky:id_tisk, pokud zdroj = 2, pak jde o senátní tisk, viz se_tisk:id_tisk."
+        },
+        {
+          "name": "cz",
+          "type": "int",
+          "description_verbatim": "číslo tisku za lomítkem ve kterém je první zmínka o změně."
+        },
+        {
+          "name": "id_sbirka",
+          "type": "int",
+          "description_verbatim": "Identifikátor předpisu. Pokud je hodnota null, pak tisk neobsahuje žádnou novou změnu."
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ změny: 31 - mění předpis, 32 - ruší předpis, 0 - žádná změna"
+        },
+        {
+          "name": "zdroj",
+          "type": "int",
+          "description_verbatim": "Zdroj tisku: 1 - sněmovní tisk, 2 - senátní tisk"
+        },
+        {
+          "name": "xzdroj",
+          "type": "int",
+          "description_verbatim": "Zdroj změny: 0 - dokument tisku, 1 - jiný způsob (např. navrženo v rozpravě, změna nenalezena a další)"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_tisk",
+          "ref_table": "sb_pre",
+          "ref_column": "zdroj"
+        },
+        {
+          "column": "id_tisk",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "id_tisk",
+          "ref_table": "se_tisk",
+          "ref_column": "id_tisk"
+        }
+      ]
+    },
+    {
+      "table": "se_druh_tisku",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1307",
+      "intro_verbatim": "Tabulka obsahuje číselník typů senátních tisků.",
+      "columns": [
+        {
+          "name": "id_druh",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu tisku"
+        },
+        {
+          "name": "nazev_druhu",
+          "type": "char(X)",
+          "description_verbatim": "Název typu tisku"
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "se_tisk",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1307",
+      "intro_verbatim": "Tabulka obsahuje seznam senátních tisků.",
+      "columns": [
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor senátního tisku"
+        },
+        {
+          "name": "id_druh",
+          "type": "int",
+          "description_verbatim": "Identifikátor typu senátního tisku, viz se_druh_tisku:id_druh"
+        },
+        {
+          "name": "id_stav",
+          "type": "int",
+          "description_verbatim": "Identifikátor stavu senátního tisku"
+        },
+        {
+          "name": "cislo_tisku",
+          "type": "int",
+          "description_verbatim": "Číslo senátního tisku, viz vysvětlivka níže"
+        },
+        {
+          "name": "id_obdobi",
+          "type": "int",
+          "description_verbatim": "Číslo funkčního období Senátu"
+        },
+        {
+          "name": "anotace",
+          "type": "char(X)",
+          "description_verbatim": "Krátký název senátního tisku"
+        },
+        {
+          "name": "nazev_tisku",
+          "type": "char(X)",
+          "description_verbatim": "Název tisku"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_druh",
+          "ref_table": "se_druh_tisku",
+          "ref_column": "id_druh"
+        }
+      ],
+      "notes_after": [
+        "Číslo senátního tisku: v prvém funkčním období Senátu se používal zápis čísla senátního tisku (a podobně i dalších dokumentů) ve tvaru R/T nebo R/T/TZ, kde R je koncové dvojčíslí roku, T je číslo tisku a TZ je \"číslo tisku za\". V datech tabulky se_tisk se tento způsob kóduje jako RRTTT, kde RR a TTT jsou čísla R a T doplněna nulami zleva."
+      ]
+    },
+    {
+      "table": "psp2senat",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1307",
+      "intro_verbatim": "Tabulka obsahuje vazby sněmovního a senátního tisku. V rámci těchto vazeb je primární sněmovní tisk, některé vazby mezi senátními tisky se dají odvodit skrze něj.",
+      "columns": [
+        {
+          "name": "id_psp",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního tisku, viz tisky:id_tisk"
+        },
+        {
+          "name": "id_senat",
+          "type": "int",
+          "description_verbatim": "Identifikátor senátního tisku, viz se_tisk:id_tisk"
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ vazby, viz níže"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_psp",
+          "ref_table": "tisky",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "id_senat",
+          "ref_table": "se_tisk",
+          "ref_column": "id_tisk"
+        }
+      ],
+      "notes_after": [
+        "Typ: Nabývá hodnot: 5 - Poslanecká sněmovna vrátila nebo zamítla Senátu jeho návrh zákona, Senát v tomto případě vytváří senátní tisk typu \"senátní návrh vrácený k dopracování\" a jeho projednávání v Senátu může znovu pokračovat. 10 - Poslanecká sněmovna projednává senátní návrh zákona. 20 - Poslanecká sněmovna postupuje návrh zákona Senátu k projednání; 21 - opakované postoupení návrhu zákona k projednání Senátem. 30 - souběžné projednávání (mezinárodní smlouvy a některé další dokumenty)."
+      ]
+    },
+    {
+      "table": "schuze",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1308",
+      "intro_verbatim": "Obsahuje záznamy o schůzích. Pro každou schůzi jsou v tabulce nejvýše dva záznamy, jeden vztahující se k návrhu pořadu, druhý ke schválenému pořadu. I v případě neschválení pořadu schůze jsou dva záznamy, viz schuze:pozvanka a schuze_stav:stav.",
+      "columns": [
+        {
+          "name": "id_schuze",
+          "type": "int",
+          "description_verbatim": "Identifikátor schůze, není to primární klíč, je nutno používat i položku schuze:pozvanka. Záznamy schůzí stejného orgánu a stejného čísla (tj. schuze:id_org a schuze:schuze), mají stejné schuze:id_schuze a liší se pouze v schuze:pozvanka."
+        },
+        {
+          "name": "id_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu, viz org:id_org."
+        },
+        {
+          "name": "schůze",
+          "type": "int",
+          "description_verbatim": "Číslo schůze."
+        },
+        {
+          "name": "od_schuze",
+          "type": "datetime year to hour",
+          "description_verbatim": "Předpokládaný začátek schůze; viz též tabulka schuze_stav"
+        },
+        {
+          "name": "do_schuze",
+          "type": "datetime year to hour",
+          "description_verbatim": "Konec schůze. V případě schuze:pozvanka == 1 se nevyplňuje."
+        },
+        {
+          "name": "aktualizace",
+          "type": "datetime year to minute",
+          "description_verbatim": "Datum a čas poslední aktualizace."
+        },
+        {
+          "name": "pozvanka",
+          "type": "int",
+          "description_verbatim": "Druh záznamu: null - schválený pořad, 1 - navržený pořad."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "pozvanka"
+        },
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "id_org"
+        },
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "schuze"
+        },
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "id_schuze"
+        },
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "pozvanka"
+        },
+        {
+          "column": "id_org",
+          "ref_table": "org",
+          "ref_column": "id_org"
+        },
+        {
+          "column": "do_schuze",
+          "ref_table": "schuze",
+          "ref_column": "pozvanka"
+        }
+      ]
+    },
+    {
+      "table": "schuze_stav",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1308",
+      "intro_verbatim": "Obsahuje doplňující informace o schůzi, data nejsou pro všechny schůze.",
+      "columns": [
+        {
+          "name": "id_schuze",
+          "type": "int",
+          "description_verbatim": "Identifikátor schůze, viz schuze:id_schuze."
+        },
+        {
+          "name": "stav",
+          "type": "int",
+          "description_verbatim": "Stav schůze: 1 - OK, 2 - pořad schůze nebyl schválen a schůze byla ukončena."
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ schůze: 1 - řádná, 2 - mimořádná (navržená skupinou poslanců). Dle jednacího řádu nelze měnit navržený pořad mimořádné schůze."
+        },
+        {
+          "name": "text_dt",
+          "type": "char(X)",
+          "description_verbatim": "Zvláštní určení začátku schůze: pokud je vyplněno, použije se namísto schuze:od_schuze."
+        },
+        {
+          "name": "text_st",
+          "type": "char(X)",
+          "description_verbatim": "Text stavu schůze, obvykle informace o přerušení."
+        },
+        {
+          "name": "tm_line",
+          "type": "char(X)",
+          "description_verbatim": "Podobné jako schuze_stav:text_st, pouze psáno na začátku s velkým písmenem a ukončeno tečkou."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "id_schuze"
+        },
+        {
+          "column": "text_dt",
+          "ref_table": "schuze",
+          "ref_column": "od_schuze"
+        },
+        {
+          "column": "tm_line",
+          "ref_table": "schuze_stav",
+          "ref_column": "text_st"
+        }
+      ]
+    },
+    {
+      "table": "bod_stav",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1308",
+      "intro_verbatim": "Obsahuje typy stavů bodu pořadu schůze.",
+      "columns": [
+        {
+          "name": "id_bod_stav",
+          "type": "int",
+          "description_verbatim": "Typ stavu bodu schůze: typ 3 - neprojednatelný znamená vyřazen z pořadu či neprojednatelný z důvodu legislativního procesu."
+        },
+        {
+          "name": "popis",
+          "type": "char(X)",
+          "description_verbatim": "Popis stavu bodu."
+        }
+      ],
+      "refs": null
+    },
+    {
+      "table": "bod_schuze",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1308",
+      "intro_verbatim": "Obsahuje záznamy o bodech pořadu schůze. Body typu odpověď na písemnou interpelaci (bod_schuze:id_typ == 6) se obvykle nezobrazují, viz dále. Při zobrazení bodu se použijí položky bod_schuze:uplny_naz. Pokud je bod_schuze:id_tisk nebo bod_schuze:id_sd vyplněno, pak se dále použije bod_schuze:uplny_kon, případně text závislý na bod_schuze.id_typ. Poté následuje bod_schuze:poznamka.",
+      "columns": [
+        {
+          "name": "id_bod",
+          "type": "int",
+          "description_verbatim": "Identifikátor bodu pořadu schůze, není to primární klíč, je nutno používat i položku bod_schuze:pozvanka. Záznamy se stejným id_bod odkazují na stejný bod, i když číslo bodu může být rozdílné (během schvalování pořadu schůze se pořadí bodů může změnit)."
+        },
+        {
+          "name": "id_schuze",
+          "type": "int",
+          "description_verbatim": "Identifikátor schůze, viz schuze:id_schuze a též schuze:pozvanka."
+        },
+        {
+          "name": "id_tisk",
+          "type": "int",
+          "description_verbatim": "Identifikátor tisku, pokud se bod k němu vztahuje. V tomto případě lze využít bod_schuze:uplny_kon."
+        },
+        {
+          "name": "id_typ",
+          "type": "int",
+          "description_verbatim": "Typ bodu, resp. typ projednávání. Kromě bod_schuze:id_typ == 6, se jedná o typ stavu, viz stavy:id_typ a tabulka níže. Je-li bod_schuze:id_typ == 6, jedná se o jednotlivou odpověď na písemnou interpelaci a tento záznam se obykle nezobrazuje (navíc má stejné id_bodu jako bod odpovědi na písemné interpelace a může mít různé číslo bodu)."
+        },
+        {
+          "name": "bod",
+          "type": "int",
+          "description_verbatim": "Číslo bodu. Pokud je menší než jedna, pak se při výpisu číslo bodu nezobrazuje."
+        },
+        {
+          "name": "uplny_naz",
+          "type": "char(Y)",
+          "description_verbatim": "Úplný název bodu."
+        },
+        {
+          "name": "uplny_kon",
+          "type": "char(X)",
+          "description_verbatim": "Koncovka názvu bodu s identifikací čísla tisku nebo čísla sněmovního dokumentu, pokud jsou používány, viz bod_schuze:id_tisk a bod_schuze:id_sd."
+        },
+        {
+          "name": "poznamka",
+          "type": "char(X)",
+          "description_verbatim": "Poznámka k bodu - obvykle obsahuje informaci o pevném zařazení bodu."
+        },
+        {
+          "name": "id_bod_stav",
+          "type": "int",
+          "description_verbatim": "Stav bodu pořadu, viz bod_stav:id_bod_stav. U bodů návrhu pořadu se nepoužije."
+        },
+        {
+          "name": "pozvanka",
+          "type": "int",
+          "description_verbatim": "Rozlišení záznamu, viz schuze:pozvanka"
+        },
+        {
+          "name": "rj",
+          "type": "int",
+          "description_verbatim": "Režim dle par. 90, odst. 2 jednacího řádu."
+        },
+        {
+          "name": "pozn2",
+          "type": "char(X)",
+          "description_verbatim": "Poznámka k bodu, zkrácený zápis"
+        },
+        {
+          "name": "druh_bodu",
+          "type": "int",
+          "description_verbatim": "Druh bodu: 0 nebo null: normální, 1: odpovědi na ústní interpelace, 2: odpovědi na písemné interpelace, 3: volební bod"
+        },
+        {
+          "name": "id_sd",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního dokumentu, viz sd_dokument:id_dokument. Pokud není null, při výpisu se zobrazuje bod_schuze:uplny_kon."
+        },
+        {
+          "name": "zkratka",
+          "type": "char(X)",
+          "description_verbatim": "Zkrácený název bodu, neoficiální."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_bod",
+          "ref_table": "bod_schuze",
+          "ref_column": "pozvanka"
+        },
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "id_schuze"
+        },
+        {
+          "column": "id_schuze",
+          "ref_table": "schuze",
+          "ref_column": "pozvanka"
+        },
+        {
+          "column": "id_tisk",
+          "ref_table": "bod_schuze",
+          "ref_column": "uplny_kon"
+        },
+        {
+          "column": "id_typ",
+          "ref_table": "bod_schuze",
+          "ref_column": "id_typ"
+        },
+        {
+          "column": "id_typ",
+          "ref_table": "stavy",
+          "ref_column": "id_typ"
+        },
+        {
+          "column": "id_typ",
+          "ref_table": "bod_schuze",
+          "ref_column": "id_typ"
+        },
+        {
+          "column": "uplny_kon",
+          "ref_table": "bod_schuze",
+          "ref_column": "id_tisk"
+        },
+        {
+          "column": "uplny_kon",
+          "ref_table": "bod_schuze",
+          "ref_column": "id_sd"
+        },
+        {
+          "column": "id_bod_stav",
+          "ref_table": "bod_stav",
+          "ref_column": "id_bod_stav"
+        },
+        {
+          "column": "pozvanka",
+          "ref_table": "schuze",
+          "ref_column": "pozvanka"
+        },
+        {
+          "column": "id_sd",
+          "ref_table": "sd_dokument",
+          "ref_column": "id_dokument"
+        },
+        {
+          "column": "id_sd",
+          "ref_table": "bod_schuze",
+          "ref_column": "uplny_kon"
+        }
+      ],
+      "notes_after": [
+        "Tabulka typů projednávání",
+        "Typ bodu při vrácení Senátem: pokud v historii projednávání tisku se použije přechod s prechody:id_akce == 24, pak se jedná o vrácení Senátem, v případě prechody:id_akce == 27 je to zamítnutí Senátem.",
+        "Rozdělení bodů pořadu schůze dle druhu sněmovního tisku",
+        "Pokud je vyplněno bod_schuze:id_tisk, pak k němu odpovídající tisk:id_druh rozděluje body:",
+        "Je-li bod_schuze:druh_bodu == 3, pak je druh \"Volební body\".",
+        "Ostatní body jsou \"Zprávy a ostatní body\"."
+      ]
+    },
+    {
+      "table": "sd_dokument",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1309",
+      "intro_verbatim": "",
+      "columns": [
+        {
+          "name": "id_dokument",
+          "type": "int",
+          "description_verbatim": "Identifikátor sněmovního dokumentu"
+        },
+        {
+          "name": "id_obdobi",
+          "type": "int",
+          "description_verbatim": "Identifikátor volebního období, viz org:id_org"
+        },
+        {
+          "name": "cislo",
+          "type": "int",
+          "description_verbatim": "Číslo sněmovního dokumentu"
+        },
+        {
+          "name": "typ",
+          "type": "int",
+          "description_verbatim": "Typ sněmovního dokumentu, 12 - Podklady pro jednání PS, 13 - Písemné pozměňovací návrhy"
+        },
+        {
+          "name": "nazev",
+          "type": "char(X)",
+          "description_verbatim": "Název sněmovního dokumentu (u některých typů SD se nevyplňuje)"
+        },
+        {
+          "name": "predkladatel",
+          "type": "char(X)",
+          "description_verbatim": "Předkladatel sněmovního dokumentu - textový popis (u některých typů SD se nevyplňuje)"
+        },
+        {
+          "name": "ct",
+          "type": "int",
+          "description_verbatim": "Číslo sněmovního tisku, ke kterému se sněmovní dokument vztahuje, ve stejném volebním období jako sněmovní dokument."
+        },
+        {
+          "name": "id_x",
+          "type": "int",
+          "description_verbatim": "Doplňující informace: je-li typ = 12, pak je obsahem id_osoba (viz osoba:id_osoba) poslance, který dokument předkládá."
+        },
+        {
+          "name": "end",
+          "type": "datetime(year to second)",
+          "description_verbatim": "Ukončení editace sněmovního dokumentu (u některých typů zároveň čas zveřejnění)"
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_obdobi",
+          "ref_table": "org",
+          "ref_column": "id_org"
+        },
+        {
+          "column": "id_x",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        }
+      ]
+    },
+    {
+      "table": "steno",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1310",
+      "intro_verbatim": "Obsahuje záznamy o jednotlivých stenozáznamech (turnech). Položky od_t a do_t nemusí ve všech případech obsahovat správná data, zvláště v případech písařských chyb a obvykle se v dohledné době opraví.",
+      "columns": [
+        {
+          "name": "id_steno",
+          "type": "int",
+          "description_verbatim": "Identifikátor stenozáznamu"
+        },
+        {
+          "name": "id_org",
+          "type": "int",
+          "description_verbatim": "Identifikátor orgánu stenozáznamu (v případě PS je to volební období), viz org:id_org."
+        },
+        {
+          "name": "schuze",
+          "type": "int",
+          "description_verbatim": "Číslo schůze."
+        },
+        {
+          "name": "turn",
+          "type": "int",
+          "description_verbatim": "Číslo stenozáznamu (turn). Pokud číselná řada je neúplná, tj. obsahuje mezery, pak chybějící obsahují záznam z neveřejného jednání. V novějších volebních období se i v těchto případech \"stenozáznamy\" vytvářejí, ale obsahují pouze informaci o neveřejném jednání."
+        },
+        {
+          "name": "od_steno",
+          "type": "datetime year to day",
+          "description_verbatim": "Datum začátku stenozáznamu."
+        },
+        {
+          "name": "jd",
+          "type": "int",
+          "description_verbatim": "Číslo jednacího dne v rámci schůze (používá se např. při konstrukci URL na index stenozáznamu dle dnů)."
+        },
+        {
+          "name": "od_t",
+          "type": "int",
+          "description_verbatim": "Čas začátku stenozáznamu v minutách od začátku kalendářního dne; pokud je null či menší než nula, není známo. Tj. převod na čas typu H:M je pomocí H = div(od_t, 60), M = mod(od_t, 60)."
+        },
+        {
+          "name": "do_t",
+          "type": "int",
+          "description_verbatim": "Čas konce stenozáznamu v minutách od začátku kalendářního dne; pokud je null či menší než nula, není známo. V některých případech může být od_t == do_t; v některých případech může být i od_t \u003e do_t -- platné pouze v případě, že během stena dojde k změně kalendářního dne (například 23:50 - 00:00)."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_org",
+          "ref_table": "org",
+          "ref_column": "id_org"
+        }
+      ]
+    },
+    {
+      "table": "steno_bod",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1310",
+      "intro_verbatim": "Obsahuje záznamy o začátku či pokračování projednávání bodu schůze. Nelze úplně předpokládat, že text stenozáznamu mezi dvěma po sobě následujícími začátky projednávání bodů pořadu schůze budou obsahovat pouze jednání o prvním bodu, tj. projednávání bodu může skončit a poté může následovat procedurální jednání či vystoupení mimo body pořadu schůze.",
+      "columns": [
+        {
+          "name": "id_steno",
+          "type": "int",
+          "description_verbatim": "Identifikátor stenozáznamu, viz steno:id_steno."
+        },
+        {
+          "name": "aname",
+          "type": "int",
+          "description_verbatim": "Pozice v indexu jednacího dne."
+        },
+        {
+          "name": "id_bod",
+          "type": "int",
+          "description_verbatim": "Identifikace bodu pořadu schůze, viz bod_schuze:id_bod. Je-li null či 0, pak pro daný úsek stenozáznamů není známo číslo bodu (např. každé přerušení schůze znamená při automatickém zpracování neznámé číslo bodu)."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_steno",
+          "ref_table": "steno",
+          "ref_column": "id_steno"
+        },
+        {
+          "column": "id_bod",
+          "ref_table": "bod_schuze",
+          "ref_column": "id_bod"
+        }
+      ]
+    },
+    {
+      "table": "rec",
+      "page": "https://www.psp.cz/sqw/hp.sqw?k=1310",
+      "intro_verbatim": "Obsahuje záznamy o vystoupení řečníka. Obvykle se ve vystoupení střídá předsedající a řečník, v některých případech (např. při schvalování pozměňovacích návrhů ve třetím čtení vystupují po předsedajícím zpravodaj a zástupce navrhovatele). Zvláštní situace nastává např. v okamžiku střídání předsedajících schůze či pokud po sobě následují vystoupení dvou poslanců, kteří mohou být v daný okamžik předsedajícími schůze (předseda, místopředseda a poslanec určený řízením ustavující schůze do okamžiku zvolení předsedy). V položce druh je pak nastavena role řečníka. Pokud je druh == 4, tj. předsedající, nemusí to automaticky znamenat, že v rámci jeho vystoupení se bude jednat pouze o řízení schůze - ačkoliv by řídící schůze se měl vyvarovat projevů jiných než k řízení schůze, může se stát, že pokud to nikdo nerozporuje, může vystoupit i s jiným projevem (např. za situace, kdy není k dispozici žádný místopředseda či předseda PS, který by za něj převzal řízení schůze). Záznamy v druh typu ověřeno jsou zkontrolovány na základě automatického vyhledání záznamů o vystoupení, které neodpovídají jejich obvyklému řazení.",
+      "columns": [
+        {
+          "name": "id_steno",
+          "type": "int",
+          "description_verbatim": "Identifikátor stenozáznamu, viz steno:id_steno."
+        },
+        {
+          "name": "id_osoba",
+          "type": "int",
+          "description_verbatim": "Identifikátor osoby, viz osoba:id_osoba."
+        },
+        {
+          "name": "aname",
+          "type": "int",
+          "description_verbatim": "Identifikace vystoupení v rámci stenozáznamu."
+        },
+        {
+          "name": "id_bod",
+          "type": "int",
+          "description_verbatim": "Identifikátor bodu pořadu schůze, viz bod_schuze:id_bod. Je-li null či 0, pak pro daný úsek stenozáznamů není známo číslo bodu (např. každé přerušení schůze znamená při automatickém zpracování neznámé číslo bodu)."
+        },
+        {
+          "name": "druh",
+          "type": "int",
+          "description_verbatim": "Druh vystoupení řečníka: 0 či null - neznámo, 1 - nezpracováno, 2 - předsedající (ověřeno), 3 - řečník (ověřeno), 4 - předsedající, 5 - řečník."
+        }
+      ],
+      "refs": [
+        {
+          "column": "id_steno",
+          "ref_table": "steno",
+          "ref_column": "id_steno"
+        },
+        {
+          "column": "id_osoba",
+          "ref_table": "osoba",
+          "ref_column": "id_osoba"
+        },
+        {
+          "column": "id_bod",
+          "ref_table": "bod_schuze",
+          "ref_column": "id_bod"
+        }
+      ]
+    }
+  ]
+}

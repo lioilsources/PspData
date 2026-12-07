@@ -1,0 +1,6 @@
+bin/
+*.part
+.env
+run/
+__pycache__/
+.venv/

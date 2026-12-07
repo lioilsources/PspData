@@ -1,0 +1,121 @@
+[
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1300",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1300",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Data Poslanecké sněmovny a Senátu"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1301",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Poslanci a osoby"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1302",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Hlasování"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1303",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Sněmovní tisky"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1305",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1305",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Ústní interpelace"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1310",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1310",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Stenozáznamy"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1309",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1309",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Sněmovní dokumenty"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1306",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1306",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Sbírka zákonů"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1308",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1308",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Schůze"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1307",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1307",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Senátní tisky"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1340",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1340",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Novinky"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1368",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1368",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Ochrana oznamovatelů"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1353",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1353",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Nabídka zaměstnání"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1372",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1372",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Nabídka nepotřebného majetku"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1356",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1356",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Opakující se dotazy - Poslanecká sněmovna"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1354",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1354",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Informace poskytnuté na žádost podle zákona 106/1999 Sb., o svobodném přístupu k informacím"
+  },
+  {
+    "url": "https://www.psp.cz/sqw/hp.sqw?k=1361",
+    "stem": "www.psp.cz_sqw_hp.sqw_k=1361",
+    "status": 200,
+    "charset": "windows-1250",
+    "title": "Informace o podmínkách pro příjem a zpracování dokumentů"
+  }
+]

@@ -1,0 +1,171 @@
+{
+  "datasets": [
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "poslanci.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/poslanci.zip",
+      "description_verbatim": "Agenda poslanců a osob (ZIP, 72 KB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1301",
+      "stated_size": "72 KB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2025ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2025ps.zip",
+      "description_verbatim": "Hlasování, 10. volební období (2025-) (ZIP, ?MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "?MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2021ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2021ps.zip",
+      "description_verbatim": "Hlasování, 9. volební období (2021-2025) (ZIP, ?MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "?MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2017ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2017ps.zip",
+      "description_verbatim": "Hlasování, 8. volební období (2017-2021) (ZIP, 7MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "7MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2013ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2013ps.zip",
+      "description_verbatim": "Hlasování, 7. volební období (2013-2017) (ZIP, 6MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "6MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2010ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2010ps.zip",
+      "description_verbatim": "Hlasování, 6. volební období (2010-2013) (ZIP, 5MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "5MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2006ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2006ps.zip",
+      "description_verbatim": "Hlasování, 5. volební období (2006-2010) (ZIP, 6MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "6MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-2002ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-2002ps.zip",
+      "description_verbatim": "Hlasování, 4. volební období (2002-2006) (ZIP, 10MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "10MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-1998ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-1998ps.zip",
+      "description_verbatim": "Hlasování, 3. volební období (1998-2002) (ZIP, 8MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "8MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-1996ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-1996ps.zip",
+      "description_verbatim": "Hlasování, 2. volební období (1996-1998) (ZIP, 4MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "4MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "hl-1993ps.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/hl-1993ps.zip",
+      "description_verbatim": "Hlasování, 1. volební období (prosinec 1993-1996) (ZIP, 4MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1302",
+      "stated_size": "4MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "tisky.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/tisky.zip",
+      "description_verbatim": "Sněmovní tisky (ZIP, 4MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1303",
+      "stated_size": "4MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "interp.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/interp.zip",
+      "description_verbatim": "Ústní interpelace (ZIP, 450KB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1305",
+      "stated_size": "450KB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "steno.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/steno.zip",
+      "description_verbatim": "Stenozáznamy (ZIP, 2,2 MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1310",
+      "stated_size": "2,2 MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "sd.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/sd.zip",
+      "description_verbatim": "Sněmovní dokumenty (ZIP, 120KB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1309",
+      "stated_size": "120KB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "sbirka.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/sbirka.zip",
+      "description_verbatim": "Sbírka zákonů (ZIP, 350KB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1306",
+      "stated_size": "350KB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Poslanecké sněmovny",
+      "file": "schuze.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/schuze.zip",
+      "description_verbatim": "Schůze (ZIP, 2,5MB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1308",
+      "stated_size": "2,5MB",
+      "stated_update": "aktualizace každý den"
+    },
+    {
+      "section": "Data Senátu",
+      "file": "se_tisk.zip",
+      "url": "https://www.psp.cz/eknih/cdrom/opendata/se_tisk.zip",
+      "description_verbatim": "Senátní tisky (ZIP, 250KB, aktualizace každý den)",
+      "description_url": "https://www.psp.cz/sqw/hp.sqw?k=1307",
+      "stated_size": "250KB",
+      "stated_update": "aktualizace každý den"
+    }
+  ],
+  "format_verbatim": "Data jsou dostupná ve formátu UNL, tj. každý řádek v souboru odpovídá jednomu řádku v databázi, oddělovačem je znak roury (\\124), pokud je sloupec prázdný, je jeho hodnota typu null. V sloupcích jsou používány tzv. escape sekvence k zápisu speciálních znaků s úvodním znakem \\092 (backslash) následovaný znakem.\n\nKódování je windows-1250.\n\nData jsou určena převážně k importu do (SQL) databáze. Lze je importovat i do programu MS Excel (otevřít soubor, zvolit typ \"oddělovač\", kódování 1250 a v následujícím dialogu jako oddělovač zapsat do položky \"Jiné\" znak roury (\\124)), ale samotné soubory bez dalších vazeb v něm nelze smysluplně zpracovávat.\n\nPokud bude strunktura dat doplňována, budou nové sloupce přidávány na konec.",
+  "license_verbatim": "Data jsou poskytována bezplatně, využití dat je podmíněno uvedením zdroje dat a případně datem zpracování dat.",
+  "note_verbatim": "Data obsahují úplný stav, rozdílové aktualizace nejsou poskytovány. Doporučujeme aktualizovat všechna data, která na sobě závisí, tak aby byla zaručena jejich konzistence.",
+  "page": "https://www.psp.cz/sqw/hp.sqw?k=1300",
+  "types_verbatim": "| Typ | Popis |\n| --- | --- |\n| int | integer |\n| char(X) | textový řetězec, s blíže neuvedenou délkou |\n| char(N) | textový řetězec, s konktrétní délkou |\n| date | datum, ve formátu DD.MM.YYYY |\n| datetime(year to hour) | datum a čas, do úrovně hodin, ve formátu YYYY-MM-DD HH |\n| datetime(year to second) | datum a čas, do úrovně vteřin, ve formátu YYYY-MM-DD HH:TT:SS |\n| datetime(..., fraction) | Doplnění formátu o zlomky vteřiny, odděleno tečkou od původního formátu |\n| datetime(hour to minute) | čas, ve formátu HH:MM |"
+}
