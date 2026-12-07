@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/url"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"pspdata/internal/llm"
@@ -22,6 +23,17 @@ func init() {
 type structMeta struct {
 	StatementID string `json:"statement_id,omitempty"`
 	QAID        string `json:"qa_id,omitempty"`
+	// QASet names the PSP-QA wording ("natural"); outputs of different wordings share IDs
+	// and are written to separate files.
+	QASet string `json:"qa_set,omitempty"`
+}
+
+// qaStructFile is the struct-v1 output file for a PSP-QA wording ("" = template statements).
+func qaStructFile(set string) string {
+	if set == "" {
+		return P("qa", "psp-qa-v1", "struct_llm.json")
+	}
+	return P("qa", "psp-qa-v1", "struct_"+set+"_llm.json")
 }
 
 func readQA(path string) ([]QAItem, error) {
@@ -74,8 +86,12 @@ func exportStruct(kind, out, qaFile string) error {
 		if err != nil {
 			return err
 		}
+		set := ""
+		if strings.Contains(filepath.Base(qaFile), "natural") {
+			set = "natural"
+		}
 		for _, q := range items {
-			m, _ := json.Marshal(structMeta{QAID: q.ID})
+			m, _ := json.Marshal(structMeta{QAID: q.ID, QASet: set})
 			if kind == "paraphrase" {
 				put(llm.Item{Key: "paraphrase-v1:" + q.ID, Prompt: "paraphrase-v1", MaxTokens: 200, Meta: m,
 					User: "<vyrok>\n" + strings.ReplaceAll(q.Text, "<", "‹") + "\n</vyrok>"})
@@ -124,6 +140,7 @@ func exportStruct(kind, out, qaFile string) error {
 func importStruct(items map[string]llm.Item, outs []llm.Output, prompt string) error {
 	st := map[string]int{}
 	qa := map[string]json.RawMessage{}
+	qaSet := ""
 	var db *sql.DB
 	for _, o := range outs {
 		it, ok := items[o.Key]
@@ -147,6 +164,7 @@ func importStruct(items map[string]llm.Item, outs []llm.Output, prompt string) e
 		}
 		if m.QAID != "" {
 			qa[m.QAID] = raw
+			qaSet = m.QASet
 			st["qa"]++
 			continue
 		}
@@ -164,6 +182,9 @@ func importStruct(items map[string]llm.Item, outs []llm.Output, prompt string) e
 	}
 	if len(qa) > 0 {
 		path := P("qa", "psp-qa-v1", strings.TrimSuffix(prompt, "-v1")+"_llm.json")
+		if strings.HasPrefix(prompt, "struct-") {
+			path = qaStructFile(qaSet)
+		}
 		if err := writeJSON(path, qa); err != nil {
 			return err
 		}
@@ -257,9 +278,9 @@ func runCheck(args []string) error {
 }
 
 // qaLLMStructures loads struct-v1 outputs for PSP-QA (written by llm import).
-func qaLLMStructures() (map[string]tab.Structure, error) {
+func qaLLMStructures(set string) (map[string]tab.Structure, error) {
 	var raw map[string]json.RawMessage
-	if err := readJSON(P("qa", "psp-qa-v1", "struct_llm.json"), &raw); err != nil {
+	if err := readJSON(qaStructFile(set), &raw); err != nil {
 		return nil, err
 	}
 	out := map[string]tab.Structure{}

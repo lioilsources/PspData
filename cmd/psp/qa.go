@@ -748,7 +748,11 @@ func qaEval(args []string) error {
 	c := &tab.Checker{DB: db, BaseURL: publicURL(), Site: u.Host, Retrieved: envOr("PSP_PROCESSED", "")}
 	var llmS map[string]tab.Structure
 	if *useLLM {
-		if llmS, err = qaLLMStructures(); err != nil {
+		set := ""
+		if strings.Contains(filepath.Base(*in), "natural") {
+			set = "natural"
+		}
+		if llmS, err = qaLLMStructures(set); err != nil {
 			return err
 		}
 	}
@@ -816,6 +820,9 @@ func qaEval(args []string) error {
 		acc := float64(total.OK) / float64(max(1, total.N))
 		g["chain_accuracy_ge_0.90"] = acc >= 0.90
 		g["chain_false_refuted_le_0.5pct"] = float64(total.FalseRefuted) <= 0.005*float64(total.N)
+		if strings.Contains(filepath.Base(*in), "natural") {
+			name = "uc38_eval_chain_natural.json"
+		}
 	}
 	if err := writeJSON(P("recon", name), out); err != nil {
 		return err
