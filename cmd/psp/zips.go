@@ -64,21 +64,21 @@ type colStat struct {
 }
 
 type fileInv struct {
-	Zip        string         `json:"zip"`
-	File       string         `json:"file"`
-	Table      string         `json:"table"`
-	InSchema   bool           `json:"in_schema"`
-	Bytes      int64          `json:"bytes"`
-	Encoding   string         `json:"encoding"`
-	Delimiter  string         `json:"delimiter"`
-	Rows       int            `json:"rows"`
-	ColsHist   map[int]int    `json:"columns_histogram"`
-	DocCols    int            `json:"doc_columns"`
-	Columns    []colStat      `json:"columns"`
-	Samples    [][]string     `json:"samples_utf8"`
-	Stats      unl.Stats      `json:"stats"`
-	Anomalies  []string       `json:"anomalies"`
-	ModTime    string         `json:"zip_entry_modified"`
+	Zip       string      `json:"zip"`
+	File      string      `json:"file"`
+	Table     string      `json:"table"`
+	InSchema  bool        `json:"in_schema"`
+	Bytes     int64       `json:"bytes"`
+	Encoding  string      `json:"encoding"`
+	Delimiter string      `json:"delimiter"`
+	Rows      int         `json:"rows"`
+	ColsHist  map[int]int `json:"columns_histogram"`
+	DocCols   int         `json:"doc_columns"`
+	Columns   []colStat   `json:"columns"`
+	Samples   [][]string  `json:"samples_utf8"`
+	Stats     unl.Stats   `json:"stats"`
+	Anomalies []string    `json:"anomalies"`
+	ModTime   string      `json:"zip_entry_modified"`
 }
 
 type zipInv struct {

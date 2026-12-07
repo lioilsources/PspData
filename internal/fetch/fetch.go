@@ -30,14 +30,14 @@ var ErrBudget = errors.New("download budget exceeded")
 var ErrBackoff = errors.New("server asked to back off twice (429/503); stopping this part")
 
 type Meta struct {
-	URL          string              `json:"url"`
-	Status       int                 `json:"status"`
-	FetchedAt    time.Time           `json:"fetched_at"`
-	Header       map[string][]string `json:"header"`
-	Size         int64               `json:"size"`
-	SHA256       string              `json:"sha256,omitempty"`
-	NotModified  bool                `json:"not_modified,omitempty"`
-	ElapsedMS    int64               `json:"elapsed_ms"`
+	URL         string              `json:"url"`
+	Status      int                 `json:"status"`
+	FetchedAt   time.Time           `json:"fetched_at"`
+	Header      map[string][]string `json:"header"`
+	Size        int64               `json:"size"`
+	SHA256      string              `json:"sha256,omitempty"`
+	NotModified bool                `json:"not_modified,omitempty"`
+	ElapsedMS   int64               `json:"elapsed_ms"`
 }
 
 type budgetFile struct {
@@ -263,3 +263,18 @@ func first(h map[string][]string, k string) string {
 
 // Header returns the first value of header k (case-insensitive).
 func (m *Meta) H(k string) string { return first(m.Header, k) }
+
+// Open performs a polite GET (UA, rate limit, retries) and returns the live response;
+// the caller must close the body and report consumed bytes with Account.
+func (c *Client) Open(url string, hdr http.Header, cat string) (*http.Response, error) {
+	if err := c.checkBudget(cat, 0); err != nil {
+		return nil, err
+	}
+	return c.do("GET", url, hdr)
+}
+
+// Account adds n downloaded bytes to the budget category and checks the caps.
+func (c *Client) Account(cat string, n int64) error {
+	c.account(cat, n)
+	return c.checkBudget(cat, 0)
+}

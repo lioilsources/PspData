@@ -1,0 +1,933 @@
+[
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.784000",
+        "size": "13436544"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022714281442.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022714381452.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.920000",
+        "size": "13422720"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022715281542.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022716581712.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022717081722.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.784000",
+        "size": "13436544"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022717181732.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022718081822.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.208000",
+        "size": "13427328"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022718181832.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2018-Q1/2018-02-27/2018022718481902.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051708580912.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "840.216000",
+        "size": "13443456"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051709180932.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.064000",
+        "size": "13425024"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051715281542.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051715381552.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051715481602.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051716081622.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051716481702.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051716581712.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "840.504000",
+        "size": "13448064"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-17/2023051717181732.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053108580912.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053109080922.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "840.216000",
+        "size": "13443456"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053109180932.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.920000",
+        "size": "13422720"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053109280942.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053109380952.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053109481002.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053109581012.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053110081022.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.496000",
+        "size": "13431936"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053110181032.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.920000",
+        "size": "13422720"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053110281042.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053110381052.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053110481102.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053110581112.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053111081122.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.064000",
+        "size": "13425024"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053111181132.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.208000",
+        "size": "13427328"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053111281142.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053111381152.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053111481202.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053111581212.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053112081222.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "840.216000",
+        "size": "13443456"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053112181232.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.920000",
+        "size": "13422720"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053112281242.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053112381252.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053112481302.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053112581312.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053113081322.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "840.504000",
+        "size": "13448064"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053113181332.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "839.064000",
+        "size": "13425024"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053113281342.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053113381352.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053113481402.mp3"
+  },
+  {
+    "ffprobe": {
+      "format": {
+        "bit_rate": "128000",
+        "duration": "838.776000",
+        "size": "13420416"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "bit_rate": "128000",
+          "channels": 1,
+          "codec_name": "mp3",
+          "sample_rate": "48000"
+        }
+      ]
+    },
+    "file": "raw/audio_sample/audioPSP-2023-Q2/2023-05-31/2023053113581412.mp3"
+  }
+]

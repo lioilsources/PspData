@@ -1,0 +1,924 @@
+{
+  "coverage_q29_1": [
+    {
+      "id_organ": 165,
+      "period": "1993ps",
+      "speech_by_mp_of_period_pct": 98.89,
+      "speech_by_mp_with_club_on_day_pct": 98.87,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 99.99,
+      "speech_id_bod_gt0_pct": 100,
+      "speech_to_bod_pct": 100,
+      "speech_to_tisk_pct": 74.91,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 23542,
+      "vote_bod_gt0_pct": 93.7,
+      "vote_to_bod_pct": 93.59,
+      "vote_to_bod_pct_of_bod_gt0": 99.88,
+      "vote_to_tisk_any_pct": 77.49,
+      "vote_to_tisk_via_bod_pct": 77.49,
+      "vote_to_tisk_via_hist_pct": 0,
+      "votes": 8315
+    },
+    {
+      "id_organ": 166,
+      "period": "1996ps",
+      "speech_by_mp_of_period_pct": 0,
+      "speech_by_mp_with_club_on_day_pct": 0,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 0,
+      "speech_id_bod_gt0_pct": 0,
+      "speech_to_bod_pct": 0,
+      "speech_to_tisk_pct": 0,
+      "speech_with_id_osoba_pct": 0,
+      "speeches": 0,
+      "vote_bod_gt0_pct": 85.64,
+      "vote_to_bod_pct": 82.75,
+      "vote_to_bod_pct_of_bod_gt0": 96.63,
+      "vote_to_tisk_any_pct": 65.43,
+      "vote_to_tisk_via_bod_pct": 65.43,
+      "vote_to_tisk_via_hist_pct": 0.38,
+      "votes": 5235
+    },
+    {
+      "id_organ": 167,
+      "period": "1998ps",
+      "speech_by_mp_of_period_pct": 96.19,
+      "speech_by_mp_with_club_on_day_pct": 96.19,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 100,
+      "speech_id_bod_gt0_pct": 100,
+      "speech_to_bod_pct": 100,
+      "speech_to_tisk_pct": 84.14,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 68956,
+      "vote_bod_gt0_pct": 88.53,
+      "vote_to_bod_pct": 88.53,
+      "vote_to_bod_pct_of_bod_gt0": 100,
+      "vote_to_tisk_any_pct": 80.12,
+      "vote_to_tisk_via_bod_pct": 80.11,
+      "vote_to_tisk_via_hist_pct": 4.97,
+      "votes": 14076
+    },
+    {
+      "id_organ": 168,
+      "period": "2002ps",
+      "speech_by_mp_of_period_pct": 97.66,
+      "speech_by_mp_with_club_on_day_pct": 97.02,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 99.34,
+      "speech_id_bod_gt0_pct": 100,
+      "speech_to_bod_pct": 100,
+      "speech_to_tisk_pct": 79.15,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 66634,
+      "vote_bod_gt0_pct": 86.16,
+      "vote_to_bod_pct": 86.16,
+      "vote_to_bod_pct_of_bod_gt0": 100,
+      "vote_to_tisk_any_pct": 78.15,
+      "vote_to_tisk_via_bod_pct": 78.15,
+      "vote_to_tisk_via_hist_pct": 6.74,
+      "votes": 14145
+    },
+    {
+      "id_organ": 169,
+      "period": "2006ps",
+      "speech_by_mp_of_period_pct": 96.45,
+      "speech_by_mp_with_club_on_day_pct": 96.44,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 99.98,
+      "speech_id_bod_gt0_pct": 100,
+      "speech_to_bod_pct": 100,
+      "speech_to_tisk_pct": 71.87,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 44299,
+      "vote_bod_gt0_pct": 69.54,
+      "vote_to_bod_pct": 69.54,
+      "vote_to_bod_pct_of_bod_gt0": 100,
+      "vote_to_tisk_any_pct": 61.38,
+      "vote_to_tisk_via_bod_pct": 61.38,
+      "vote_to_tisk_via_hist_pct": 8.21,
+      "votes": 8517
+    },
+    {
+      "id_organ": 170,
+      "period": "2010ps",
+      "speech_by_mp_of_period_pct": 97.46,
+      "speech_by_mp_with_club_on_day_pct": 97.42,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 99.96,
+      "speech_id_bod_gt0_pct": 91.06,
+      "speech_to_bod_pct": 91.06,
+      "speech_to_tisk_pct": 66.8,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 38885,
+      "vote_bod_gt0_pct": 75.27,
+      "vote_to_bod_pct": 75.27,
+      "vote_to_bod_pct_of_bod_gt0": 100,
+      "vote_to_tisk_any_pct": 67.56,
+      "vote_to_tisk_via_bod_pct": 67.56,
+      "vote_to_tisk_via_hist_pct": 9.04,
+      "votes": 5928
+    },
+    {
+      "id_organ": 171,
+      "period": "2013ps",
+      "speech_by_mp_of_period_pct": 97.42,
+      "speech_by_mp_with_club_on_day_pct": 97.42,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 99.99,
+      "speech_id_bod_gt0_pct": 92.01,
+      "speech_to_bod_pct": 90.56,
+      "speech_to_tisk_pct": 64.44,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 77304,
+      "vote_bod_gt0_pct": 77.91,
+      "vote_to_bod_pct": 77.91,
+      "vote_to_bod_pct_of_bod_gt0": 100,
+      "vote_to_tisk_any_pct": 68.56,
+      "vote_to_tisk_via_bod_pct": 68.56,
+      "vote_to_tisk_via_hist_pct": 4.45,
+      "votes": 8710
+    },
+    {
+      "id_organ": 172,
+      "period": "2017ps",
+      "speech_by_mp_of_period_pct": 96.44,
+      "speech_by_mp_with_club_on_day_pct": 96.44,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 100,
+      "speech_id_bod_gt0_pct": 93.02,
+      "speech_to_bod_pct": 90.2,
+      "speech_to_tisk_pct": 61.41,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 83110,
+      "vote_bod_gt0_pct": 79.42,
+      "vote_to_bod_pct": 79.26,
+      "vote_to_bod_pct_of_bod_gt0": 99.8,
+      "vote_to_tisk_any_pct": 67.28,
+      "vote_to_tisk_via_bod_pct": 67.24,
+      "vote_to_tisk_via_hist_pct": 6.12,
+      "votes": 10267
+    },
+    {
+      "id_organ": 173,
+      "period": "2021ps",
+      "speech_by_mp_of_period_pct": 98.81,
+      "speech_by_mp_with_club_on_day_pct": 98.8,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 99.99,
+      "speech_id_bod_gt0_pct": 75.92,
+      "speech_to_bod_pct": 74.14,
+      "speech_to_tisk_pct": 57.04,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 72057,
+      "vote_bod_gt0_pct": 68.86,
+      "vote_to_bod_pct": 68.86,
+      "vote_to_bod_pct_of_bod_gt0": 100,
+      "vote_to_tisk_any_pct": 57.85,
+      "vote_to_tisk_via_bod_pct": 57.85,
+      "vote_to_tisk_via_hist_pct": 5.65,
+      "votes": 9198
+    },
+    {
+      "id_organ": 174,
+      "period": "2025ps",
+      "speech_by_mp_of_period_pct": 99.01,
+      "speech_by_mp_with_club_on_day_pct": 99.01,
+      "speech_by_mp_with_club_on_day_pct_of_mp_speeches": 100,
+      "speech_id_bod_gt0_pct": 72.62,
+      "speech_to_bod_pct": 72.41,
+      "speech_to_tisk_pct": 46.74,
+      "speech_with_id_osoba_pct": 100,
+      "speeches": 23530,
+      "vote_bod_gt0_pct": 73.41,
+      "vote_to_bod_pct": 73.39,
+      "vote_to_bod_pct_of_bod_gt0": 99.97,
+      "vote_to_tisk_any_pct": 63.85,
+      "vote_to_tisk_via_bod_pct": 63.85,
+      "vote_to_tisk_via_hist_pct": 1.28,
+      "votes": 5074
+    }
+  ],
+  "elapsed": "1m26.292182641s",
+  "integrity": [
+    {
+      "from": "typ_organu.typ_id_typ_org",
+      "orphan_pct": 7.14,
+      "orphans": 5,
+      "rows_with_value": 70,
+      "to": "typ_organu.id_typ_org"
+    },
+    {
+      "from": "typ_funkce.id_typ_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 150,
+      "to": "typ_organu.id_typ_org"
+    },
+    {
+      "from": "funkce.id_funkce",
+      "status": "not checkable (table/column not in data)",
+      "to": "zarazeni:id_fo"
+    },
+    {
+      "from": "funkce.id_organ",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 3228,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "funkce.id_typ_funkce",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 3228,
+      "to": "typ_funkce.id_typ_funkce"
+    },
+    {
+      "from": "organy.organ_id_organ",
+      "orphan_pct": 2.21,
+      "orphans": 29,
+      "rows_with_value": 1312,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "organy.id_typ_organu",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1794,
+      "to": "typ_organu.id_typ_org"
+    },
+    {
+      "from": "zarazeni.id_osoba",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 42416,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "zarazeni.id_of",
+      "orphan_pct": 5.62,
+      "orphans": 2383,
+      "rows_with_value": 42416,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "zarazeni.id_of",
+      "orphan_pct": 0.51,
+      "orphans": 218,
+      "rows_with_value": 42416,
+      "to": "funkce.id_funkce"
+    },
+    {
+      "from": "poslanec.id_osoba",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 2157,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "poslanec.id_kraj",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 2157,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "poslanec.id_kandidatka",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 2157,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "poslanec.id_obdobi",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 2157,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "pkgps.id_poslanec",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 189,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "osoba_extra.id_osoba",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1307,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "osoba_extra.id_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1307,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "hl_hlasovani.id_organ",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 84020,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "hl_poslanec.id_poslanec",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 16789600,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "hl_poslanec.id_hlasovani",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 16789600,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "omluvy.id_organ",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1052558,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "omluvy.id_poslanec",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1052558,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "hl_check.id_hlasovani",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 3264,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "hl_check.id_h2",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1512,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "hl_check.id_h3",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1491,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "hl_zposlanec.id_hlasovani",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 4452,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "hl_zposlanec.id_hlasovani",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 4452,
+      "to": "hl_check.id_hlasovani"
+    },
+    {
+      "from": "hl_zposlanec.id_osoba",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 4452,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "hl_vazby.id_hlasovani",
+      "orphan_pct": 0.01,
+      "orphans": 4,
+      "rows_with_value": 33643,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "zmatecne.id_hlasovani",
+      "orphan_pct": 0.85,
+      "orphans": 8,
+      "rows_with_value": 945,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "stavy.id_typ",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 158,
+      "to": "typ_stavu.id_typ"
+    },
+    {
+      "from": "stavy.id_druh",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 159,
+      "to": "druh_tisku.id_druh"
+    },
+    {
+      "from": "stavy.lhuta_where",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 29,
+      "to": "prechody.id_prechod"
+    },
+    {
+      "from": "prechody.odkud",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 840,
+      "to": "stavy.id_stav"
+    },
+    {
+      "from": "prechody.kam",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 858,
+      "to": "stavy.id_stav"
+    },
+    {
+      "from": "prechody.id_akce",
+      "status": "not checkable (table/column not in data)",
+      "to": "typ_prechodu:id_akce"
+    },
+    {
+      "from": "tisky.id_druh",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 14899,
+      "to": "druh_tisku.id_druh"
+    },
+    {
+      "from": "tisky.id_stav",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 11347,
+      "to": "stavy.id_stav"
+    },
+    {
+      "from": "tisky.id_stav",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 11347,
+      "to": "stavy.id_stav"
+    },
+    {
+      "from": "tisky.id_stav",
+      "orphan_pct": 70.27,
+      "orphans": 7973,
+      "rows_with_value": 11347,
+      "to": "stavy.id_typ"
+    },
+    {
+      "from": "tisky.ct",
+      "status": "not checkable (table/column not in data)",
+      "to": "tisk:id_druh"
+    },
+    {
+      "from": "tisky.id_navrh",
+      "status": "not checkable (table/column not in data)",
+      "to": "typ_zakon:id_typ"
+    },
+    {
+      "from": "tisky.id_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 3635,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "tisky.id_org_obd",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 39987,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "tisky.id_osoba",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 3904,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "hist.id_tisk",
+      "orphan_pct": 0.01,
+      "orphans": 9,
+      "rows_with_value": 77561,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "hist.id_hlas",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 4511,
+      "to": "hl_hlasovani.id_hlasovani"
+    },
+    {
+      "from": "hist.id_prechod",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 77561,
+      "to": "prechody.id_prechod"
+    },
+    {
+      "from": "hist.id_bod",
+      "orphan_pct": 0.01,
+      "orphans": 1,
+      "rows_with_value": 19690,
+      "to": "bod_schuze.id_bod"
+    },
+    {
+      "from": "hist.orgv_id_posl",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 5979,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "hist.ps_id_posl",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1068,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "hist_vybory.id_tisku",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 15801,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "hist_vybory.id_organ",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 15801,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "hist_vybory.id_hist",
+      "orphan_pct": 0.03,
+      "orphans": 5,
+      "rows_with_value": 15801,
+      "to": "hist.id_hist"
+    },
+    {
+      "from": "hist_vybory.id_posl",
+      "orphan_pct": 0.01,
+      "orphans": 1,
+      "rows_with_value": 7720,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "tisky_za.id_tisk",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 18833,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "tisky_za.id_hist",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 18833,
+      "to": "hist.id_hist"
+    },
+    {
+      "from": "tisky_za.id_hist",
+      "orphan_pct": 48.33,
+      "orphans": 9102,
+      "rows_with_value": 18833,
+      "to": "hist_vybory.id_hist"
+    },
+    {
+      "from": "tisky_za.id_druh",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 17063,
+      "to": "druh_tisku.id_druh"
+    },
+    {
+      "from": "tisky_za.id_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 9882,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "tisky_za.id_org",
+      "status": "not checkable (table/column not in data)",
+      "to": "hist_vybory:id_org"
+    },
+    {
+      "from": "tisky_za.id_posl",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 7804,
+      "to": "poslanec.id_poslanec"
+    },
+    {
+      "from": "tisky_za.id_vysledek",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 10033,
+      "to": "vysledek.id_vysledek"
+    },
+    {
+      "from": "predkladatel.id_tisk",
+      "orphan_pct": 0.02,
+      "orphans": 6,
+      "rows_with_value": 27384,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "predkladatel.id_osoba",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 27384,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "los_interpelaci.id_schuze",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 643,
+      "to": "schuze.id_schuze"
+    },
+    {
+      "from": "los_interpelaci.id_bod",
+      "orphan_pct": 0.93,
+      "orphans": 6,
+      "rows_with_value": 643,
+      "to": "bod_schuze.id_bod"
+    },
+    {
+      "from": "los_interpelaci.id_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 643,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "poradi.id_losovani",
+      "orphan_pct": 6.43,
+      "orphans": 1182,
+      "rows_with_value": 18371,
+      "to": "los_interpelaci.id_los"
+    },
+    {
+      "from": "poradi.id_poslanec",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 18371,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "poradi.id_ministr",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 18371,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "ui_stav.id_poradi",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 17924,
+      "to": "poradi.id_poradi"
+    },
+    {
+      "from": "ui_stav.id_typ",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 17924,
+      "to": "uitypv.id_ui_stav"
+    },
+    {
+      "from": "sbirka.id_dp",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 32747,
+      "to": "druh_predpisu.id_dp"
+    },
+    {
+      "from": "sbirka.id_tisk",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 4859,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "sb_pre.id_tisk",
+      "orphan_pct": 0.13,
+      "orphans": 37,
+      "rows_with_value": 28472,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "sb_pre.id_tisk",
+      "orphan_pct": 98.48,
+      "orphans": 28038,
+      "rows_with_value": 28472,
+      "to": "se_tisk.id_tisk"
+    },
+    {
+      "from": "se_tisk.id_druh",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 5415,
+      "to": "se_druh_tisku.id_druh"
+    },
+    {
+      "from": "psp2senat.id_psp",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 4468,
+      "to": "tisky.id_tisk"
+    },
+    {
+      "from": "psp2senat.id_senat",
+      "orphan_pct": 0.07,
+      "orphans": 3,
+      "rows_with_value": 4500,
+      "to": "se_tisk.id_tisk"
+    },
+    {
+      "from": "schuze.id_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 1352,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "schuze_stav.id_schuze",
+      "orphan_pct": 5.94,
+      "orphans": 43,
+      "rows_with_value": 724,
+      "to": "schuze.id_schuze"
+    },
+    {
+      "from": "bod_schuze.id_schuze",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 79941,
+      "to": "schuze.id_schuze"
+    },
+    {
+      "from": "bod_schuze.id_typ",
+      "orphan_pct": 0.03,
+      "orphans": 18,
+      "rows_with_value": 68752,
+      "to": "stavy.id_typ"
+    },
+    {
+      "from": "bod_schuze.id_bod_stav",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 63624,
+      "to": "bod_stav.id_bod_stav"
+    },
+    {
+      "from": "bod_schuze.id_sd",
+      "orphan_pct": 93.43,
+      "orphans": 469,
+      "rows_with_value": 502,
+      "to": "sd_dokument.id_dokument"
+    },
+    {
+      "from": "sd_dokument.id_obdobi",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 10097,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "sd_dokument.id_x",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 9842,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "steno.id_org",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 80861,
+      "to": "organy.id_organ"
+    },
+    {
+      "from": "steno_bod.id_steno",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 21969,
+      "to": "steno.id_steno"
+    },
+    {
+      "from": "steno_bod.id_bod",
+      "orphan_pct": 3.73,
+      "orphans": 819,
+      "rows_with_value": 21969,
+      "to": "bod_schuze.id_bod"
+    },
+    {
+      "from": "rec.id_steno",
+      "orphan_pct": 0,
+      "orphans": 0,
+      "rows_with_value": 507034,
+      "to": "steno.id_steno"
+    },
+    {
+      "from": "rec.id_osoba",
+      "orphan_pct": 0.19,
+      "orphans": 972,
+      "rows_with_value": 507034,
+      "to": "osoby.id_osoba"
+    },
+    {
+      "from": "rec.id_bod",
+      "orphan_pct": 2.88,
+      "orphans": 13467,
+      "rows_with_value": 467781,
+      "to": "bod_schuze.id_bod"
+    }
+  ],
+  "method": {
+    "cast_vote": "hl_poslanec.vysledek in A,B,N,C",
+    "club_on_day": "zarazeni cl_funkce=0 into organy.id_typ_organu=1 (Klub) with od_o \u003c= steno.od_steno \u003c= do_o (NULL do_o = still valid)",
+    "speech": "rec JOIN steno; speech_to_bod = rec.id_bod\u003e0 found in bod_schuze (schválený pořad); speech_to_tisk = bod_schuze.id_tisk not null",
+    "vote_to_bod": "hl_hlasovani(id_organ, schuze, bod\u003e0) = schuze(id_org, schůze, pozvanka NULL) → bod_schuze(id_schuze, bod, pozvanka NULL)",
+    "vote_to_tisk_via_hist": "hist.id_hlas = hl_hlasovani.id_hlasovani → hist.id_tisk"
+  },
+  "pairs_q29_2": [
+    {
+      "distinct_tisky_in_both": 389,
+      "pairs_mp_tisk_with_cast_vote": 72053,
+      "pairs_mp_tisk_with_speech": 4080,
+      "pairs_with_both": 2688,
+      "period": "1993ps"
+    },
+    {
+      "distinct_tisky_in_both": 0,
+      "pairs_mp_tisk_with_cast_vote": 51447,
+      "pairs_mp_tisk_with_speech": 0,
+      "pairs_with_both": 0,
+      "period": "1996ps"
+    },
+    {
+      "distinct_tisky_in_both": 1098,
+      "pairs_mp_tisk_with_cast_vote": 181097,
+      "pairs_mp_tisk_with_speech": 10590,
+      "pairs_with_both": 10262,
+      "period": "1998ps"
+    },
+    {
+      "distinct_tisky_in_both": 1102,
+      "pairs_mp_tisk_with_cast_vote": 176411,
+      "pairs_mp_tisk_with_speech": 10937,
+      "pairs_with_both": 10587,
+      "period": "2002ps"
+    },
+    {
+      "distinct_tisky_in_both": 802,
+      "pairs_mp_tisk_with_cast_vote": 121418,
+      "pairs_mp_tisk_with_speech": 7137,
+      "pairs_with_both": 6813,
+      "period": "2006ps"
+    },
+    {
+      "distinct_tisky_in_both": 800,
+      "pairs_mp_tisk_with_cast_vote": 124753,
+      "pairs_mp_tisk_with_speech": 6396,
+      "pairs_with_both": 6081,
+      "period": "2010ps"
+    },
+    {
+      "distinct_tisky_in_both": 820,
+      "pairs_mp_tisk_with_cast_vote": 128230,
+      "pairs_mp_tisk_with_speech": 9670,
+      "pairs_with_both": 9218,
+      "period": "2013ps"
+    },
+    {
+      "distinct_tisky_in_both": 674,
+      "pairs_mp_tisk_with_cast_vote": 102601,
+      "pairs_mp_tisk_with_speech": 8923,
+      "pairs_with_both": 8556,
+      "period": "2017ps"
+    },
+    {
+      "distinct_tisky_in_both": 550,
+      "pairs_mp_tisk_with_cast_vote": 90885,
+      "pairs_mp_tisk_with_speech": 7259,
+      "pairs_with_both": 7019,
+      "period": "2021ps"
+    },
+    {
+      "distinct_tisky_in_both": 119,
+      "pairs_mp_tisk_with_cast_vote": 29778,
+      "pairs_mp_tisk_with_speech": 1887,
+      "pairs_with_both": 1788,
+      "period": "2025ps"
+    }
+  ]
+}

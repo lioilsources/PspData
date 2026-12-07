@@ -215,3 +215,21 @@ func runPage(args []string) error {
 func isDescriptionLink(s string) bool {
 	return regexp.MustCompile(`hp\.sqw\?k=13\d\d`).MatchString(s)
 }
+
+func init() {
+	register("get", "get <url> <dst relative to data dir> [category]: single polite download", func(args []string) error {
+		if len(args) < 2 {
+			return fmt.Errorf("get <url> <dst> [category]")
+		}
+		cat := "misc"
+		if len(args) > 2 {
+			cat = args[2]
+		}
+		m, err := client.Get(args[0], P(args[1]), cat, 0)
+		if err != nil {
+			return err
+		}
+		fmt.Println(m.Status, m.Size, m.H("Last-Modified"))
+		return nil
+	})
+}

@@ -5,3 +5,29 @@
 - 2026-12-07 10:51 `psp schema` ok — 0s, budget total 0.6 MB
 - 2026-12-07 10:56 `psp zips` ok — 32s, budget total 74.2 MB
 - 2026-12-07 10:59 `psp load` ok — 1m14s, budget total 74.2 MB
+- 2026-12-07 11:05 `psp page https://www.psp.cz/eknih/2025ps/stenprot/index.htm` ok — 0s, budget total 74.3 MB
+- 2026-12-07 11:05 `psp page https://www.psp.cz/eknih/2025ps/stenprot/zip/index.htm` ok — 0s, budget total 74.3 MB
+- 2026-12-07 11:05 `psp get https://www.psp.cz/eknih/2025ps/stenprot/zip/001schuz.zip raw/steno_sample/2025ps/001schuz.zip steno` ok — 0s, budget total 74.5 MB
+- 2026-12-07 11:08 `psp page https://www.psp.cz/eknih/2025ps/audio/index.htm` ok — 0s, budget total 74.6 MB
+- 2026-12-07 11:08 `psp page https://www.psp.cz/eknih/2025ps/audio/2026/12/02/index.htm` ok — 0s, budget total 74.6 MB
+- 2026-12-07 11:13 `psp get https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/7cd8e318-3aae-4f40-9690-586d6120de96/content raw/lindat_meta/audioPSP-meta.audioFile.tsv lindat` ok — 0s, budget total 78.5 MB
+- 2026-12-07 11:13 `psp get https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/d5cdfb0b-51d2-4e67-812c-e1e91b298705/content raw/lindat_meta/audioPSP-meta.quarterArchive.tsv lindat` ok — 0s, budget total 78.5 MB
+- 2026-12-07 11:16 `psp audio calendars` ok — 25s, budget total 79.0 MB
+- 2026-12-07 11:16 `psp audio days` ok — 48s, budget total 80.4 MB
+- 2026-12-07 11:17 `psp audio lindat` ok — 14s, budget total 80.5 MB
+- 2026-12-07 11:18 `psp audio calendars` ok — 25s, budget total 80.5 MB
+- 2026-12-07 11:19 `psp audio days` ok — 59s, budget total 81.9 MB
+- 2026-12-07 11:19 `psp links` ok — 1m27s, budget total 80.5 MB
+- 2026-12-07 11:23 `psp audio sample` ok — 6s, budget total 753.0 MB
+- 2026-12-07 11:23 `psp audio probe` ok — 2s, budget total 753.0 MB
+- 2026-12-07 11:24 `psp audio days` ok — 1m1s, budget total 753.3 MB
+- 2026-12-07 11:24 `psp audio lindat` ok — 14s, budget total 753.5 MB
+- 2026-12-07 11:25 `psp page https://www.psp.cz/eknih/2021ps/audio/2023/05/31/index.htm` ok — 0s, budget total 753.5 MB
+- 2026-12-07 11:25 `psp page https://www.psp.cz/eknih/2021ps/audio/2023/05/17/index.htm` ok — 0s, budget total 753.5 MB
+- 2026-12-07 11:25 `psp page https://www.psp.cz/eknih/2017ps/audio/2018/02/27/index.htm` ok — 0s, budget total 753.5 MB
+- 2026-12-07 11:25 `psp get https://www.psp.cz/eknih/2021ps/stenprot/zip/065schuz.zip raw/steno_sample/2021ps/065schuz.zip steno` ok — 0s, budget total 755.0 MB
+- 2026-12-07 11:25 `psp get https://www.psp.cz/eknih/2017ps/stenprot/zip/007schuz.zip raw/steno_sample/2017ps/007schuz.zip steno` ok — 0s, budget total 756.1 MB
+- 2026-12-07 11:26 `psp steno sample` ERROR: open /cold/datasets/psp/raw/steno_sample/2025ps/034schuz.zip: no such file or directory — 15s, budget total 761.4 MB
+- 2026-12-07 11:27 `psp steno sample` ok — 24s, budget total 761.4 MB
+- 2026-12-07 11:28 `psp steno parse` ok — 33s, budget total 761.4 MB
+- 2026-12-07 11:30 `psp steno parse` ok — 54s, budget total 761.4 MB

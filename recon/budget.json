@@ -1,7 +1,10 @@
 {
-  "total_bytes": 74226223,
+  "total_bytes": 761473920,
   "by_category": {
-    "pages": 579129,
+    "audio": 671088640,
+    "lindat": 4188998,
+    "pages": 4458464,
+    "steno": 8090724,
     "zip": 73647094
   }
 }

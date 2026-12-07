@@ -1,0 +1,213 @@
+{
+  "continued_speeches": 1320,
+  "parse_errors": [],
+  "parts": 1984,
+  "per_period_sample": {
+    "2017ps": {
+      "chars": 6057416,
+      "chars_per_part": 7228.42,
+      "chars_per_speech": 1120.08,
+      "parts": 838,
+      "parts_without_sttm": 46,
+      "pct_parts_without_db_time": 0,
+      "pct_parts_without_sttm": 5.49,
+      "pct_speeches_without_id": 9.17,
+      "speeches": 5408,
+      "speeches_without_id": 496,
+      "unlinked_headers": 410,
+      "word_joiners": 0
+    },
+    "2021ps": {
+      "chars": 7462549,
+      "chars_per_part": 6922.59,
+      "chars_per_speech": 1028.75,
+      "parts": 1078,
+      "parts_without_sttm": 56,
+      "pct_parts_without_db_time": 0,
+      "pct_parts_without_sttm": 5.19,
+      "pct_speeches_without_id": 10.73,
+      "speeches": 7254,
+      "speeches_without_id": 778,
+      "unlinked_headers": 9,
+      "word_joiners": 0
+    },
+    "2025ps": {
+      "chars": 410127,
+      "chars_per_part": 6031.28,
+      "chars_per_speech": 1541.83,
+      "parts": 68,
+      "parts_without_sttm": 8,
+      "pct_parts_without_db_time": 0,
+      "pct_parts_without_sttm": 11.76,
+      "pct_speeches_without_id": 0,
+      "speeches": 266,
+      "speeches_without_id": 0,
+      "unlinked_headers": 50,
+      "word_joiners": 570
+    }
+  },
+  "speeches": 12928,
+  "speeches_without_id": 1274,
+  "top_note_classes": [
+    {
+      "K": "H.MM hodin",
+      "V": 1874
+    },
+    {
+      "K": "(long note \u003e 40 chars)",
+      "V": 445
+    },
+    {
+      "K": "Ministr: Proti.",
+      "V": 334
+    },
+    {
+      "K": "Slibuji.",
+      "V": 195
+    },
+    {
+      "K": "pokračuje Tomio Okamura",
+      "V": 134
+    },
+    {
+      "K": "Předsedající: Čas.",
+      "V": 96
+    },
+    {
+      "K": "pokračuje Andrej Babiš",
+      "V": 71
+    },
+    {
+      "K": "Potlesk zprava.",
+      "V": 63
+    },
+    {
+      "K": "Potlesk.",
+      "V": 53
+    },
+    {
+      "K": "Ano.",
+      "V": 52
+    },
+    {
+      "K": "?",
+      "V": 45
+    },
+    {
+      "K": "Hluk v sále.",
+      "V": 45
+    },
+    {
+      "K": "nesrozumitelné",
+      "V": 39
+    },
+    {
+      "K": "upozornění na čas",
+      "V": 38
+    },
+    {
+      "K": "Potlesk poslanců SPD.",
+      "V": 37
+    },
+    {
+      "K": "Potlesk části poslanců.",
+      "V": 34
+    },
+    {
+      "K": "Smích v sále.",
+      "V": 31
+    },
+    {
+      "K": "Jednání pokračovalo v H.MM hodin.",
+      "V": 31
+    },
+    {
+      "K": "Jednání přerušeno ve H.MM hodin.",
+      "V": 30
+    },
+    {
+      "K": "Potlesk z lavic ANO.",
+      "V": 29
+    },
+    {
+      "K": "Souhlas.",
+      "V": 29
+    },
+    {
+      "K": "Ne.",
+      "V": 29
+    },
+    {
+      "K": "pokračuje Alena Schillerová",
+      "V": 28
+    },
+    {
+      "K": "pokračuje Schillerová",
+      "V": 27
+    },
+    {
+      "K": "pokračuje Okamura",
+      "V": 27
+    },
+    {
+      "K": "pokračuje Petr Fiala",
+      "V": 26
+    },
+    {
+      "K": "Nesouhlasné.",
+      "V": 26
+    },
+    {
+      "K": "Potlesk v sále.",
+      "V": 25
+    },
+    {
+      "K": "Jednání přerušeno v H.MM hodin.",
+      "V": 25
+    },
+    {
+      "K": "Jednání pokračovalo ve H.MM hodin.",
+      "V": 25
+    },
+    {
+      "K": "Upozornění na čas.",
+      "V": 25
+    },
+    {
+      "K": "Jednání zahájeno v H.MM hodin.",
+      "V": 23
+    },
+    {
+      "K": "Potlesk poslanců ANO.",
+      "V": 22
+    },
+    {
+      "K": "Předsedající: Čas!",
+      "V": 22
+    },
+    {
+      "K": "pokračuje Radek Vondráček",
+      "V": 21
+    },
+    {
+      "K": "pokračuje Karel Havlíček",
+      "V": 20
+    },
+    {
+      "K": "Potlesk z lavic Pirátů.",
+      "V": 20
+    },
+    {
+      "K": "Potlesk poslanců ANO 2011.",
+      "V": 20
+    },
+    {
+      "K": "Potlesk z řad poslanců ANO.",
+      "V": 20
+    },
+    {
+      "K": "Jednání skončilo v H.MM hodin.",
+      "V": 19
+    }
+  ]
+}

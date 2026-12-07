@@ -1,0 +1,488 @@
+[
+  {
+    "files": [
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2013-Q4.tar",
+        "size": 2453207040,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/c4995e37-0ce4-422f-9592-648f3a92fb52/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2014-Q1.tar",
+        "size": 8354621440,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/5c4f03ec-0dea-4744-b12b-6de606f3630c/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2014-Q2.tar",
+        "size": 7665582080,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/fc81a919-ff88-4db6-b463-6a92c8ef92c8/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2014-Q3.tar",
+        "size": 9024256000,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/e0862dd3-9f32-4c62-81bd-aca5d5d213d9/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2014-Q4.tar",
+        "size": 9800396800,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/4d750e50-a8f5-4355-99a2-9a01ba312e27/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2015-Q1.tar",
+        "size": 6014863360,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/85e4d093-db7f-40dd-99b0-1d37b84e221c/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2015-Q2.tar",
+        "size": 9800181760,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/dd1040c2-b730-4a69-a4b4-26bddc289780/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2015-Q3.tar",
+        "size": 6363238400,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/568a6c5b-b5c2-4dd2-a736-7e1737bd9f33/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2015-Q4.tar",
+        "size": 13639229440,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/b2140f91-6b15-44b8-8808-d4a808d999d9/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2016-Q1.tar",
+        "size": 11947970560,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/0caa9943-a03b-4793-8709-e20a9a09a19e/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2016-Q2.tar",
+        "size": 11585413120,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/614492c9-fd4a-404d-bce8-64f1c2fec630/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2016-Q3.tar",
+        "size": 5571287040,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/46c02377-9ecc-4a57-b2db-beb138e243e4/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2016-Q4.tar",
+        "size": 9397555200,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/3035b537-579c-4cb0-a1ff-066fe38856fc/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2017-Q1.tar",
+        "size": 10574755840,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/c4f61db2-003a-4993-92cf-9678673ed984/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2017-Q2.tar",
+        "size": 12874649600,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/f5789c68-0af7-4655-b396-8ec1c021b835/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2017-Q3.tar",
+        "size": 4389918720,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/62a2008c-6e2e-452c-8947-e460d7eedc4d/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2017-Q4.tar",
+        "size": 3571261440,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/1960c6af-313d-4ab4-a9d7-b024716844d5/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2018-Q1.tar",
+        "size": 7710781440,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/a705b7e5-ab68-423a-aabe-64a8fa115681/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2018-Q2.tar",
+        "size": 10709217280,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/05be33df-e333-4602-aab7-10ea0c18c3eb/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2018-Q3.tar",
+        "size": 5738915840,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/83ac1fc8-8854-46f1-adc5-94466394cf57/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2018-Q4.tar",
+        "size": 11692800000,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/458007a3-24f9-46e7-9f65-a62fe2ad7745/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2019-Q1.tar",
+        "size": 10053232640,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/6cb2a768-a819-4d2a-88fd-0ebf64fa80c5/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2019-Q2.tar",
+        "size": 11129067520,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/710f8d42-1963-4326-a429-1c2f5e4de99f/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2019-Q3.tar",
+        "size": 6269327360,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/6a2513c9-d9c4-4f29-be95-8fbf759ac0a2/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2019-Q4.tar",
+        "size": 13451735040,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/22180634-87ca-4a90-b51f-4b6022dc4d5d/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2020-Q1.tar",
+        "size": 9408133120,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/631e27fb-f514-4ac3-bdc9-8fac80327459/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2020-Q2.tar",
+        "size": 13706536960,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/44756437-a6b9-45b3-9b4e-93245d679b30/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2020-Q3.tar",
+        "size": 5933629440,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/6500fdd2-2c2f-499a-85e8-0c037e45a394/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2020-Q4.tar",
+        "size": 14297395200,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/87d938b2-bf18-4716-835d-2f687fab4907/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2021-Q1.tar",
+        "size": 14525736960,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/d741c567-004f-4da7-b8f4-00a4b75514b8/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2021-Q2.tar",
+        "size": 11115622400,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/6ddacacb-e62d-4eca-a858-bfc57a19cde3/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2021-Q3.tar",
+        "size": 6215782400,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/aae66a3c-05fa-41ea-bb7e-66a9fcc3ad48/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2021-Q4.tar",
+        "size": 2483630080,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/a8657392-b16c-400b-b2ba-6626c91109fc/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2022-Q1.tar",
+        "size": 12902912000,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/1969e158-d717-4e53-8204-de31dbdc6c80/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2022-Q2.tar",
+        "size": 11973744640,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/80f6b9f1-5f45-49af-bd46-1400192985b0/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2022-Q3.tar",
+        "size": 8685721600,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/18bb555c-cb31-4c1a-8073-808775927ef3/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2022-Q4.tar",
+        "size": 9412065280,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/551bd950-8a0e-4631-a8f0-f8c0dc6ea27f/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2023-Q1.tar",
+        "size": 13231994880,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/62475221-8783-4bd3-b168-1e8e814e8732/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2023-Q2.tar",
+        "size": 11840634880,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/90d4a740-06ce-4378-a73b-b34de7d1f195/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-2023-Q3.tar",
+        "size": 4926894080,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/42796bcd-0da7-428e-a081-2a7d4a6f3d9b/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-meta.quarterArchive.tsv",
+        "size": 6091,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/d5cdfb0b-51d2-4e67-812c-e1e91b298705/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "audioPSP-meta.audioFile.tsv",
+        "size": 3892795,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/7cd8e318-3aae-4f40-9690-586d6120de96/content"
+      },
+      {
+        "bundle": "LICENSE",
+        "name": "license.txt",
+        "size": 1655,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/27a86a77-28aa-4505-8a05-876b6f081924/content"
+      }
+    ],
+    "handle": "http://hdl.handle.net/11234/1-5404",
+    "license_txt_verbatim": "NON-EXCLUSIVE DISTRIBUTION LICENSE\n\nBy signing and submitting this license, you (the author(s) or copyright owner)\ngrants to Charles University (CUNI) the non-exclusive right to\nreproduce, translate (as defined below), and/or distribute your submission\n(including the abstract) worldwide in print and electronic format and in any\nmedium, including but not limited to audio or video.\n\nYou agree that CUNI may, without changing the content, translate the\nsubmission to any medium or format for the purpose of preservation.\n\nYou also agree that CUNI may keep more than one copy of this submission for\npurposes of security, back-up and preservation.\n\nYou represent that the submission is your original work, and that you have\nthe right to grant the rights contained in this license. You also represent\nthat your submission does not, to the best of your knowledge, infringe upon\nanyone's copyright.\n\nIf the submission contains material for which you do not hold copyright,\nyou represent that you have obtained the unrestricted permission of the\ncopyright owner to grant CUNI the rights required by this license, and that\nsuch third-party owned material is clearly identified and acknowledged\nwithin the text or content of the submission.\n\nIF THE SUBMISSION IS BASED UPON WORK THAT HAS BEEN SPONSORED OR SUPPORTED\nBY AN AGENCY OR ORGANIZATION OTHER THAN CUNI, YOU REPRESENT THAT YOU HAVE\nFULFILLED ANY RIGHT OF REVIEW OR OTHER OBLIGATIONS REQUIRED BY SUCH\nCONTRACT OR AGREEMENT.\n\nCUNI will clearly identify your name(s) as the author(s) or owner(s) of the\nsubmission, and will not make any alteration, other than as allowed by this\nlicense, to your submission.\n",
+    "metadata": {
+      "dc.date.issued": [
+        "2024-01-01"
+      ],
+      "dc.description": [
+        "This record contains audio recordings of proceedings of the Chamber of Deputies of the Parliament of the Czech Republic. The recordings have been provided by the official websites of the Chamber of Deputies, and the set contains them in their original format with no further processing.\r\n\r\nRecordings cover all available audio files from 2013-11-25 to 2023-07-26. Audio files are packed by year (2013-2023) and quarter (Q1-Q4) in tar archives audioPSP-YYYY-QN.tar. \r\nFurthermore, there are two TSV files: audioPSP-meta.quarterArchive.tsv contains metadata about archives, and audioPSP-meta.audioFile.tsv contains metadata about individual audio files."
+      ],
+      "dc.identifier.uri": [
+        "http://hdl.handle.net/11234/1-5404"
+      ],
+      "dc.language.iso": [
+        "ces"
+      ],
+      "dc.rights": [
+        "Public Domain Dedication (CC Zero)"
+      ],
+      "dc.rights.label": [
+        "PUB"
+      ],
+      "dc.rights.uri": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dc.source.uri": [
+        "https://ufal.mff.cuni.cz/parczech"
+      ],
+      "dc.title": [
+        "AudioPSP 24.01: Audio recordings of proceedings of the Chamber of Deputies of the Parliament of the Czech Republic"
+      ],
+      "dc.type": [
+        "corpus"
+      ],
+      "local.files.count": [
+        "42"
+      ],
+      "local.files.size": [
+        "370447797766"
+      ],
+      "local.size.info": [
+        "4590;hours"
+      ]
+    },
+    "name": "AudioPSP 24.01"
+  },
+  {
+    "files": [
+      {
+        "bundle": "LICENSE",
+        "name": "license.txt",
+        "size": 4488,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/7c8732ae-798a-420c-9e77-bdc78bfb0123/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "unsegmented.tsv",
+        "size": 668450225,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/cc244a40-4afb-41c7-9082-d2bcdb261c2c/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "unsegmented.parquet",
+        "size": 312387144,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/1ea5118a-02ac-4dfa-9656-2b7b644c7668/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "sentence_segmented.tsv",
+        "size": 328671991,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/7dd28ef2-f7fb-4242-9810-da445fe1e317/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "sentence_segmented.parquet",
+        "size": 148520993,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/7dd85842-c429-4263-923a-9004e635a3cf/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "raw_alignment.7z",
+        "size": 715494551,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/383bbe4c-5802-4d38-8d7b-7c90acaab03a/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "raw_alignment_zstd.parquet",
+        "size": 952446905,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/cd8d1c0a-939c-422e-9abf-239d2618356f/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "README.md",
+        "size": 9663,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/8969e40a-ed33-4eb3-a6a9-9114256c680a/content"
+      }
+    ],
+    "handle": "http://hdl.handle.net/11234/1-5946",
+    "license_txt_verbatim": "Depoziční licenční smlouva\n\n\n\nPreambule\n\nUniverzita Karlova, IČO 00216208, se sídlem Ovocný trh 560/5, 116 36 Praha 1 (dále jen „Provozovatel”) je provozovatelem repozitáře LINDAT/CLARIAH-CZ (dále jen jako „Repozitář”).\n\nTato smlouva představuje licenční ujednání mezi Vámi jakožto poskytovatelem licence a Provozovatelem jakožto nabyvatelem licence. Prostřednictvím této smlouvy poskytujete Provozovateli oprávnění k tomu, aby Vámi nahrávaná datová sada mohla být dlouhodobě uložena a zpřístupněna prostřednictvím Repozitáře.\n\nZa tímto účelem může Provozovatel např. vytvářet kopie datové sady, datovou sadu sdělovat veřejnosti nebo upravovat její formát pro zajištění kompatibility a funkcionality. Do samotného obsahu datové sady nebude ze strany Provozovatele zasahováno.\n\nPoskytovaná licence k datové sadě dle této smlouvy je nevýhradní, což znamená, že Vám jakožto autorovi datové sady jsou nadále zachována veškerá oprávnění k výkonu autorských práv a tato oprávnění nejsou nijak touto smlouvou omezena (tj. můžete např. poskytovat licence k datové sadě dalším osobám, ukládat datovou sadu do jiných repozitářů nebo ji jinak distribuovat).\n\nObsah datové sady mohou pro účely této licenční smlouvy představovat například:\n\nTabulky, dokumenty\n\nAudio a video nahrávky\n\nObrázky, fotografie\n\nDotazníky, odpovědi na testové otázky, přepisy rozhovorů\n\nSoftware, skript\n\nLaboratorní deníky, terénní poznámky, diáře.\n\nTato smlouva se vztahuje na jedinečné výsledky tvůrčí duševní činnosti fyzické osoby (autorská díla), případně na databáze chráněné zvláštním právem pořizovatele databáze, které Vámi nahrávaná datová sada obsahuje.\n\n\n\nPředmět smlouvy\n\nProstřednictvím této licenční smlouvy poskytujete Provozovateli nevýhradní, celosvětovou a bezúplatnou licenci k užití datové sady a jejího obsahu, a to na dobu trvání autorských majetkových práv a/nebo na dobu trvání zvláštního práva pořizovatele databáze. Licenční oprávnění představuje právo užít všemi způsoby datovou sadu, její obsah nebo jeho část (zejména právo datovou sadu a její obsah rozmnožovat, sdělovat veřejnosti nebo archivovat), avšak výhradně pro účely trvalého uložení a zpřístupnění datové sady v Repozitáři.\n\nZpřístupnění datové sady v Repozitáři probíhá výhradně na základě podmínek, které specifikujete při procesu vkládání datové sady do Repozitáře. Zpřístupnění datové sady veřejnosti se řídí Vámi zvolenými licenčními podmínkami, které Repozitář umožňuje k datové sadě přiřadit, a může být omezeno odkladem zpřístupnění (embargem) nebo volbou omezeného přístupu k datové sadě.\n\n\n\nProhlášení poskytovatele licence\n\nProhlašujete, že:\n\nMáte veškerá oprávnění k poskytnutí této licence, a pokud je to relevantní, máte souhlas všech spoluautorů datové sady a jejího obsahu nebo jste oprávněn k udělení této licence ze strany zaměstnavatele u obsahu datové sady, který je zaměstnaneckým dílem,\n\nUložením a případným zpřístupněním datové sady nebude zasaženo do práv třetích osob, zejm. do práv duševního vlastnictví, práv na ochranu utajovaných informací, do práva na ochranu obchodního tajemství a/nebo do práv na ochranu osobních údajů,\n\nPokud Vaše datová sada obsahuje autorská díla třetích osob, jsou řádně označena, citována a máte veškerá potřebná oprávnění pro uložení a případné zpřístupnění těchto děl prostřednictvím Repozitáře,\n\nUložením a případným zpřístupněním datové sady v Repozitáři nedochází k porušení smluvních závazků s třetí stranou (např. závazku z vydavatelské / nakladatelské smlouvy nebo ze smlouvy uzavřené s poskytovatelem financí),\n\nNemáte povědomí o existenci žádné další právní překážky, která by mohla Provozovateli bránit ve výkonu oprávnění poskytnutého touto licenční smlouvou.\n\n\n\nVolba práva a jurisdikce\n\nVeškeré spory vyplývající z této smlouvy, jakož i spory ze vztahů se smlouvou souvisejících, budou řešeny před obecným soudem, v jehož obvodu má sídlo Provozovatel.\n\nSmlouva, jakož i vztahy se smlouvou související včetně otázek týkajících se jejího vzniku, změny či zániku, se řídí českým právem.\n\n",
+    "metadata": {
+      "dc.date.issued": [
+        "2025-06-27"
+      ],
+      "dc.description": [
+        "We introduce ParCzech4Speech 1.0, a processed version of the ParCzech 4.0 corpus, targeted at speech modeling tasks with the largest variant containing 2,695 hours of aligned speech from 587 speakers. We combined the sound recordings of the Czech parliamentary speeches with the official transcripts. The recordings were processed with WhisperX and Wav2Vec 2.0 to extract automated audio-text alignment. \n\nThe dataset is offered in three flexible variants: \n(1) sentence-segmented for automatic speech recognition and speech synthesis tasks with clean boundaries, \n(2) unsegmented preserving original utterance flow across sentences, and \n(3) a raw-alignment for further custom refinement for other possible tasks.\n\nNote: This release contains alignment data and text segments (official and recognized transcripts). The source audio must be obtained separately from the AudioPSP 24.01 corpus , using the 'filePath' column to locate the corresponding audio file and the 'start'/ 'end' timestamps to extract specific segments.\n\nThe official transcripts are available in ParCzech 4.0 corpus (http://hdl.handle.net/11234/1-5360).\nThe original audio files are available in AudioPSP 24.01 corpus (http://hdl.handle.net/11234/1-5404).\n\nNote: All three variants are provided in both .tsv (tab-separated values) and .parquet (columnar binary) formats. The data content is identical across formats."
+      ],
+      "dc.identifier.uri": [
+        "http://hdl.handle.net/11234/1-5946"
+      ],
+      "dc.language.iso": [
+        "ces"
+      ],
+      "dc.relation.isreferencedby": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-02548-7_25"
+      ],
+      "dc.rights": [
+        "Creative Commons - Attribution 4.0 International (CC BY 4.0)"
+      ],
+      "dc.rights.label": [
+        "PUB"
+      ],
+      "dc.rights.uri": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dc.title": [
+        "ParCzech4Speech 1.0"
+      ],
+      "dc.type": [
+        "corpus"
+      ],
+      "local.files.count": [
+        "7"
+      ],
+      "local.files.size": [
+        "3125981472"
+      ],
+      "local.size.info": [
+        "2695;hours"
+      ]
+    },
+    "name": "ParCzech4Speech 1.0"
+  },
+  {
+    "files": [
+      {
+        "bundle": "ORIGINAL",
+        "name": "ParCzech4.0.TEI.ana.tar.gz",
+        "size": 1722898777,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/047a070c-0a42-49a1-9466-8f8e135ca826/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "ParCzech4.0.TEI.tar.gz",
+        "size": 93503820,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/8a8da79e-f554-4143-9d94-9c0e5e2bc1e1/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "ParCzech4.0.schema.tar.gz",
+        "size": 79193,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/dd6bd8ad-3779-4093-a6db-f719adf93f76/content"
+      },
+      {
+        "bundle": "ORIGINAL",
+        "name": "ParCzech4.0.html.tar.gz",
+        "size": 133485363,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/03dc04ee-7912-4beb-ac8d-c072fc750768/content"
+      },
+      {
+        "bundle": "LICENSE",
+        "name": "license.txt",
+        "size": 1655,
+        "url": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/757694ae-edba-4815-a6f0-3853d03f68f6/content"
+      }
+    ],
+    "handle": "http://hdl.handle.net/11234/1-5360",
+    "license_txt_verbatim": "NON-EXCLUSIVE DISTRIBUTION LICENSE\n\nBy signing and submitting this license, you (the author(s) or copyright owner)\ngrants to Charles University (CUNI) the non-exclusive right to\nreproduce, translate (as defined below), and/or distribute your submission\n(including the abstract) worldwide in print and electronic format and in any\nmedium, including but not limited to audio or video.\n\nYou agree that CUNI may, without changing the content, translate the\nsubmission to any medium or format for the purpose of preservation.\n\nYou also agree that CUNI may keep more than one copy of this submission for\npurposes of security, back-up and preservation.\n\nYou represent that the submission is your original work, and that you have\nthe right to grant the rights contained in this license. You also represent\nthat your submission does not, to the best of your knowledge, infringe upon\nanyone's copyright.\n\nIf the submission contains material for which you do not hold copyright,\nyou represent that you have obtained the unrestricted permission of the\ncopyright owner to grant CUNI the rights required by this license, and that\nsuch third-party owned material is clearly identified and acknowledged\nwithin the text or content of the submission.\n\nIF THE SUBMISSION IS BASED UPON WORK THAT HAS BEEN SPONSORED OR SUPPORTED\nBY AN AGENCY OR ORGANIZATION OTHER THAN CUNI, YOU REPRESENT THAT YOU HAVE\nFULFILLED ANY RIGHT OF REVIEW OR OTHER OBLIGATIONS REQUIRED BY SUCH\nCONTRACT OR AGREEMENT.\n\nCUNI will clearly identify your name(s) as the author(s) or owner(s) of the\nsubmission, and will not make any alteration, other than as allowed by this\nlicense, to your submission.\n",
+    "metadata": {
+      "dc.date.issued": [
+        "2024-01-31"
+      ],
+      "dc.description": [
+        "The ParCzech 4.0 corpus consists of stenographic protocols that record the Chamber of Deputies' meetings in the 7th term (2013-2017), the 8th term (2017-2021) and the current 9th term (2021-Jul 2023). The protocols are provided in their original HTML format, Parla-CLARIN TEI format. The corpus is automatically enriched with the morphological, syntactic, and named-entity annotations using the procedures UDPipe 2 and NameTag 2. The audio files are aligned with the texts in the annotated TEI files.\r\n\r\nThe audio files in this corpus are available in AudioPSP 24.01 corpus (http://hdl.handle.net/11234/1-5404).\r\n\r\nThis corpus covers the same period as ParlaMint-CZ corpus v4.0 (http://hdl.handle.net/11356/1860). ParCzech corpus follows and extends the ParlaMint schema. Both annotated and non-annotated versions include hypertext references to voting and parliamentary prints. In addition to ParlaMint's recommendation, the annotated version contains source audio alignment, PDT xtag, and more detailed CNEC2.0 named entity categorization."
+      ],
+      "dc.identifier.uri": [
+        "http://hdl.handle.net/11234/1-5360"
+      ],
+      "dc.language.iso": [
+        "ces"
+      ],
+      "dc.relation.replaces": [
+        "http://hdl.handle.net/11234/1-3631"
+      ],
+      "dc.rights": [
+        "Public Domain Dedication (CC Zero)"
+      ],
+      "dc.rights.label": [
+        "PUB"
+      ],
+      "dc.rights.uri": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dc.source.uri": [
+        "https://ufal.mff.cuni.cz/parczech"
+      ],
+      "dc.title": [
+        "ParCzech 4.0"
+      ],
+      "dc.type": [
+        "corpus"
+      ],
+      "local.files.count": [
+        "4"
+      ],
+      "local.files.size": [
+        "1949967153"
+      ],
+      "local.size.info": [
+        "196185;utterances",
+        "1976928;sentences",
+        "30774250;words",
+        "4590;hours"
+      ]
+    },
+    "name": "ParCzech 4.0"
+  }
+]
