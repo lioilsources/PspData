@@ -1,4 +1,4 @@
-# PSP_RECON_HANDOFF.md — průzkum otevřených dat PSP pro L40S (UC26–UC32)
+# PSP_RECON_HANDOFF.md — průzkum otevřených dat PSP pro L40S (UC33–UC39)
 Datum průzkumu 7. 12. 2026 · běželo na L40S VM (T-Mobile Business Cloud sandbox, Ubuntu 24.04), rešerše a kód z Macu · commit repa PspData dcc4f98
 
 Všechna čísla mají v závorce zdrojový soubor. Cesty `recon/…` jsou relativní k datovému adresáři `/cold/datasets/psp/` na VM; kopie všech `recon/*.json` je i v repu PspData (`recon/`).
@@ -11,7 +11,7 @@ který udělal Opus podle části A souboru PSP_PLAN.md. Nemáš přístup na ps
 repozitářů; všechno, co potřebuješ, je v tomto souboru. Co tu chybí, to neodhaduj: napiš to do
 plánu jako otevřený bod s konkrétním krokem, jak to Opus zjistí.
 
-Úkol: napiš novou úplnou verzi PSP_PLAN.md, implementační plán UC26–UC32 pro Opus (Claude Code,
+Úkol: napiš novou úplnou verzi PSP_PLAN.md, implementační plán UC33–UC39 pro Opus (Claude Code,
 Director + sub-sessions) na NVIDIA L40S 48 GB v sandboxu T-Mobile.
 
 Jak má dokument vypadat:
@@ -19,7 +19,7 @@ Jak má dokument vypadat:
   pracovat, aniž otevře cokoli dalšího kromě tohoto handoffu.
 - §0 „Kontext a konvence" převezmi z přílohy K. Část A nahraď krátkým shrnutím výsledků průzkumu
   (co platí, čísla, která řídí rozhodnutí). Část B napiš celou.
-- Číslování UC26–UC32 je dané. UC, který data nepodporují (sekce 12–14), vyřaď nebo zmenši
+- Číslování UC33–UC39 je dané. UC, který data nepodporují (sekce 12–14), vyřaď nebo zmenši
   a napiš proč, s číslem z průzkumu.
 - Rozhodnutí Olina v sekci 15 jsou závazná. Kde odpověď chybí, vezmi doporučení Opuse a označ to.
 - Každý UC: cíl, výchozí stav v datech, kroky, modely a downloady, metriky s cílovými hodnotami
@@ -51,10 +51,10 @@ Jak má dokument vypadat:
 4. **Audio existuje od 6. období (2010) do včerejška:** odhad ~8 000 h řeči s odkazem na stenozáznam, z toho ~2 170 h po konci AudioPSP/ParCzech (26. 7. 2023). Celé audio ~0,9 TB. (recon/audio_days.json, recon/audio_dayindex.json)
 5. **Stenozáznamy:** `steno.zip` je jen index (P5 platí). Plné texty v ZIPech po schůzích mají dohromady jen ~211 MB (2006–2025), dají se stáhnout celé. Parser funguje na třech generacích HTML; ID řečníka jde dopočítat přes `rec.aname` (99,8 % shoda jmen v 2021ps). Celý archiv ≈ 560 mil. znaků ≈ 250 mil. tokenů (Qwen3). (recon/steno_parse.json, recon/steno_sizes_summary.json, recon/tokens.json)
 6. **Mapování okno MP3 ↔ část stenozáznamu je deterministické:** okno začíná 2 min před částí, část je 10 min, offset 120 s. Potvrzeno indexy dnů. (recon/audio_microtest_days.json)
-7. **Vazby pro UC29 drží:** 58–80 % hlasování jde na tisk, 47–84 % projevů na tisk (podle období), řečník → poslanec → klub v den projevu ~100 %. (recon/links.json)
-8. **Existuje veřejný Whisper doladěný na ParCzech4Speech** (`moravianai/CzechSpeech`, WER 1,8 % na ParCzech4Speech test, CC BY-NC 4.0). Hodnota UC26 je proto v deltě po 7/2023 a v otevřené licenci, ne v prvenství. (recon/corpora.json)
+7. **Vazby pro UC36 drží:** 58–80 % hlasování jde na tisk, 47–84 % projevů na tisk (podle období), řečník → poslanec → klub v den projevu ~100 %. (recon/links.json)
+8. **Existuje veřejný Whisper doladěný na ParCzech4Speech** (`moravianai/CzechSpeech`, WER 1,8 % na ParCzech4Speech test, CC BY-NC 4.0). Hodnota UC33 je proto v deltě po 7/2023 a v otevřené licenci, ne v prvenství. (recon/corpora.json)
 9. **Mikrotesty R7a–R7c:** viz sekce 8 (R7a Whisper-turbo WER 11,8 % / CER 6,1 % na 90 min (RTF 0,032); R7b 12/12 věrných klipů nalezeno s chybou posunu 0,0 s, 2/2 sestřihy poznány, 2/2 cizí textem „nenalezeno“; R7c plané poplachy W2V2-AASIST 73 %, XLSR-SLS 14 % (MP3) / 20 % (AAC)).
-10. **Doporučené pořadí UC (z dat):** UC27 (index + citace, data kompletní a malá) → UC28 (S1–S3 pro Pravdoměr, mapování audia je jisté) → UC31 (PSP-QA, desítky milionů faktů z tabulek) → UC26 (ASR, záleží na licenci a deltě) → UC29 (LLM dávka ~4–7 h GPU) → UC32 (plané poplachy, mikrotest už ukázal směr) → UC30 (tisky: plné texty blokuje robots.txt, jen metadata). Rozhodnutí o UC30 a o stahování MP3 je na Olinovi (sekce 15).
+10. **Doporučené pořadí UC (z dat):** UC34 (index + citace, data kompletní a malá) → UC35 (S1–S3 pro Pravdoměr, mapování audia je jisté) → UC38 (PSP-QA, desítky milionů faktů z tabulek) → UC33 (ASR, záleží na licenci a deltě) → UC36 (LLM dávka ~4–7 h GPU) → UC39 (plané poplachy, mikrotest už ukázal směr) → UC37 (tisky: plné texty blokuje robots.txt, jen metadata). Rozhodnutí o UC37 a o stahování MP3 je na Olinovi (sekce 15).
 
 ## 2. Prostředí
 
@@ -918,7 +918,7 @@ Hlavní nálezy:
 | rec.id_osoba | osoby.id_osoba | 507034 | 972 | 0.19 |
 | rec.id_bod | bod_schuze.id_bod | 467781 | 13467 | 2.88 |
 
-### T5b Pokrytí vazeb po obdobích, Q29.1 (recon/links.json → coverage_q29_1), v procentech
+### T5b Pokrytí vazeb po obdobích, Q36.1 (recon/links.json → coverage_q29_1), v procentech
 
 | Období | hlasování | hlas→bod | hlas→tisk (bod) | hlas→tisk (hist) | hlas→tisk (kterékoli) | vystoupení | vyst.→bod | vyst.→tisk | vyst. s id_osoba | řečník = poslanec období | poslanec s klubem v den |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -933,7 +933,7 @@ Hlavní nálezy:
 | 2021ps | 9198 | 68.86 | 57.85 | 5.65 | 57.85 | 72057 | 74.14 | 57.04 | 100 | 98.81 | 99.99 |
 | 2025ps | 5074 | 73.39 | 63.85 | 1.28 | 63.85 | 23530 | 72.41 | 46.74 | 100 | 99.01 | 100 |
 
-### T5c Dvojice poslanec × tisk, Q29.2 (recon/links.json → pairs_q29_2)
+### T5c Dvojice poslanec × tisk, Q36.2 (recon/links.json → pairs_q29_2)
 
 | Období | s projevem | s hlasem | obojí | různých tisků v „obojí“ |
 |---|---|---|---|---|
@@ -965,7 +965,7 @@ Hlavní nálezy:
 
 Globálně: map[osoby:7056 osoby_poslanci:1227 psp2senat:4500 rec_rows:507034 se_tisk:5415 steno_non_ps:687 steno_rows:80861]
 
-### T5e Typy otázek PSP-QA, Q31.1 + Q31.3 (recon/counts.json → qa_types_q31)
+### T5e Typy otázek PSP-QA, Q38.1 + Q38.3 (recon/counts.json → qa_types_q31)
 
 **T1_vote_individual** — „Jak hlasoval(a) {poslanec} v hlasování č. {cislo} na {schuze}. schůzi ({datum}, „{nazev}“)?“ · možných otázek **16789600** · nepravdivé varianty: záměna výsledku (A↔B/N, A↔C); vyvrácení = týž řádek hl_poslanec (na fakt 2, celkem 33579200)
 
@@ -1062,7 +1062,7 @@ Globálně: map[osoby:7056 osoby_poslanci:1227 psp2senat:4500 rec_rows:507034 se
 
 (recon/steno_parse.json; chyby parsování 0; `cas_od/cas_do` z `steno.od_t/do_t` jsou u 100 % částí.) Projevy bez ID jsou pokračování z minulé části („pokračuje X“), parser je zatím nepřiřazuje. Jde to podle jména a posledního řečníka předchozí části. Kontrola správnosti ID (příjmení z `osoby` je obsažené v textu odkazu): 2021ps přes `rec.aname` 6 465 / 6 476 = 99,8 %; 2017ps pořadím v `rec` 4 095 / 4 912 = **83 %** (pořadí v `rec` občas nesedí s pořadím v HTML); 2025ps odkaz 220 / 220. (recon/steno_idcheck.json)
 
-**Objemy a tokeny (Q27.1, Q29.3):** tokenizér Qwen3 (`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8` z HF cache) dává 0,447–0,450 tokenu na znak (recon/tokens.json). Extrapolace znaky/část × části (T5d):
+**Objemy a tokeny (Q34.1, Q36.3):** tokenizér Qwen3 (`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8` z HF cache) dává 0,447–0,450 tokenu na znak (recon/tokens.json). Extrapolace znaky/část × části (T5d):
 
 | Období | schůzí se steno | částí | znaků (odhad) | tokenů (odhad) |
 |---|---|---|---|---|
@@ -1076,7 +1076,7 @@ Globálně: map[osoby:7056 osoby_poslanci:1227 psp2senat:4500 rec_rows:507034 se
 
 (2010ps, 2013ps a starší období extrapolované průměrem 7 000 znaků/část ze vzorku 2017–2021.)
 
-**Čerstvost (Q27.4, P8):** 7. 12. ráno obsahuje `steno` části z jednacího dne 4. 12. 2026 (32 částí) a `hl_hlasovani` hlasování z 4. 12. do 14:12; `rec` (řečníci) má poslední den 3. 12. → **index řečníků zaostává aspoň o 1 jednací den**. ZIPy otevřených dat se generují jednou denně kolem 00:54 GMT (01:54 SEČ), Last-Modified všech 18 ZIPů 7. 12. 00:54:2x GMT; druhý HEAD na konci průzkumu (13:38 SEČ) vrátil stejné Last-Modified → během dne se ZIPy nemění (recon/heads_20261207-1338.json). Zpoždění HTML stenozáznamu „do hodiny“ (P8) jsem nezměřil (vyžaduje sledování během jednání) – sekce 14. (recon/freshness.json, recon/inventory.json)
+**Čerstvost (Q34.4, P8):** 7. 12. ráno obsahuje `steno` části z jednacího dne 4. 12. 2026 (32 částí) a `hl_hlasovani` hlasování z 4. 12. do 14:12; `rec` (řečníci) má poslední den 3. 12. → **index řečníků zaostává aspoň o 1 jednací den**. ZIPy otevřených dat se generují jednou denně kolem 00:54 GMT (01:54 SEČ), Last-Modified všech 18 ZIPů 7. 12. 00:54:2x GMT; druhý HEAD na konci průzkumu (13:38 SEČ) vrátil stejné Last-Modified → během dne se ZIPy nemění (recon/heads_20261207-1338.json). Zpoždění HTML stenozáznamu „do hodiny“ (P8) jsem nezměřil (vyžaduje sledování během jednání) – sekce 14. (recon/freshness.json, recon/inventory.json)
 
 ## 7. Audio
 
@@ -1084,7 +1084,7 @@ Globálně: map[osoby:7056 osoby_poslanci:1227 psp2senat:4500 rec_rows:507034 se
 
 **Parametry (ffprobe na 49 souborech AudioPSP, 2018 a 2023):** MP3, **128 kb/s CBR, mono, 48 kHz**, délka 838,8–839,8 s, 13,42 MB na okno. AudioPSP uvádí, že soubory jsou z psp.cz „in their original format with no further processing“. Z psp.cz jsem MP3 kvůli robots.txt neověřoval. (recon/audio_probe.json, recon/lindat.json)
 
-**Vzorec okno ↔ část (Q27.3):** část stenozáznamu s časem začátku `T` (z `steno.od_t` v minutách nebo z indexu dne) leží v okně `RRRRMMDD{T−2 min}{T+12 min}.mp3`; v něm začíná na **offsetu 120 s** a trvá `do_t − od_t` minut (obvykle 10). Sousední okna se překrývají o 4 min, takže každé místo části je ve dvou oknech. Zkrácené části (např. 15:30–15:32) jsou v indexu také. Potvrzeno pro 2018-02-27, 2023-05-17, 2023-05-31. (recon/audio_microtest_days.json)
+**Vzorec okno ↔ část (Q34.3):** část stenozáznamu s časem začátku `T` (z `steno.od_t` v minutách nebo z indexu dne) leží v okně `RRRRMMDD{T−2 min}{T+12 min}.mp3`; v něm začíná na **offsetu 120 s** a trvá `do_t − od_t` minut (obvykle 10). Sousední okna se překrývají o 4 min, takže každé místo části je ve dvou oknech. Zkrácené části (např. 15:30–15:32) jsou v indexu také. Potvrzeno pro 2018-02-27, 2023-05-17, 2023-05-31. (recon/audio_microtest_days.json)
 
 ### T7 Audio po obdobích (recon/audio_days.json, recon/audio_dayindex.json; velikost okna 13,42 MB z recon/audio_probe.json)
 
@@ -1110,7 +1110,7 @@ Globálně: map[osoby:7056 osoby_poslanci:1227 psp2senat:4500 rec_rows:507034 se
 | ParCzech 4.0 | 11234/1-5360 | Public Domain Dedication (CC Zero) | 196 185 projevů, 1 976 928 vět, 30 774 250 slov, 1,95 GB | TEI.ana (1,7 GB), TEI, html, schema | 2013 – 7/2023 |
 | ParlaMint-CZ | 11356/1860 (= 4.0), 4.1 = 11356/1911, 5.0 = 11356/2005 (2025-07-08) | CC BY 4.0 | CZ 1,77 / 1,85 / 1,94 GB | TEI, CoNLL-U, TSV, vert (CLARIN.SI) | vzorky 4.0 končí 2023-07-26 (přesné rozsahy neuvedeny) |
 
-`license.txt` v bundlu LICENSE je depoziční smlouva repozitáře (vztah autor ↔ LINDAT), ne licence pro uživatele; licence pro uživatele je v `dc.rights`. **Delta po konci pokrytí (Q26.1):** jednacích dnů s audiem po 2023-07-26: 170 (2021ps) + 99 (2025ps) = **269 dní, ~2 170 h** řeči se stenozáznamem (T7).
+`license.txt` v bundlu LICENSE je depoziční smlouva repozitáře (vztah autor ↔ LINDAT), ne licence pro uživatele; licence pro uživatele je v `dc.rights`. **Delta po konci pokrytí (Q33.1):** jednacích dnů s audiem po 2023-07-26: 170 (2021ps) + 99 (2025ps) = **269 dní, ~2 170 h** řeči se stenozáznamem (T7).
 
 ## 8. Mikrotesty
 
@@ -1127,7 +1127,7 @@ Model `deepdml/faster-whisper-large-v3-turbo-ct2` (CTranslate2 float16, beam 5, 
 
 - Číslovky: 29 z 534 substitucí obsahuje číslici (např. steno „čtyřistašestnáctky“ ↔ ASR „416“, „č.“ ↔ „číslo“, „Sb.“ ↔ „Sbírky“).
 - 30 nejčastějších záměn (steno → ASR): pobídky→pobítky 16, pobídkách→pobítkách 6, liniového→linijového 6, teď→teďka 6, ten→tnt 6, abychom→jsme 6, liniových→linijových 5, ztišení→stišení 4, č→číslo 4, čtyřistašestnáctky→416 4, čtyřistašestnáctka→416 4, eia→eje 4, tisk→tis 3, liniový→linijový 3, shodu→schodu 3, tedy→teda 3, děkuju→děkuji 3, ministr→minister 3, výstavby→výstavy 3, zda→zde 3, konstatuji→konstatuju 3, jozef→josef 2, zákoníku→zákonníku 2, místopředsedkyně→předsedkyně 2, zahajuji→zahajuju 2, sb→zbírky 2, znění→změní 2, tisk→těz 2, ten→tentí 2, přeshraničních→přezraničních 2.
-- **Kde se stenozáznam vědomě liší od řeči (Q26.3):**
+- **Kde se stenozáznam vědomě liší od řeči (Q33.3):**
   - spisovná normalizace hovorových tvarů: ASR „teďka, teda, konstatuju, zahajuju“ → steno „teď, tedy, konstatuji, zahajuji“;
   - číslovky slovy vs. číslicemi;
   - zkratky (č., Sb.);
@@ -1167,13 +1167,13 @@ Rozdíl kodeků: AASIST +0,3 p. b., SLS +5,3 p. b. po AAC. Rozdíl let: AASIST 2
 
 ## 9. Tisky
 
-**Kde jsou plné texty (Q30.1):** stránka tisku `https://www.psp.cz/sqw/text/tiskt.sqw?O=<období 1–10>&CT=<ct>&CT1=<cislo_za>` (povolená) odkazuje dokumenty `https://www.psp.cz/sqw/text/orig2.sqw?idd=<id>` – **zakázané v robots.txt**. Názvy souborů `t<ct:4><písmeno><za>.pdf|docx` (např. `t011100.pdf`, `t0111a0.docx` pro tisk 111 v 10. období), plus „Celý sněmovní tisk“. Ve vzorku 15 tisků z 2010ps–2025ps (seed, nejvýš 2 na druh a 4 na období; cíl 20 nevyšel kvůli omezení na druh) je 166 dokumentů: PDF 91, DOC 27, DOCX 18, XLSX 13, XLS 3. Počet stran a podíl skenů bez textové vrstvy **nezjištěno** (dokumenty nesmím stahovat). `tisky.t_url` je vyplněné jen u starých období (1993ps 2 100/2 133, 1996ps 452/459, historická NS) – od 1998ps prázdné, URL se tvoří vzorem. Alternativní zdroj vládních návrhů: `tisk_eklep` (1 843) a `tz_eklep` (868) – vazba na eKLEP (`PID`, `ova_c`, `ova_r`, `verejne`), Hlídač státu má dataset `veklep` (8 843 záznamů). (recon/tisky.json, recon/corpora.json)
+**Kde jsou plné texty (Q37.1):** stránka tisku `https://www.psp.cz/sqw/text/tiskt.sqw?O=<období 1–10>&CT=<ct>&CT1=<cislo_za>` (povolená) odkazuje dokumenty `https://www.psp.cz/sqw/text/orig2.sqw?idd=<id>` – **zakázané v robots.txt**. Názvy souborů `t<ct:4><písmeno><za>.pdf|docx` (např. `t011100.pdf`, `t0111a0.docx` pro tisk 111 v 10. období), plus „Celý sněmovní tisk“. Ve vzorku 15 tisků z 2010ps–2025ps (seed, nejvýš 2 na druh a 4 na období; cíl 20 nevyšel kvůli omezení na druh) je 166 dokumentů: PDF 91, DOC 27, DOCX 18, XLSX 13, XLS 3. Počet stran a podíl skenů bez textové vrstvy **nezjištěno** (dokumenty nesmím stahovat). `tisky.t_url` je vyplněné jen u starých období (1993ps 2 100/2 133, 1996ps 452/459, historická NS) – od 1998ps prázdné, URL se tvoří vzorem. Alternativní zdroj vládních návrhů: `tisk_eklep` (1 843) a `tz_eklep` (868) – vazba na eKLEP (`PID`, `ova_c`, `ova_r`, `verejne`), Hlídač státu má dataset `veklep` (8 843 záznamů). (recon/tisky.json, recon/corpora.json)
 
-**Objem (Q30.2):** tisky po obdobích 2010ps 1 137, 2013ps 1 155, 2017ps 1 352, 2021ps 1 011, 2025ps 382 (T5d); následné tisky `tisky_za` 18 833 celkem; sněmovní dokumenty `sd_dokument` 10 097. Stran nezjištěno.
+**Objem (Q37.2):** tisky po obdobích 2010ps 1 137, 2013ps 1 155, 2017ps 1 352, 2021ps 1 011, 2025ps 382 (T5d); následné tisky `tisky_za` 18 833 celkem; sněmovní dokumenty `sd_dokument` 10 097. Stran nezjištěno.
 
-**Co se změnilo od včerejška (Q30.3):** ano, deterministicky: `hist` (77 561 kroků) má `datum` `YYYY-MM-DD HH:MM` a `id_tisk`; posledních 30 dní má 0–40 kroků denně (např. 3. 12. 2026: 40). Stav tisku = `tisky.id_stav` → `stavy`; ZIPy jsou plný stav bez rozdílů, takže změna = diff `hist` podle `id_hist` mezi dvěma denními staženími nebo filtr `datum ≥ včera`. Pozor na chybné datum `3021-03-31`. (recon/tisky.json)
+**Co se změnilo od včerejška (Q37.3):** ano, deterministicky: `hist` (77 561 kroků) má `datum` `YYYY-MM-DD HH:MM` a `id_tisk`; posledních 30 dní má 0–40 kroků denně (např. 3. 12. 2026: 40). Stav tisku = `tisky.id_stav` → `stavy`; ZIPy jsou plný stav bez rozdílů, takže změna = diff `hist` podle `id_hist` mezi dvěma denními staženími nebo filtr `datum ≥ včera`. Pozor na chybné datum `3021-03-31`. (recon/tisky.json)
 
-**Senát (Q30.4):** `se_tisk` 5 415 senátních tisků; `psp2senat` 4 500 vazeb na 4 397 sněmovních tisků; typy vazeb: 20 (PS postupuje Senátu) 2 894, 30 = 1 426, 10 (PS projednává senátní návrh) 174, 5 = 5, 21 = 1. Osiřelé: 32 vazeb na neexistující sněmovní tisk, 3 na senátní. Plné texty senátních tisků v ZIPu nejsou (jen `anotace`, `nazev_tisku`). (recon/tisky.json)
+**Senát (Q37.4):** `se_tisk` 5 415 senátních tisků; `psp2senat` 4 500 vazeb na 4 397 sněmovních tisků; typy vazeb: 20 (PS postupuje Senátu) 2 894, 30 = 1 426, 10 (PS projednává senátní návrh) 174, 5 = 5, 21 = 1. Osiřelé: 32 vazeb na neexistující sněmovní tisk, 3 na senátní. Plné texty senátních tisků v ZIPu nejsou (jen `anotace`, `nazev_tisku`). (recon/tisky.json)
 
 ## 10. Existující korpusy a projekty
 
@@ -1212,54 +1212,54 @@ Jen fakta (recon/corpora.json, 57 záznamů; „ověřeno“ = viděno na primá
 
 ## 12. Odpovědi na otázky
 
-### UC26 — ASR
+### UC33 — ASR
 
-- **Q26.1** Audio na psp.cz začíná v 6. období (2010ps). Odhad hodin řeči se stenozáznamem: 2010ps ~830 h, 2013ps ~1 910 h, 2017ps ~1 910 h, 2021ps ~2 430 h, 2025ps ~910 h. Celkem **~8 000 h**, z toho po 2023-07-26 (mimo ParCzech/AudioPSP) **~2 170 h** v 269 jednacích dnech. Index navíc obsahuje noční okna bez stenozáznamu, takže všech oken je ~0,9 TB. (recon/handoff_tables.md T7 ← recon/audio_days.json, recon/audio_dayindex.json)
-- **Q26.2** MP3, 128 kb/s, mono, 48 kHz, 839 s, 13,42 MB na okno (ffprobe 49 souborů; recon/audio_probe.json). Kvalitnější zdroj téhož zvuku: videoarchiv.psp.cz (video, podmínky KPS, stažení výřezu e-mailem; formát nezjištěn) – sekce 7.
-- **Q26.3** Stenozáznam je redigovaný přepis: spisovná normalizace hovorových tvarů (teďka→teď, teda→tedy, konstatuju→konstatuji, děkuju/děkuji), číslovky slovy i číslicemi a zkratky (č., Sb.), vynechané repliky z místa, opakování a nedokončené věty, poznámky v závorkách ((Potlesk.), (Ministr: Proti.), (nesrozumitelné)…). V R7a: 534 substitucí, 133 vynechání, 519 vložení na 10 028 slov; 8 velkých rozdílových oblastí (≥ 5 slov), 29 záměn s číslicemi. (recon/asr_baseline.json, recon/steno_parse.json)
-- **Q26.4** faster-whisper large-v3-turbo: **WER 11,8 %, CER 6,1 %** na 90 min (2023-05-31, 9 částí, ořez 2×100 slov), **RTF 0,032** na L40S (90 min audia za 173 s, VRAM 2,6 GB). 2018 (1 část, 10 min): WER 26,4 %, CER 20,0 % – nespolehlivé (hranice části). (recon/asr_baseline.json, recon/gpu_uc26_recon_r7ab.json)
-- **Q26.5** ParCzech4Speech 1.0: CC BY 4.0, 2 695 h, 3,1 GB (TSV/Parquet přepisy + zarovnání, audio v AudioPSP), HTTP z LINDAT nebo HF `ufal/parczech4speech-*`. ParCzech 4.0: CC0, 30,8 mil. slov, 1,95 GB TEI. AudioPSP 24.01: CC0, 4 590 h, 370 GB ve 40 tarech po kvartálech (HTTP Range funguje). CC0 a CC BY dovolují trénink i zveřejnění modelu (CC BY s uvedením autorů). Stenozáznamy psp.cz: „využití dat je podmíněno uvedením zdroje“. (recon/lindat.json, recon/corpora.json)
-- **Q26.6** Ano: `moravianai/CzechSpeech` (Whisper large-v3-turbo FT na ParCzech4Speech), WER 1,8 % na ParCzech4Speech test (729 segmentů, 106 min), 7,3 % FLEURS cs, licence **CC BY-NC 4.0**. Dále ~30 modelů `TheRamsay/*-parczech` bez karty a WER. (recon/corpora.json)
+- **Q33.1** Audio na psp.cz začíná v 6. období (2010ps). Odhad hodin řeči se stenozáznamem: 2010ps ~830 h, 2013ps ~1 910 h, 2017ps ~1 910 h, 2021ps ~2 430 h, 2025ps ~910 h. Celkem **~8 000 h**, z toho po 2023-07-26 (mimo ParCzech/AudioPSP) **~2 170 h** v 269 jednacích dnech. Index navíc obsahuje noční okna bez stenozáznamu, takže všech oken je ~0,9 TB. (recon/handoff_tables.md T7 ← recon/audio_days.json, recon/audio_dayindex.json)
+- **Q33.2** MP3, 128 kb/s, mono, 48 kHz, 839 s, 13,42 MB na okno (ffprobe 49 souborů; recon/audio_probe.json). Kvalitnější zdroj téhož zvuku: videoarchiv.psp.cz (video, podmínky KPS, stažení výřezu e-mailem; formát nezjištěn) – sekce 7.
+- **Q33.3** Stenozáznam je redigovaný přepis: spisovná normalizace hovorových tvarů (teďka→teď, teda→tedy, konstatuju→konstatuji, děkuju/děkuji), číslovky slovy i číslicemi a zkratky (č., Sb.), vynechané repliky z místa, opakování a nedokončené věty, poznámky v závorkách ((Potlesk.), (Ministr: Proti.), (nesrozumitelné)…). V R7a: 534 substitucí, 133 vynechání, 519 vložení na 10 028 slov; 8 velkých rozdílových oblastí (≥ 5 slov), 29 záměn s číslicemi. (recon/asr_baseline.json, recon/steno_parse.json)
+- **Q33.4** faster-whisper large-v3-turbo: **WER 11,8 %, CER 6,1 %** na 90 min (2023-05-31, 9 částí, ořez 2×100 slov), **RTF 0,032** na L40S (90 min audia za 173 s, VRAM 2,6 GB). 2018 (1 část, 10 min): WER 26,4 %, CER 20,0 % – nespolehlivé (hranice části). (recon/asr_baseline.json, recon/gpu_uc26_recon_r7ab.json)
+- **Q33.5** ParCzech4Speech 1.0: CC BY 4.0, 2 695 h, 3,1 GB (TSV/Parquet přepisy + zarovnání, audio v AudioPSP), HTTP z LINDAT nebo HF `ufal/parczech4speech-*`. ParCzech 4.0: CC0, 30,8 mil. slov, 1,95 GB TEI. AudioPSP 24.01: CC0, 4 590 h, 370 GB ve 40 tarech po kvartálech (HTTP Range funguje). CC0 a CC BY dovolují trénink i zveřejnění modelu (CC BY s uvedením autorů). Stenozáznamy psp.cz: „využití dat je podmíněno uvedením zdroje“. (recon/lindat.json, recon/corpora.json)
+- **Q33.6** Ano: `moravianai/CzechSpeech` (Whisper large-v3-turbo FT na ParCzech4Speech), WER 1,8 % na ParCzech4Speech test (729 segmentů, 106 min), 7,3 % FLEURS cs, licence **CC BY-NC 4.0**. Dále ~30 modelů `TheRamsay/*-parczech` bez karty a WER. (recon/corpora.json)
 
-### UC27 — „Kdo co řekl“
+### UC34 — „Kdo co řekl“
 
-- **Q27.1** Viz tabulka v sekci 6: schůzí se steno 2010ps 59 / 2013ps 61 / 2017ps 119 / 2021ps 147 / 2025ps 38; částí 6 508 / 10 461 / 11 961 / 13 926 / 5 042; vystoupení v indexu `rec` 38 885 / 77 304 / 83 110 / 72 057 / 23 530; znaky ~46 / 74 / 86,5 / 96,4 / 30,4 mil.; tokeny (Qwen3, 0,45 tok/znak) ~21 / 33 / 39 / 43 / 14 mil. Celá PS od 1993: 80 174 částí, ~560 mil. znaků, ~250 mil. tokenů. (recon/counts.json, recon/steno_parse.json, recon/tokens.json)
-- **Q27.2** Ano. ID osoby: 2025ps přímo v odkazu (100 %); 2021ps přes `rec.aname` (99,8 % shoda jména); 2017ps jen pořadím v `rec` (83 %). Pokračování projevu z minulé části („pokračuje X“) nemá ID; 9–11 % projevů ve vzorku. Datum z `steno.od_steno`, čas z `steno.od_t/do_t` (100 % částí), URL části `…/stenprot/NNNschuz/sNNNMMM.htm`. V indexu `rec` je 100 % vystoupení s `id_osoba` a 96–99 % řečníků jsou poslanci období. 1996ps `rec` chybí. (recon/steno_parse.json, recon/steno_idcheck.json, recon/links.json)
-- **Q27.3** Ano, deterministicky: okno `RRRRMMDD{T−2}{T+12}.mp3`, offset části 120 s, délka `do_t − od_t`. Index dne navíc dává přímý odkaz okno → část. (recon/audio_microtest_days.json)
-- **Q27.4** ZIPy se přegenerují jednou denně kolem 00:54 GMT (Last-Modified všech 18 ZIPů 7. 12. 00:54:2x GMT; recon/inventory.json, recon/heads_*.json). V datech z 7. 12. ráno jsou části a hlasování do pátku 4. 12. 14:12, `rec` (řečníci) jen do 3. 12. → index řečníků zaostává ≥ 1 jednací den. HTML části během jednání: nezměřeno (sekce 14). (recon/freshness.json)
+- **Q34.1** Viz tabulka v sekci 6: schůzí se steno 2010ps 59 / 2013ps 61 / 2017ps 119 / 2021ps 147 / 2025ps 38; částí 6 508 / 10 461 / 11 961 / 13 926 / 5 042; vystoupení v indexu `rec` 38 885 / 77 304 / 83 110 / 72 057 / 23 530; znaky ~46 / 74 / 86,5 / 96,4 / 30,4 mil.; tokeny (Qwen3, 0,45 tok/znak) ~21 / 33 / 39 / 43 / 14 mil. Celá PS od 1993: 80 174 částí, ~560 mil. znaků, ~250 mil. tokenů. (recon/counts.json, recon/steno_parse.json, recon/tokens.json)
+- **Q34.2** Ano. ID osoby: 2025ps přímo v odkazu (100 %); 2021ps přes `rec.aname` (99,8 % shoda jména); 2017ps jen pořadím v `rec` (83 %). Pokračování projevu z minulé části („pokračuje X“) nemá ID; 9–11 % projevů ve vzorku. Datum z `steno.od_steno`, čas z `steno.od_t/do_t` (100 % částí), URL části `…/stenprot/NNNschuz/sNNNMMM.htm`. V indexu `rec` je 100 % vystoupení s `id_osoba` a 96–99 % řečníků jsou poslanci období. 1996ps `rec` chybí. (recon/steno_parse.json, recon/steno_idcheck.json, recon/links.json)
+- **Q34.3** Ano, deterministicky: okno `RRRRMMDD{T−2}{T+12}.mp3`, offset části 120 s, délka `do_t − od_t`. Index dne navíc dává přímý odkaz okno → část. (recon/audio_microtest_days.json)
+- **Q34.4** ZIPy se přegenerují jednou denně kolem 00:54 GMT (Last-Modified všech 18 ZIPů 7. 12. 00:54:2x GMT; recon/inventory.json, recon/heads_*.json). V datech z 7. 12. ráno jsou části a hlasování do pátku 4. 12. 14:12, `rec` (řečníci) jen do 3. 12. → index řečníků zaostává ≥ 1 jednací den. HTML části během jednání: nezměřeno (sekce 14). (recon/freshness.json)
 
-### UC28 — ověřování citátů a klipů
+### UC35 — ověřování citátů a klipů
 
-- **Q28.1** Archiv psp.cz (stenozáznamy + MP3) pokrývá **jen plénum PS** (a pár společných schůzí, Senát a organizační výbor v `steno` 687 částí). Nejsou v něm: jednání výborů a podvýborů, komisí, tiskové konference, rozhovory v kuloárech a médiích, neveřejné části schůzí (mezery v číslování `turn`, dokumentace k=1310), senátní plénum (jen indexy), interpelace písemné (jsou jako tisky). Audio před 2010 neexistuje, stenozáznamy jsou od 1993. Výbory a tiskovky má videoarchiv.psp.cz (video). (recon/schema.json, sekce 7)
-- **Q28.2** Ano: (1) normalizace hovorové řeči a číslovek (viz Q26.3) – citát z videa se doslova neshoduje se stenem; (2) poznámky v závorkách uvnitř textu; (3) v 2025ps znak WORD JOINER U+2060 (570× v 68 částech) a nedělitelné mezery `&nbsp;`; (4) typografické uvozovky a pomlčky (`&bdquo;`, `&ndash;`). Přesné porovnání potřebuje normalizaci (NFC, mezery, U+2060, uvozovky/pomlčky) a fuzzy shodu po slovech; Pravdoměrův gate `internal/quote` toleruje jen mezery a typografické varianty. (recon/steno_parse.json, recon/asr_baseline.json)
-- **Q28.3** Hlídač státu `vybory-psp`: 684 jednání výborů s textem zápisu, dokumenty, audio (odkazy na mp3) a strojovým přepisem NEWTON SpeechGrid. Poslední jednání je z 2021-07-20. Podmínky: CC BY 4.0 i komerčně s povinným uvedením zdroje (i v AI výstupech), API jen s registrací a klíčem. Videoarchiv PSP má výbory jako video (podmínky KPS, sekce 7). (recon/corpora.json)
-- **Q28.4** Ano: 12/12 věrných 30s klipů (6× AAC 128 kb/s, 6× MP3 64 kb/s @16 kHz) našlo textem správnou část a zvukem posun s **chybou 0,0 s** (NCC 0,976–0,997), ~1,9 s na klip. (recon/clipmatch.json)
-- **Q28.5** Sestřih: 2/2 poznány nekonzistencí okna/posunu 5s podúseků (podúseky NCC 0,97–0,998), věrné klipy 0/12 planých „sestřihů“; sestřihy ale nebyly od téhož řečníka. Cizí řeč (jiný den, mimo index): textem 2/2 „nenalezeno“ (skóre 0,013/0,000 vs. 0,72–0,97 u věrných); akusticky jen s prahem ~0,85 (cizí 0,51–0,74, věrné ≥ 0,93) – předem zvolený práh 0,5 byl nízký. (recon/clipmatch.json)
+- **Q35.1** Archiv psp.cz (stenozáznamy + MP3) pokrývá **jen plénum PS** (a pár společných schůzí, Senát a organizační výbor v `steno` 687 částí). Nejsou v něm: jednání výborů a podvýborů, komisí, tiskové konference, rozhovory v kuloárech a médiích, neveřejné části schůzí (mezery v číslování `turn`, dokumentace k=1310), senátní plénum (jen indexy), interpelace písemné (jsou jako tisky). Audio před 2010 neexistuje, stenozáznamy jsou od 1993. Výbory a tiskovky má videoarchiv.psp.cz (video). (recon/schema.json, sekce 7)
+- **Q35.2** Ano: (1) normalizace hovorové řeči a číslovek (viz Q33.3) – citát z videa se doslova neshoduje se stenem; (2) poznámky v závorkách uvnitř textu; (3) v 2025ps znak WORD JOINER U+2060 (570× v 68 částech) a nedělitelné mezery `&nbsp;`; (4) typografické uvozovky a pomlčky (`&bdquo;`, `&ndash;`). Přesné porovnání potřebuje normalizaci (NFC, mezery, U+2060, uvozovky/pomlčky) a fuzzy shodu po slovech; Pravdoměrův gate `internal/quote` toleruje jen mezery a typografické varianty. (recon/steno_parse.json, recon/asr_baseline.json)
+- **Q35.3** Hlídač státu `vybory-psp`: 684 jednání výborů s textem zápisu, dokumenty, audio (odkazy na mp3) a strojovým přepisem NEWTON SpeechGrid. Poslední jednání je z 2021-07-20. Podmínky: CC BY 4.0 i komerčně s povinným uvedením zdroje (i v AI výstupech), API jen s registrací a klíčem. Videoarchiv PSP má výbory jako video (podmínky KPS, sekce 7). (recon/corpora.json)
+- **Q35.4** Ano: 12/12 věrných 30s klipů (6× AAC 128 kb/s, 6× MP3 64 kb/s @16 kHz) našlo textem správnou část a zvukem posun s **chybou 0,0 s** (NCC 0,976–0,997), ~1,9 s na klip. (recon/clipmatch.json)
+- **Q35.5** Sestřih: 2/2 poznány nekonzistencí okna/posunu 5s podúseků (podúseky NCC 0,97–0,998), věrné klipy 0/12 planých „sestřihů“; sestřihy ale nebyly od téhož řečníka. Cizí řeč (jiný den, mimo index): textem 2/2 „nenalezeno“ (skóre 0,013/0,000 vs. 0,72–0,97 u věrných); akusticky jen s prahem ~0,85 (cizí 0,51–0,74, věrné ≥ 0,93) – předem zvolený práh 0,5 byl nízký. (recon/clipmatch.json)
 
-### UC29 — řeč vs. hlasování
+### UC36 — řeč vs. hlasování
 
-- **Q29.1** Pokrytí v % (2010ps / 2013ps / 2017ps / 2021ps / 2025ps): hlasování → bod 75 / 78 / 79 / 69 / 73; hlasování → tisk 68 / 69 / 67 / 58 / 64 (přes `hist.id_hlas` jen 1–9 %); projev → bod 91 / 91 / 90 / 74 / 72; projev → tisk 67 / 64 / 61 / 57 / 47; řečník → poslanec období 97 / 97 / 96 / 99 / 99; poslanec → klub platný v den projevu 99,96–100. Starší období v T5b. (recon/links.json)
-- **Q29.2** Dvojice (poslanec × tisk) s projevem i odevzdaným hlasem: 1993ps 2 688, 1998ps 10 262, 2002ps 10 587, 2006ps 6 813, 2010ps 6 081, 2013ps 9 218, 2017ps–2025ps v T5c. (recon/links.json)
-- **Q29.3** Tokeny: projevy 2010–2026 ≈ 150 mil. tokenů (2010ps–2025ps), celý archiv ≈ 250 mil. Při ~500 tokenech promptu na projev a ~100 výstupních tokenech: 2010+ (≈ 295 tis. vystoupení v `rec`) ≈ 150 + 150 = 300 mil. vstupních a 30 mil. výstupních tokenů. S throughputem z UC9 na Qwen3-30B-A3B-FP8 (37 400 vstup / 4 300 výstup tok/s, MODEL_NOTES) ≈ 2,2 h vstup + 1,9 h výstup → **~3–5 h GPU** (celý archiv od 1993 ~6–8 h). Pro Qwen3-32B dense (~165 gen tok/s) by to bylo desítky hodin. (recon/tokens.json, recon/counts.json, příloha K.3)
+- **Q36.1** Pokrytí v % (2010ps / 2013ps / 2017ps / 2021ps / 2025ps): hlasování → bod 75 / 78 / 79 / 69 / 73; hlasování → tisk 68 / 69 / 67 / 58 / 64 (přes `hist.id_hlas` jen 1–9 %); projev → bod 91 / 91 / 90 / 74 / 72; projev → tisk 67 / 64 / 61 / 57 / 47; řečník → poslanec období 97 / 97 / 96 / 99 / 99; poslanec → klub platný v den projevu 99,96–100. Starší období v T5b. (recon/links.json)
+- **Q36.2** Dvojice (poslanec × tisk) s projevem i odevzdaným hlasem: 1993ps 2 688, 1998ps 10 262, 2002ps 10 587, 2006ps 6 813, 2010ps 6 081, 2013ps 9 218, 2017ps–2025ps v T5c. (recon/links.json)
+- **Q36.3** Tokeny: projevy 2010–2026 ≈ 150 mil. tokenů (2010ps–2025ps), celý archiv ≈ 250 mil. Při ~500 tokenech promptu na projev a ~100 výstupních tokenech: 2010+ (≈ 295 tis. vystoupení v `rec`) ≈ 150 + 150 = 300 mil. vstupních a 30 mil. výstupních tokenů. S throughputem z UC9 na Qwen3-30B-A3B-FP8 (37 400 vstup / 4 300 výstup tok/s, MODEL_NOTES) ≈ 2,2 h vstup + 1,9 h výstup → **~3–5 h GPU** (celý archiv od 1993 ~6–8 h). Pro Qwen3-32B dense (~165 gen tok/s) by to bylo desítky hodin. (recon/tokens.json, recon/counts.json, příloha K.3)
 
-### UC30 — tisky
+### UC37 — tisky
 
-- **Q30.1** Plné texty jsou dokumenty `/sqw/text/orig2.sqw?idd=…` (PDF, DOC, DOCX, XLS, XLSX) – **zakázané robots.txt**, nestaženo. Ve vzorku 15 tisků: 166 dokumentů, PDF 91, DOC 27, DOCX 18, XLSX 13, XLS 3. Podíl skenů bez textové vrstvy **nezjištěno** (sekce 14). Vládní návrhy mají vazbu na eKLEP (`tisk_eklep` 1 843). (recon/tisky.json)
-- **Q30.2** Tisků 2010ps 1 137, 2013ps 1 155, 2017ps 1 352, 2021ps 1 011, 2025ps 382; dokumentů na tisk ~11 ve vzorku (166/15); strany nezjištěny. (recon/counts.json, recon/tisky.json)
-- **Q30.3** Ano: `hist` (krok, `datum` na minuty, `id_tisk`, `id_prechod`), stav v `tisky.id_stav`; diff dvou denních stažení podle `id_hist` nebo `datum ≥ včera` (0–40 kroků/den v posledních 30 dnech). ZIP nemá rozdílové aktualizace. (recon/tisky.json)
-- **Q30.4** `se_tisk` 5 415 senátních tisků (číslo, typ, stav, období, anotace, název, bez plných textů); `psp2senat` 4 500 vazeb na 4 397 sněmovních tisků (typ 20 PS→Senát 2 894, 30: 1 426, 10: 174); osiřelých 32 / 3. Párování se sněmovními tisky tedy jde přímo. (recon/tisky.json)
+- **Q37.1** Plné texty jsou dokumenty `/sqw/text/orig2.sqw?idd=…` (PDF, DOC, DOCX, XLS, XLSX) – **zakázané robots.txt**, nestaženo. Ve vzorku 15 tisků: 166 dokumentů, PDF 91, DOC 27, DOCX 18, XLSX 13, XLS 3. Podíl skenů bez textové vrstvy **nezjištěno** (sekce 14). Vládní návrhy mají vazbu na eKLEP (`tisk_eklep` 1 843). (recon/tisky.json)
+- **Q37.2** Tisků 2010ps 1 137, 2013ps 1 155, 2017ps 1 352, 2021ps 1 011, 2025ps 382; dokumentů na tisk ~11 ve vzorku (166/15); strany nezjištěny. (recon/counts.json, recon/tisky.json)
+- **Q37.3** Ano: `hist` (krok, `datum` na minuty, `id_tisk`, `id_prechod`), stav v `tisky.id_stav`; diff dvou denních stažení podle `id_hist` nebo `datum ≥ včera` (0–40 kroků/den v posledních 30 dnech). ZIP nemá rozdílové aktualizace. (recon/tisky.json)
+- **Q37.4** `se_tisk` 5 415 senátních tisků (číslo, typ, stav, období, anotace, název, bez plných textů); `psp2senat` 4 500 vazeb na 4 397 sněmovních tisků (typ 20 PS→Senát 2 894, 30: 1 426, 10: 174); osiřelých 32 / 3. Párování se sněmovními tisky tedy jde přímo. (recon/tisky.json)
 
-### UC31 — PSP-QA
+### UC38 — PSP-QA
 
-- **Q31.1** Typy s jednoznačnou odpovědí z tabulek (počet možných otázek): T1 jak hlasoval poslanec v hlasování **16 789 600**; T2 výsledek / počet pro u hlasování 84 020; T3 předseda/místopředseda orgánu k datu 3 758; T4 členství v klubu k datu 2 399; T5 datum předložení a navrhovatel tisku 11 236; T6 číslo Sbírky ze zákona z tisku 4 861; T7 volební kraj poslance 2 157; T8 vystoupil(a) X k bodu Y 127 925 (jen kladné otázky); T9 začátek schůze 671. SQL a 3 příklady na typ v T5e. (recon/counts.json)
-- **Q31.2** Český benchmark zaměřený na parlament/PSP nenalezen. Nejblíž: `tomn24/czech-politician-statements` (fact-checky Demagogu, MIT), CTKFacts a CsFEVER (cc-by-sa-3.0), BenCzechMark (50 úloh), CzechBench (vč. truthful_qa-cs), SQAD 3.2. (recon/corpora.json)
-- **Q31.3** Ano. Vyvratitelné varianty s jednoznačným důkazem (týž řádek tabulky): T1 záměna výsledku hlasu (2 na fakt, ~33,6 mil.), T2 opačný výsledek / posunutý počet (168 040), T3–T7, T9 po jedné variantě (3 758; 2 399; 11 236; 4 861; 2 157; 671). T8 se k vyvracení nehodí (absence v `rec` ≠ „nevystoupil“). (recon/counts.json)
+- **Q38.1** Typy s jednoznačnou odpovědí z tabulek (počet možných otázek): T1 jak hlasoval poslanec v hlasování **16 789 600**; T2 výsledek / počet pro u hlasování 84 020; T3 předseda/místopředseda orgánu k datu 3 758; T4 členství v klubu k datu 2 399; T5 datum předložení a navrhovatel tisku 11 236; T6 číslo Sbírky ze zákona z tisku 4 861; T7 volební kraj poslance 2 157; T8 vystoupil(a) X k bodu Y 127 925 (jen kladné otázky); T9 začátek schůze 671. SQL a 3 příklady na typ v T5e. (recon/counts.json)
+- **Q38.2** Český benchmark zaměřený na parlament/PSP nenalezen. Nejblíž: `tomn24/czech-politician-statements` (fact-checky Demagogu, MIT), CTKFacts a CsFEVER (cc-by-sa-3.0), BenCzechMark (50 úloh), CzechBench (vč. truthful_qa-cs), SQAD 3.2. (recon/corpora.json)
+- **Q38.3** Ano. Vyvratitelné varianty s jednoznačným důkazem (týž řádek tabulky): T1 záměna výsledku hlasu (2 na fakt, ~33,6 mil.), T2 opačný výsledek / posunutý počet (168 040), T3–T7, T9 po jedné variantě (3 758; 2 399; 11 236; 4 861; 2 157; 671). T8 se k vyvracení nehodí (absence v `rec` ≠ „nevystoupil“). (recon/counts.json)
 
-### UC32 — pravá řeč pro detektory
+### UC39 — pravá řeč pro detektory
 
-- **Q32.1** Pravdoměr (PRAVDOMER_MODELS.md §7) plánuje: XLS-R + SLS (primární), W2V2-AASIST (MIT, HF), AASIST/RawNet2 (MIT), AudioSeal (jen vlastní vodoznak Mety). Veřejně s použitelnou licencí: W2V2-AASIST a XLSR-SLS jako ONNX na HF (`SpeechAntiSpoofingBenchmarks`, MIT; originál SLS na GitHubu bez LICENSE), AASIST (MIT). (recon/pravdomat.json, recon/corpora.json)
-- **Q32.2** Podíl 10s úseků pravé parlamentní řeči označených jako syntetické při výchozím prahu (argmax): **W2V2-AASIST 73,2 % (MP3) / 73,5 % (po AAC 128)**, 2023 78 % vs. 2018 68 %; **XLSR-SLS 14,3 % (MP3) / 19,7 % (AAC)**, 2023 11 % vs. 2018 17 %. 600 úseků, medián P(bona fide) AASIST 0,026, SLS 0,987. (recon/detector_fp.json)
-- **Q32.3** Veřejné datasety podvržené řeči: MLAAD v9 obsahuje **češtinu** (`fake/cs`, 5 TTS systémů, CC BY-NC 4.0, gated); ASVspoof 2019/2021/5 (EN, ODC-By); In-the-Wild (EN, 37,9 h, cc-by-sa-4.0); WaveFake (cc-by-sa-4.0); ML-ITW (14 jazyků, bez CZ); Deepfake-Eval-2024 a SpoofCeleb (gated). Samostatný český syntetický dataset nenalezen. Vlastní syntéza se souhlasem (Olinův hlas / licencované TTS hlasy) prohnaná stejným kodekem 128 kb/s MP3 je možná, rozhodne Olin (sekce 15, otázka 8). (recon/corpora.json)
+- **Q39.1** Pravdoměr (PRAVDOMER_MODELS.md §7) plánuje: XLS-R + SLS (primární), W2V2-AASIST (MIT, HF), AASIST/RawNet2 (MIT), AudioSeal (jen vlastní vodoznak Mety). Veřejně s použitelnou licencí: W2V2-AASIST a XLSR-SLS jako ONNX na HF (`SpeechAntiSpoofingBenchmarks`, MIT; originál SLS na GitHubu bez LICENSE), AASIST (MIT). (recon/pravdomat.json, recon/corpora.json)
+- **Q39.2** Podíl 10s úseků pravé parlamentní řeči označených jako syntetické při výchozím prahu (argmax): **W2V2-AASIST 73,2 % (MP3) / 73,5 % (po AAC 128)**, 2023 78 % vs. 2018 68 %; **XLSR-SLS 14,3 % (MP3) / 19,7 % (AAC)**, 2023 11 % vs. 2018 17 %. 600 úseků, medián P(bona fide) AASIST 0,026, SLS 0,987. (recon/detector_fp.json)
+- **Q39.3** Veřejné datasety podvržené řeči: MLAAD v9 obsahuje **češtinu** (`fake/cs`, 5 TTS systémů, CC BY-NC 4.0, gated); ASVspoof 2019/2021/5 (EN, ODC-By); In-the-Wild (EN, 37,9 h, cc-by-sa-4.0); WaveFake (cc-by-sa-4.0); ML-ITW (14 jazyků, bez CZ); Deepfake-Eval-2024 a SpoofCeleb (gated). Samostatný český syntetický dataset nenalezen. Vlastní syntéza se souhlasem (Olinův hlas / licencované TTS hlasy) prohnaná stejným kodekem 128 kb/s MP3 je možná, rozhodne Olin (sekce 15, otázka 8). (recon/corpora.json)
 
 ### Pravdoměr
 
@@ -1291,7 +1291,7 @@ Jen fakta (recon/corpora.json, 57 záznamů; „ověřeno“ = viděno na primá
 - Index řečníků `rec` chybí pro 1996ps celé; pro 2017ps je přiřazení řečníka pořadím správné jen v 83 %.
 - P8 (zpoždění stenozáznamu) nezměřeno.
 - Sandbox: počet zbývajících dní **nezjištěno – doptat Olina** (příloha S).
-- **Číslování UC26–UC32 koliduje** s existujícími UC na stroji: `tmobile-sandbox/uc26` = BestBet, `uc27` = agenttune, `uc28`–`uc32` (ikony, emoji, frames, …) a plán 08 definuje UC29–UC31 jinak. Reporty `report/UC26.md` atd. by se přepsaly. → sekce 15, otázka 11.
+- **Číslování UC26–UC32 koliduje** s existujícími UC na stroji: `tmobile-sandbox/uc26` = BestBet, `uc27` = agenttune, `uc28`–`uc32` (ikony, emoji, frames, …) a plán 08 definuje UC29–UC31 jinak. Reporty `report/UC26.md` atd. by se přepsaly. → sekce 15, otázka 11. **Rozhodnuto (Olin, 7. 12.): PSP vlna je přečíslovaná na UC33–UC39** (UC26→UC33 … UC32→UC39, otázky Q26.x→Q33.x …).
 - Hub soubory `repos.yaml`, `downloads.yaml`, `gpu_windows.yaml` na stroji ani v TMobileSandbox **neexistují**; zápisy do hubu jsem neudělal (nevymýšlel jsem hub).
 - Snapshot VM `psp-recon` a rsync na JODA **neproběhly** (pokyn Directora: čeká na Olina).
 - `/srv` (= `/data`) má 63 GB volno (90 %); plný archiv audia (~0,9 TB) se na VM nevejde ani na `/cold` (243 GB volno).
@@ -1301,18 +1301,18 @@ Jen fakta (recon/corpora.json, 57 záznamů; „ověřeno“ = viděno na primá
 
 Odpovědi doplní Olin. U každé otázky je moje doporučení z dat.
 
-1. **Který UC je hlavní demo pro T-Mobile?** Doporučení: UC26 zůstává nejměřitelnější (WER před/po), ale s výhradou licence delty (otázka 6) a existence `moravianai/CzechSpeech` (WER 1,8 % na ParCzech4Speech, CC BY-NC). Alternativa s jistými daty: UC27+UC28 (index + ověření citátu a klipu s časem v audiu). → Odpověď: ___
-2. **Jak hluboko do historie?** Doporučení: tabulky celé (77 MB), stenozáznamy od 2006ps (ZIPy 211 MB), audio od 2013ps (AudioPSP) + delta, pokud ji povolí odpověď 6. 2010ps audio jen přes psp.cz MP3. → ___
-3. **Co smí být veřejné (repo, dataset, model, demo web)? Název repa?** Doporučení: repo s kódem veřejné (data PSP jen s uvedením zdroje), odvozený dataset jen metadata/odkazy, model podle licence trénovacích dat (CC0/CC BY ok, ne NC). Název `PspData` je pracovní. → ___
-4. **UC29 a „tvrzení, ne lidi“:** Doporučení: jen důkazy po výrocích a agregace po klubech. → ___
-5. **Kolik dní sandboxu zbývá a počítá se s prodloužením?** Nezjištěno (příloha S). → ___
-6. **Plný archiv z psp.cz, nebo LINDAT + delta?** Data: robots.txt zakazuje MP3 i dokumenty tisků. Doporučení: LINDAT (AudioPSP CC0, ParCzech) + stenozáznamy HTML/ZIP z psp.cz (povolené). Audio delta po 7/2023 (~2 170 h) **jen po písemném svolení Kanceláře PS**, případně přes videoarchiv. → ___
-7. **Napojení na Pravdoměr:** samostatná služba s HTTP API (doporučeno), nebo modul v repu Pravdoměru? Pravdoměr má `search.Provider` (jen URL → pipeline stáhne a cituje stránku), takže služba vracející URL na `psp.cz` stenozáznam/hlasování zapadne bez změny kódu (příloha P). → ___
-8. **Třída „syntetická“ pro UC32:** jen veřejné datasety, nebo i vlastní syntéza se souhlasem? Data: MLAAD v9 má češtinu (CC BY-NC, gated), ASVspoof ODC-By (EN). Doporučení: MLAAD-cs + ASVspoof pro eval; vlastní syntéza jen tvým hlasem / licencovanými TTS hlasy. Hlasy poslanců nikdy. → ___
-9. **Hlasové otisky poslanců:** doporučení vynechat. → ___
-10. **Napsat Kanceláři PS o svolení ke stažení MP3 a dokumentů tisků (robots.txt)?** Doporučení: ano, pokud má UC26/UC30 jít za 7/2023, resp. k plným textům. → ___
-11. **Číslování:** UC26–UC32 už na stroji existují (BestBet, agenttune, …). Přečíslovat PSP vlnu (např. UC33–UC39), nebo dát reportům prefix `PSP-UC26`? → ___
-12. **Snapshot VM a rsync na JODA po průzkumu:** udělat (Director je v tomto kroku neudělal)? Pozn.: JODA záloha kryje `/srv/work`, data průzkumu jsou na `/cold/datasets/psp` (2,9 GB vč. `psp.sqlite` a audio vzorku). → ___
+1. **Který UC je hlavní demo pro T-Mobile?** Doporučení: UC33 zůstává nejměřitelnější (WER před/po), ale s výhradou licence delty (otázka 6) a existence `moravianai/CzechSpeech` (WER 1,8 % na ParCzech4Speech, CC BY-NC). Alternativa s jistými daty: UC34+UC35 (index + ověření citátu a klipu s časem v audiu). → **Olin: UC36** (řeč vs. hlasování; dřív UC29). Pozn. Opuse: UC36 nepotřebuje audio, stačí tabulky + stenozáznamy, které psp.cz povoluje.
+2. **Jak hluboko do historie?** Doporučení: tabulky celé (77 MB), stenozáznamy od 2006ps (ZIPy 211 MB), audio od 2013ps (AudioPSP) + delta, pokud ji povolí odpověď 6. 2010ps audio jen přes psp.cz MP3. → **Olin: aktuální období 2025ps a jedno zpět (2021ps)**, ideálně.
+3. **Co smí být veřejné (repo, dataset, model, demo web)? Název repa?** Doporučení: repo s kódem veřejné (data PSP jen s uvedením zdroje), odvozený dataset jen metadata/odkazy, model podle licence trénovacích dat (CC0/CC BY ok, ne NC). Název `PspData` je pracovní. → **Olin: vše veřejné.** Návrh Opuse (Olin potvrdí): repo `lioilsources/PspData` veřejné, kód MIT; odvozená data (psp.sqlite, JSONL projevů, indexy) veřejně na Hugging Face s povinným uvedením zdroje „Poslanecká sněmovna PČR, psp.cz, datum zpracování“; modely jen z dat s licencí CC0/CC BY (ne NC), licence podle dat; demo web veřejný na olin.now.
+4. **UC36 a „tvrzení, ne lidi“:** Doporučení: jen důkazy po výrocích a agregace po klubech. → **Olin: zatím ano** – jen důkazy po výrocích a agregace po klubech.
+5. **Kolik dní sandboxu zbývá a počítá se s prodloužením?** Nezjištěno (příloha S). → **Olin: zatím bez limitu.**
+6. **Plný archiv z psp.cz, nebo LINDAT + delta?** Data: robots.txt zakazuje MP3 i dokumenty tisků. Doporučení: LINDAT (AudioPSP CC0, ParCzech) + stenozáznamy HTML/ZIP z psp.cz (povolené). Audio delta po 7/2023 (~2 170 h) **jen po písemném svolení Kanceláře PS**, případně přes videoarchiv. → **Olin: celý archiv.** Pozn. Opuse: v rozsahu, který povoluje robots.txt (tabulky, stenozáznamy HTML/ZIP); audio do 7/2023 z LINDAT (AudioPSP CC0); MP3 po 7/2023 a dokumenty tisků zatím ne (viz 10).
+7. **Napojení na Pravdoměr:** samostatná služba s HTTP API (doporučeno), nebo modul v repu Pravdoměru? Pravdoměr má `search.Provider` (jen URL → pipeline stáhne a cituje stránku), takže služba vracející URL na `psp.cz` stenozáznam/hlasování zapadne bez změny kódu (příloha P). → **Olin: ano** – samostatná služba s HTTP API.
+8. **Třída „syntetická“ pro UC39:** jen veřejné datasety, nebo i vlastní syntéza se souhlasem? Data: MLAAD v9 má češtinu (CC BY-NC, gated), ASVspoof ODC-By (EN). Doporučení: MLAAD-cs + ASVspoof pro eval; vlastní syntéza jen tvým hlasem / licencovanými TTS hlasy. Hlasy poslanců nikdy. → **Olin: zatím nerozhodnuto** (vyžádal si vysvětlení UC39). Do rozhodnutí platí doporučení: veřejné datasety, hlasy poslanců nikdy.
+9. **Hlasové otisky poslanců:** doporučení vynechat. → **Olin: vynechat.**
+10. **Napsat Kanceláři PS o svolení ke stažení MP3 a dokumentů tisků (robots.txt)?** Doporučení: ano, pokud má UC33/UC37 jít za 7/2023, resp. k plným textům. → **Olin: zatím ne.** Plán počítá jen s daty povolenými robots.txt a s LINDAT.
+11. **Číslování:** UC33–UC39 už na stroji existují (BestBet, agenttune, …). Přečíslovat PSP vlnu (např. UC33–UC39), nebo dát reportům prefix `PSP-UC33`? → **Olin: přečíslovat** → PSP vlna je UC33–UC39 (provedeno v celém handoffu).
+12. **Snapshot VM a rsync na JODA po průzkumu:** udělat (Director je v tomto kroku neudělal)? Pozn.: JODA záloha kryje `/srv/work`, data průzkumu jsou na `/cold/datasets/psp` (2,9 GB vč. `psp.sqlite` a audio vzorku). → **Olin: udělat snapshot.** Stav viz příloha S.
 
 ## Příloha K — kontext a konvence
 
@@ -1359,7 +1359,7 @@ Zdroj dat: `https://www.psp.cz/sqw/hp.sqw?k=1300` („Data Poslanecké sněmovny
 ```
 - Každý UC končí `report/UC<n>.md` + `bench/results/UC<n>_*.json`.
 - Souhrn pro zákazníka je `T-MOBILE_L40S_REPORT.md`; každá vlna do něj přidá kapitolu.
-- Čísla UC26–UC32 měla navazovat na UC1–UC25, ale **UC26–UC32 už na stroji existují** (BestBet, agenttune, …) – číslování rozhodne Olin (sekce 15, otázka 11).
+- Čísla UC26–UC32 měla navazovat na UC1–UC25, ale **UC26–UC32 už na stroji existují** (BestBet, agenttune, …) – číslování rozhodne Olin (sekce 15, otázka 11). **Rozhodnuto: PSP vlna = UC33–UC39.**
 
 #### 0.5 Director a hub
 - Vlákno v Director session: `l40s-psp`. Průzkum byl jedna sub-session `psp-recon`.
@@ -1381,12 +1381,12 @@ pravé české řeči**, na kterém jde změřit, jak často detektory hlásí p
 | # | Styčná plocha | Co dodá PSP projekt | Kde to Pravdomat použije |
 |---|---|---|---|
 | S1 | Tabulkové důkazy | SQL odpovědi z `psp.sqlite`: kdo jak hlasoval, účast, funkce, stav tisku, vždy s URL | Ověření tvrzení (M2): primární zdroj s jednoznačným verdiktem |
-| S2 | Výroky a citace | Index stenozáznamů (UC27) a přesné porovnání citátu s textem | Retrieval a strojová kontrola citací (M2); srovnání článků (M3): zkreslené citace politiků |
-| S3 | Původ klipu | Klip → přepis → stenozáznam → okno MP3 → akustická shoda; odhalení sestřihu (UC28) | Média (M4–M5): původ se ověřuje dřív, než přijdou na řadu detektory |
-| S4 | Pravá řeč pro detektory | Hodiny ověřeně pravé řeči v reálném kanálu a míra planých poplachů (UC32) | Výběr a kalibrace detektorů, pravidelný re-eval |
-| S5 | ASR | Model doladěný na politickou češtinu (UC26) ve formátu, který běží na Sparku | ASR worker pro video a audio (M5) |
-| S6 | Teplota | Štítky emocí a technik na projevech ze stejné dávky jako UC29 | Český tier klasifikátoru teploty, destilace do malého modelu |
-| S7 | Testovací tvrzení | PSP-QA (UC31): pravdivé a záměrně pozměněné výroky se zlatým důkazem | Eval sada pro ověřování tvrzení, brána „žádná neplatná citace" |
+| S2 | Výroky a citace | Index stenozáznamů (UC34) a přesné porovnání citátu s textem | Retrieval a strojová kontrola citací (M2); srovnání článků (M3): zkreslené citace politiků |
+| S3 | Původ klipu | Klip → přepis → stenozáznam → okno MP3 → akustická shoda; odhalení sestřihu (UC35) | Média (M4–M5): původ se ověřuje dřív, než přijdou na řadu detektory |
+| S4 | Pravá řeč pro detektory | Hodiny ověřeně pravé řeči v reálném kanálu a míra planých poplachů (UC39) | Výběr a kalibrace detektorů, pravidelný re-eval |
+| S5 | ASR | Model doladěný na politickou češtinu (UC33) ve formátu, který běží na Sparku | ASR worker pro video a audio (M5) |
+| S6 | Teplota | Štítky emocí a technik na projevech ze stejné dávky jako UC36 | Český tier klasifikátoru teploty, destilace do malého modelu |
+| S7 | Testovací tvrzení | PSP-QA (UC38): pravdivé a záměrně pozměněné výroky se zlatým důkazem | Eval sada pro ověřování tvrzení, brána „žádná neplatná citace" |
 
 Zásady Pravdomatu platí i tady a mají přednost před čímkoli v UC:
 - hodnotí se tvrzení, ne lidi; žádné žebříčky osob;
@@ -1470,7 +1470,7 @@ Další kroky: vizuální prompt bez věty děje + „no text“, dávka 2–4, 
 - Dokumenty: map[API.md:true M2_CLAIMS.md:true PRAVDOMER_EVAL.md:true PRAVDOMER_MODELS.md:true PRAVDOMER_SOURCES.md:true SPARK_PROFILE.md:true]
 - Kde běží: Go API na NAS (Docker Compose, Caddy, Cloudflare Tunnel → pravdomer.ol1n.com) dle plánu kap. 3; LLM přes LiteLLM na SPARKu (alias deepfake-llm), M2 eval běžel i s Qwen3.6-35B-A3B-FP8 na L40S; broker profil 'deepfake' navržen (docs/SPARK_PROFILE.md), váhy staženy 12. 11. (~44 GB), PR do AiStacku/brokeru = další krok. Postgres: migrace 0001_init, 0002_claims.
 - Rozhraní zdroje dat (shrnutí): Zdroj dat pro retrieval = Go interface search.Provider {Name(); Search(ctx, Query{Text,Lang,Limit}) ([]Hit{URL,Title,Provider,Published,FactCheck}, error)}. Provider vrací jen URL; pipeline stránky stahuje sama, dělí na pasáže ~700 znaků, BM25, stance LLM, citace přes quote gate. Typ zdroje 'primary' má váhu 1.0 (api/config/claims.json). PSP open data jsou v M2_CLAIMS.md 'Co chybí' jako plánovaný primární zdroj.
-- Plánované detektory hlasu (QP.3, Q32.1): [XLS-R + SLS (Zhang et al.) – primární, licence 'Zkontrolovat (GitHub)' SpeechAntiSpoofingBenchmarks/W2V2-AASIST – MIT, HF, trénováno jen na ASVspoof2019 LA + RawBoost AASIST / RawNet2 (clovaai) – MIT (neověřeno) AudioSeal (Meta, MIT) – jen detekce vlastního vodoznaku]
+- Plánované detektory hlasu (QP.3, Q39.1): [XLS-R + SLS (Zhang et al.) – primární, licence 'Zkontrolovat (GitHub)' SpeechAntiSpoofingBenchmarks/W2V2-AASIST – MIT, HF, trénováno jen na ASVspoof2019 LA + RawBoost AASIST / RawNet2 (clovaai) – MIT (neověřeno) AudioSeal (Meta, MIT) – jen detekce vlastního vodoznaku]
 - Plánované ASR: [nvidia/canary-1b-v2 (primární, CC BY 4.0, NeMo) nvidia/parakeet-tdt-0.6b-v3 (alt.) Qwen3-ASR-1.7B (+ komunitní CS FT) Whisper large-v3-turbo (fallback, už běží)]
 
 #### Plán kap. 2 — Zásady (doslova)
