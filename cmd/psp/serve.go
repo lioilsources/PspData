@@ -21,10 +21,10 @@ import (
 	"pspdata/internal/cite"
 	"pspdata/internal/evidencepage"
 	"pspdata/internal/llm"
-	"pspdata/llm_prompts"
 	"pspdata/internal/pspurl"
 	"pspdata/internal/retrieval"
 	"pspdata/internal/tab"
+	"pspdata/llm_prompts"
 )
 
 func init() {
