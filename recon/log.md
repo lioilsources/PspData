@@ -3,3 +3,5 @@
 - 2026-12-07 10:50 `psp page https://www.psp.cz/sqw/hp.sqw?k=1300 --follow` ok — 16s, budget total 0.6 MB
 - 2026-12-07 10:51 `psp schema` ok — 0s, budget total 0.6 MB
 - 2026-12-07 10:51 `psp schema` ok — 0s, budget total 0.6 MB
+- 2026-12-07 10:56 `psp zips` ok — 32s, budget total 74.2 MB
+- 2026-12-07 10:59 `psp load` ok — 1m14s, budget total 74.2 MB
