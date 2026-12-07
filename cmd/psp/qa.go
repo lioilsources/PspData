@@ -50,7 +50,9 @@ type qaGold struct {
 	URL   string           `json:"url"`
 }
 
-func publicURL() string { return strings.TrimRight(envOr("PSP_PUBLIC_URL", "https://psp.example"), "/") }
+func publicURL() string {
+	return strings.TrimRight(envOr("PSP_PUBLIC_URL", "https://psp.example"), "/")
+}
 
 func runQA(args []string) error {
 	if len(args) == 0 {
@@ -113,7 +115,7 @@ func (g *gen) person(id int64) (string, string) {
 	return evidencepage.PersonName(g.db, id), sfx
 }
 
-// periodAt returns the period label of a date ('' before 1993).
+// periodAt returns the period label of a date (” before 1993).
 func (g *gen) periodAt(d string) string {
 	var org sql.NullInt64
 	g.db.QueryRow(`SELECT id_organ FROM psp.organy WHERE id_organ BETWEEN 165 AND 174 AND substr(od_organ,7,4)||'-'||substr(od_organ,4,2)||'-'||substr(od_organ,1,2) <= ?

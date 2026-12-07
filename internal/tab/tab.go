@@ -345,7 +345,9 @@ func (c *Checker) printByText(text string, org int) (int64, string) {
 			best = append(best, sc{d.id, float64(n) / float64(len(q))})
 		}
 	}
-	sort.Slice(best, func(i, j int) bool { return best[i].s > best[j].s || (best[i].s == best[j].s && best[i].id < best[j].id) })
+	sort.Slice(best, func(i, j int) bool {
+		return best[i].s > best[j].s || (best[i].s == best[j].s && best[i].id < best[j].id)
+	})
 	if len(best) == 0 || best[0].s < 0.5 {
 		return 0, "ambiguous_reference"
 	}
