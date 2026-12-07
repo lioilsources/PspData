@@ -1,4 +1,4 @@
-// Command psp is the recon tool for the open data of the Czech Chamber of Deputies (psp.cz).
+// Command psp mirrors and analyses the open data of the Czech Chamber of Deputies (psp.cz).
 // Every subcommand is idempotent and writes only under $PSP_DATA (default /cold/datasets/psp).
 package main
 
@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -42,6 +43,7 @@ func main() {
 		os.Exit(2)
 	}
 	client = fetch.New(filepath.Join(dataDir, "recon", "budget.json"))
+	client.RunCap = int64(envInt("PSP_FETCH_BUDGET_MB", 500)) << 20
 	t0 := time.Now()
 	name := os.Args[1]
 	err := cmds[name].run(os.Args[2:])
@@ -59,6 +61,13 @@ func main() {
 
 func envOr(k, d string) string {
 	if v := os.Getenv(k); v != "" {
+		return v
+	}
+	return d
+}
+
+func envInt(k string, d int) int {
+	if v, err := strconv.Atoi(os.Getenv(k)); err == nil {
 		return v
 	}
 	return d
