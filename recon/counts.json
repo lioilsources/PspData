@@ -1,0 +1,560 @@
+{
+  "global": {
+    "osoby": 7056,
+    "osoby_poslanci": 1227,
+    "psp2senat": 4500,
+    "rec_rows": 507034,
+    "se_tisk": 5415,
+    "steno_non_ps": 687,
+    "steno_rows": 80861
+  },
+  "per_period": [
+    {
+      "body": 1924,
+      "hlasovani": 5168,
+      "hlasovani_max_den": "1996-04-26",
+      "hlasovani_min_den": "1993-12-01",
+      "hlasy": 1033600,
+      "id_organ": 165,
+      "kluby": 17,
+      "no": 1,
+      "period": "1993ps",
+      "poslanci": 204,
+      "recnicka_vystoupeni": 23542,
+      "schuze": 43,
+      "steno_casti": 1149,
+      "steno_dny": 133,
+      "steno_max_den": "1996-04-26",
+      "steno_min_den": "1993-01-01",
+      "steno_schuze": 43,
+      "tisky": 2133
+    },
+    {
+      "body": 1106,
+      "hlasovani": 4998,
+      "hlasovani_max_den": "1998-06-18",
+      "hlasovani_min_den": "1996-06-25",
+      "hlasy": 999600,
+      "id_organ": 166,
+      "kluby": 8,
+      "no": 2,
+      "period": "1996ps",
+      "poslanci": 214,
+      "recnicka_vystoupeni": 0,
+      "schuze": 26,
+      "steno_casti": 3421,
+      "steno_dny": 130,
+      "steno_max_den": "1998-06-18",
+      "steno_min_den": "1996-06-25",
+      "steno_schuze": 26,
+      "tisky": 459
+    },
+    {
+      "body": 3143,
+      "hlasovani": 14076,
+      "hlasovani_max_den": "2002-06-13",
+      "hlasovani_min_den": "1998-07-15",
+      "hlasy": 2815200,
+      "id_organ": 167,
+      "kluby": 6,
+      "no": 3,
+      "period": "1998ps",
+      "poslanci": 206,
+      "recnicka_vystoupeni": 68956,
+      "schuze": 51,
+      "steno_casti": 10021,
+      "steno_dny": 264,
+      "steno_max_den": "2002-06-13",
+      "steno_min_den": "1998-07-15",
+      "steno_schuze": 51,
+      "tisky": 1327
+    },
+    {
+      "body": 3995,
+      "hlasovani": 14145,
+      "hlasovani_max_den": "2006-05-23",
+      "hlasovani_min_den": "2002-07-09",
+      "hlasy": 2829000,
+      "id_organ": 168,
+      "kluby": 6,
+      "no": 4,
+      "period": "2002ps",
+      "poslanci": 237,
+      "recnicka_vystoupeni": 66634,
+      "schuze": 56,
+      "steno_casti": 10139,
+      "steno_dny": 286,
+      "steno_max_den": "2006-05-23",
+      "steno_min_den": "2002-07-09",
+      "steno_schuze": 56,
+      "tisky": 1296
+    },
+    {
+      "body": 3807,
+      "hlasovani": 8517,
+      "hlasovani_max_den": "2010-05-27",
+      "hlasovani_min_den": "2006-06-27",
+      "hlasy": 1693600,
+      "id_organ": 169,
+      "kluby": 7,
+      "no": 5,
+      "period": "2006ps",
+      "poslanci": 224,
+      "recnicka_vystoupeni": 44299,
+      "schuze": 79,
+      "steno_casti": 7546,
+      "steno_dny": 245,
+      "steno_max_den": "2010-05-27",
+      "steno_min_den": "2006-06-27",
+      "steno_schuze": 79,
+      "tisky": 1095
+    },
+    {
+      "body": 2970,
+      "hlasovani": 5928,
+      "hlasovani_max_den": "2013-08-20",
+      "hlasovani_min_den": "2010-06-22",
+      "hlasy": 1183800,
+      "id_organ": 170,
+      "kluby": 6,
+      "no": 6,
+      "period": "2010ps",
+      "poslanci": 218,
+      "recnicka_vystoupeni": 38885,
+      "schuze": 59,
+      "steno_casti": 6508,
+      "steno_dny": 193,
+      "steno_max_den": "2013-08-20",
+      "steno_min_den": "2010-06-22",
+      "steno_schuze": 59,
+      "tisky": 1137
+    },
+    {
+      "body": 5784,
+      "hlasovani": 8710,
+      "hlasovani_max_den": "2017-10-16",
+      "hlasovani_min_den": "2013-11-25",
+      "hlasy": 1739200,
+      "id_organ": 171,
+      "kluby": 8,
+      "no": 7,
+      "period": "2013ps",
+      "poslanci": 215,
+      "recnicka_vystoupeni": 77304,
+      "schuze": 61,
+      "steno_casti": 10461,
+      "steno_dny": 287,
+      "steno_max_den": "2017-10-16",
+      "steno_min_den": "2013-11-25",
+      "steno_schuze": 61,
+      "tisky": 1155
+    },
+    {
+      "body": 9305,
+      "hlasovani": 10267,
+      "hlasovani_max_den": "2021-10-05",
+      "hlasovani_min_den": "2017-11-20",
+      "hlasy": 2053400,
+      "id_organ": 172,
+      "kluby": 10,
+      "no": 8,
+      "period": "2017ps",
+      "poslanci": 221,
+      "recnicka_vystoupeni": 83110,
+      "schuze": 119,
+      "steno_casti": 11961,
+      "steno_dny": 317,
+      "steno_max_den": "2021-10-05",
+      "steno_min_den": "2017-11-20",
+      "steno_schuze": 119,
+      "tisky": 1352
+    },
+    {
+      "body": 6550,
+      "hlasovani": 9016,
+      "hlasovani_max_den": "2025-09-10",
+      "hlasovani_min_den": "2021-11-08",
+      "hlasy": 1803200,
+      "id_organ": 173,
+      "kluby": 8,
+      "no": 9,
+      "period": "2021ps",
+      "poslanci": 211,
+      "recnicka_vystoupeni": 72057,
+      "schuze": 141,
+      "steno_casti": 13926,
+      "steno_dny": 328,
+      "steno_max_den": "2025-09-10",
+      "steno_min_den": "2021-11-08",
+      "steno_schuze": 147,
+      "tisky": 1011
+    },
+    {
+      "body": 1809,
+      "hlasovani": 3195,
+      "hlasovani_max_den": "2026-12-04",
+      "hlasovani_min_den": "2025-11-03",
+      "hlasy": 639000,
+      "id_organ": 174,
+      "kluby": 9,
+      "no": 10,
+      "period": "2025ps",
+      "poslanci": 207,
+      "recnicka_vystoupeni": 23530,
+      "schuze": 36,
+      "steno_casti": 5042,
+      "steno_dny": 99,
+      "steno_max_den": "2026-12-04",
+      "steno_min_den": "2025-11-03",
+      "steno_schuze": 38,
+      "tisky": 382
+    }
+  ],
+  "qa_types_q31": [
+    {
+      "count": 16789600,
+      "count_sql": "SELECT count(*) FROM hl_poslanec WHERE vysledek IN ('A','B','N','C','F','@','M','W','K')",
+      "example_sql": "SELECT o.jmeno||' '||o.prijmeni AS poslanec, h.cislo, h.schuze, h.datum, h.nazev_dlouhy AS nazev, hp.vysledek AS odpoved, hp.id_hlasovani, hp.id_poslanec FROM hl_poslanec hp JOIN hl_hlasovani h USING(id_hlasovani) JOIN poslanec po USING(id_poslanec) JOIN osoby o ON o.id_osoba=po.id_osoba WHERE hp._period='2021' ORDER BY ((hp.id_hlasovani+hp.id_poslanec * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "cislo": 146,
+          "datum": "12.09.2023",
+          "id_hlasovani": 81435,
+          "id_poslanec": 1767,
+          "nazev": "Pořad schůze",
+          "odpoved": "B",
+          "poslanec": "Stanislav Blaha",
+          "schuze": 74
+        },
+        {
+          "cislo": 147,
+          "datum": "12.09.2023",
+          "id_hlasovani": 81436,
+          "id_poslanec": 1767,
+          "nazev": "Pořad schůze",
+          "odpoved": "B",
+          "poslanec": "Stanislav Blaha",
+          "schuze": 74
+        },
+        {
+          "cislo": 148,
+          "datum": "12.09.2023",
+          "id_hlasovani": 81437,
+          "id_poslanec": 1767,
+          "nazev": "Pořad schůze",
+          "odpoved": "B",
+          "poslanec": "Stanislav Blaha",
+          "schuze": 74
+        }
+      ],
+      "false_variant_q31_3": "záměna výsledku (A↔B/N, A↔C); vyvrácení = týž řádek hl_poslanec",
+      "false_variants_per_fact": 2,
+      "false_variants_total": 33579200,
+      "id": "T1_vote_individual",
+      "question_template": "Jak hlasoval(a) {poslanec} v hlasování č. {cislo} na {schuze}. schůzi ({datum}, „{nazev}“)?"
+    },
+    {
+      "count": 84020,
+      "count_sql": "SELECT count(*) FROM hl_hlasovani WHERE vysledek IN ('A','R')",
+      "example_sql": "SELECT h.id_hlasovani, h.schuze, h.cislo, h.datum, h.nazev_dlouhy, h.vysledek AS odpoved, h.pro, h.proti, h.kvorum FROM hl_hlasovani h WHERE h.id_organ=173 ORDER BY ((h.id_hlasovani * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "cislo": 200,
+          "datum": "28.05.2025",
+          "id_hlasovani": 85856,
+          "kvorum": 84,
+          "nazev_dlouhy": "Návrhy Poslanecké sněmovny na propůjčení nebo udělení státních vyzname",
+          "odpoved": "A",
+          "pro": 154,
+          "proti": 0,
+          "schuze": 139
+        },
+        {
+          "cislo": 14,
+          "datum": "15.04.2025",
+          "id_hlasovani": 85302,
+          "kvorum": 89,
+          "nazev_dlouhy": "Pořad schůze",
+          "odpoved": "R",
+          "pro": 79,
+          "proti": 93,
+          "schuze": 136
+        },
+        {
+          "cislo": 146,
+          "datum": "28.01.2025",
+          "id_hlasovani": 84748,
+          "kvorum": 84,
+          "nazev_dlouhy": "Pořad schůze",
+          "odpoved": "A",
+          "pro": 89,
+          "proti": 20,
+          "schuze": 127
+        }
+      ],
+      "false_variant_q31_3": "opačný výsledek; posunutý počet hlasů pro (±k, mimo skutečnost); vyvrácení = týž řádek hl_hlasovani",
+      "false_variants_per_fact": 2,
+      "false_variants_total": 168040,
+      "id": "T2_vote_result",
+      "question_template": "Byl návrh v hlasování č. {cislo} na {schuze}. schůzi ({datum}) přijat? Kolik poslanců hlasovalo pro?"
+    },
+    {
+      "count": 3758,
+      "count_sql": "SELECT count(*) FROM zarazeni z JOIN funkce f ON f.id_funkce=z.id_of JOIN typ_funkce t ON t.id_typ_funkce=f.id_typ_funkce WHERE z.cl_funkce=1 AND t.typ_funkce_obecny IN (1,2)",
+      "example_sql": "SELECT o.jmeno||' '||o.prijmeni AS odpoved, t.typ_funkce_cz AS funkce, g.nazev_organu_cz AS organ, z.od_o, z.do_o, z.id_osoba, z.id_of AS id_funkce FROM zarazeni z JOIN funkce f ON f.id_funkce=z.id_of JOIN typ_funkce t ON t.id_typ_funkce=f.id_typ_funkce JOIN organy g ON g.id_organ=f.id_organ JOIN osoby o ON o.id_osoba=z.id_osoba WHERE z.cl_funkce=1 AND t.typ_funkce_obecny=1 ORDER BY ((z.rowid * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "do_o": "2004-05-12 15",
+          "funkce": "Předseda",
+          "id_funkce": 770,
+          "id_osoba": 417,
+          "od_o": "2002-07-17 00",
+          "odpoved": "Pavel Svoboda",
+          "organ": "Výbor pro evropskou integraci"
+        },
+        {
+          "do_o": "2021-10-20 00",
+          "funkce": "Předseda",
+          "id_funkce": 2429,
+          "id_osoba": 5261,
+          "od_o": "2018-03-14 00",
+          "odpoved": "Jiří Dolejš",
+          "organ": "Podvýbor pro bankovnictví, pojišťovnictví a finanční trhy"
+        },
+        {
+          "do_o": "2004-11-04 00",
+          "funkce": "Předseda",
+          "id_funkce": 764,
+          "id_osoba": 347,
+          "od_o": "2002-07-17 00",
+          "odpoved": "Miroslav Beneš",
+          "organ": "Volební výbor"
+        }
+      ],
+      "false_variant_q31_3": "jiná osoba ve stejné funkci jiného období / datum mimo interval; vyvrácení = řádek zarazeni s intervalem",
+      "false_variants_per_fact": 1,
+      "false_variants_total": 3758,
+      "id": "T3_function_holder",
+      "question_template": "Kdo byl {funkce} orgánu {organ} ke dni {datum}?"
+    },
+    {
+      "count": 2399,
+      "count_sql": "SELECT count(*) FROM x_klub",
+      "example_sql": "SELECT o.jmeno||' '||o.prijmeni AS poslanec, g.zkratka AS klub, k.od, k.do, 'ano' AS odpoved, k.id_osoba, k.id_klub FROM x_klub k JOIN osoby o USING(id_osoba) JOIN organy g ON g.id_organ=k.id_klub ORDER BY ((k.rowid * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "do": "2025-10-08",
+          "id_klub": 1537,
+          "id_osoba": 6475,
+          "klub": "ANO",
+          "od": "2021-10-12",
+          "odpoved": "ano",
+          "poslanec": "Monika Oborná"
+        },
+        {
+          "do": "2021-10-20",
+          "id_klub": 1297,
+          "id_osoba": 5847,
+          "klub": "KDU-ČSL",
+          "od": "2017-10-24",
+          "odpoved": "ano",
+          "poslanec": "Stanislav Juránek"
+        },
+        {
+          "do": "2002-06-20",
+          "id_klub": 48,
+          "id_osoba": 376,
+          "klub": "ČSSD",
+          "od": "1998-06-24",
+          "odpoved": "ano",
+          "poslanec": "Yvona Jungová"
+        }
+      ],
+      "false_variant_q31_3": "jiný klub téhož období; vyvrácení = intervaly zarazeni dané osoby",
+      "false_variants_per_fact": 1,
+      "false_variants_total": 2399,
+      "id": "T4_club_membership",
+      "question_template": "Byl(a) {poslanec} ke dni {datum} členem poslaneckého klubu {klub}?"
+    },
+    {
+      "count": 11236,
+      "count_sql": "SELECT count(*) FROM tisky WHERE predlozeno IS NOT NULL",
+      "example_sql": "SELECT t.id_tisk, t.ct, t.id_org_obd, t.nazev_tisku, t.predlozeno AS odpoved, t.navrhovatel FROM tisky t WHERE t.predlozeno IS NOT NULL ORDER BY ((t.id_tisk * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "ct": 444,
+          "id_org_obd": 168,
+          "id_tisk": 14771,
+          "navrhovatel": "Kubinyi Jozef",
+          "nazev_tisku": "Novela z. o Všeob. zdrav. pojišťovně České republiky",
+          "odpoved": "08.09.2003"
+        },
+        {
+          "ct": 95,
+          "id_org_obd": 174,
+          "id_tisk": 43205,
+          "navrhovatel": "ministr zemědělství",
+          "nazev_tisku": "Návrh rozpočtu SZIF na rok 2026",
+          "odpoved": "04.02.2026"
+        },
+        {
+          "ct": 984,
+          "id_org_obd": 168,
+          "id_tisk": 27326,
+          "navrhovatel": "Schling Jaromír a další",
+          "nazev_tisku": "N.z. o výstavbě vzlet. a přistáv. dráhy letiště Praha Ruzyně",
+          "odpoved": "17.05.2005"
+        }
+      ],
+      "false_variant_q31_3": "posunuté datum předložení; vyvrácení = řádek tisky",
+      "false_variants_per_fact": 1,
+      "false_variants_total": 11236,
+      "id": "T5_tisk_meta",
+      "question_template": "Kdy byl předložen sněmovní tisk č. {ct} ({obdobi}. volební období) a kdo je navrhovatel?"
+    },
+    {
+      "count": 4861,
+      "count_sql": "SELECT count(*) FROM hist WHERE zaver_sb_cislo IS NOT NULL AND zaver_sb_cislo\u003c\u003e0",
+      "example_sql": "SELECT t.ct, t.id_org_obd, t.nazev_tisku, h.zaver_sb_cislo||'/'||substr(h.datum,1,4) AS odpoved, h.zaver_publik, h.id_hist, h.id_tisk FROM hist h JOIN tisky t USING(id_tisk) WHERE h.zaver_sb_cislo IS NOT NULL AND h.zaver_sb_cislo\u003c\u003e0 ORDER BY ((h.id_hist * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "ct": 1197,
+          "id_hist": 136817,
+          "id_org_obd": 165,
+          "id_tisk": 3529,
+          "nazev_tisku": "Zákon o spořitelních a úvěrních družstvech",
+          "odpoved": "1344/1900",
+          "zaver_publik": null
+        },
+        {
+          "ct": 627,
+          "id_hist": 136263,
+          "id_org_obd": 165,
+          "id_tisk": 3486,
+          "nazev_tisku": "Novela z. 498/90 Sb., o uprchlících",
+          "odpoved": "670/1900",
+          "zaver_publik": null
+        },
+        {
+          "ct": 10,
+          "id_hist": 189807,
+          "id_org_obd": 171,
+          "id_tisk": 39434,
+          "nazev_tisku": "Novela z. o veřejném zdravotním pojištění",
+          "odpoved": "60/2014",
+          "zaver_publik": "07.04.2014"
+        }
+      ],
+      "false_variant_q31_3": "jiné číslo Sbírky; vyvrácení = řádek hist",
+      "false_variants_per_fact": 1,
+      "false_variants_total": 4861,
+      "id": "T6_law_in_collection",
+      "question_template": "Pod jakým číslem Sbírky zákonů byl vyhlášen zákon ze sněmovního tisku č. {ct} ({obdobi}. VO)?"
+    },
+    {
+      "count": 2157,
+      "count_sql": "SELECT count(*) FROM poslanec WHERE id_kraj IS NOT NULL",
+      "example_sql": "SELECT o.jmeno||' '||o.prijmeni AS poslanec, p.id_obdobi, g.nazev_organu_cz AS odpoved, p.id_poslanec, p.id_kraj FROM poslanec p JOIN osoby o USING(id_osoba) JOIN organy g ON g.id_organ=p.id_kraj ORDER BY ((p.id_poslanec * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "id_kraj": 591,
+          "id_obdobi": 174,
+          "id_poslanec": 2029,
+          "odpoved": "Jihomoravský",
+          "poslanec": "Lubomír Wenzl"
+        },
+        {
+          "id_kraj": 591,
+          "id_obdobi": 171,
+          "id_poslanec": 1475,
+          "odpoved": "Jihomoravský",
+          "poslanec": "Jeroným Tejc"
+        },
+        {
+          "id_kraj": 581,
+          "id_obdobi": 169,
+          "id_poslanec": 921,
+          "odpoved": "Hlavní město Praha",
+          "poslanec": "Kateřina Jacques"
+        }
+      ],
+      "false_variant_q31_3": "jiný kraj; vyvrácení = řádek poslanec",
+      "false_variants_per_fact": 1,
+      "false_variants_total": 2157,
+      "id": "T7_mp_region",
+      "question_template": "Za který volební kraj byl(a) {poslanec} zvolen(a) v {obdobi}. volebním období?"
+    },
+    {
+      "count": 127925,
+      "count_sql": "SELECT count(*) FROM (SELECT DISTINCT id_osoba, id_bod FROM x_speech WHERE id_bod\u003e0 AND id_osoba\u003e0)",
+      "example_sql": "SELECT o.jmeno||' '||o.prijmeni AS osoba, b.uplny_naz AS bod, s.schuze, s.id_org, 'ano' AS odpoved, s.id_steno, s.aname, s.turn FROM x_speech s JOIN osoby o USING(id_osoba) JOIN bod_schuze b ON b.id_bod=s.id_bod AND b.pozvanka IS NULL WHERE s.id_bod\u003e0 ORDER BY ((s.rid * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "aname": 4,
+          "bod": "Vládní návrh zákona, kterým se mění zákon č. 289/2005 Sb., o Vojenském zpravodajství, ve znění pozdějších předpisů, a některé další zákony",
+          "id_org": 172,
+          "id_steno": 124245,
+          "odpoved": "ano",
+          "osoba": "Leo Luzar",
+          "schuze": 61,
+          "turn": 37
+        },
+        {
+          "aname": 4,
+          "bod": "Ústní interpelace",
+          "id_org": 170,
+          "id_steno": 101512,
+          "odpoved": "ano",
+          "osoba": "Marta Semelová",
+          "schuze": 53,
+          "turn": 209
+        },
+        {
+          "aname": 7,
+          "bod": "Žádost vlády České republiky o vyslovení důvěry",
+          "id_org": 169,
+          "id_steno": 27342,
+          "odpoved": "ano",
+          "osoba": "Miroslava Němcová",
+          "schuze": 5,
+          "turn": 17
+        }
+      ],
+      "false_variant_q31_3": "Nevhodné pro vyvrácení: absence v rec ≠ „nevystoupil“ (neveřejné části, chybějící id_bod) → jen pozitivní otázky",
+      "false_variants_per_fact": 0,
+      "false_variants_total": 0,
+      "id": "T8_spoke_on_point",
+      "question_template": "Vystoupil(a) {osoba} k bodu „{bod}“ na {schuze}. schůzi ({obdobi}. VO)? (ano/ne s odkazem na stenozáznam)"
+    },
+    {
+      "count": 671,
+      "count_sql": "SELECT count(*) FROM x_schuze",
+      "example_sql": "SELECT s.id_schuze, s.id_org, s.\"schůze\" AS schuze, s.od_schuze AS odpoved FROM schuze s WHERE s.pozvanka IS NULL AND s.id_org BETWEEN 165 AND 174 ORDER BY ((s.id_schuze * 2654435761) % 1000003) LIMIT 3",
+      "examples": [
+        {
+          "id_org": 170,
+          "id_schuze": 367,
+          "odpoved": "2011-11-03 09",
+          "schuze": 26
+        },
+        {
+          "id_org": 173,
+          "id_schuze": 734,
+          "odpoved": "2023-07-11 10",
+          "schuze": 71
+        },
+        {
+          "id_org": 168,
+          "id_schuze": 180,
+          "odpoved": "2004-06-15 14",
+          "schuze": 33
+        }
+      ],
+      "false_variant_q31_3": "posunuté datum; vyvrácení = řádek schuze",
+      "false_variants_per_fact": 1,
+      "false_variants_total": 671,
+      "id": "T9_meeting_dates",
+      "question_template": "Kdy začala {schuze}. schůze Poslanecké sněmovny ({obdobi}. VO)?"
+    }
+  ]
+}

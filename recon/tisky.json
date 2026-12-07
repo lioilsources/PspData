@@ -1,0 +1,1603 @@
+{
+  "documents_in_sample": 166,
+  "eklep_links": [
+    {
+      "tisk_eklep": 1843,
+      "tz_eklep": 868
+    }
+  ],
+  "eklep_sample": [
+    {
+      "PID": "ALBSA98GU3XD",
+      "_period": "",
+      "_src": "tisky/tisk_eklep",
+      "cislo_za": 0,
+      "id_tisk": 40391,
+      "ova_c": 1076,
+      "ova_r": 16,
+      "verejne": 1
+    },
+    {
+      "PID": "ALBSA9DGYABL",
+      "_period": "",
+      "_src": "tisky/tisk_eklep",
+      "cislo_za": 0,
+      "id_tisk": 40480,
+      "ova_c": 1088,
+      "ova_r": 16,
+      "verejne": 2
+    },
+    {
+      "PID": "ALBSA9LJNBUU",
+      "_period": "",
+      "_src": "tisky/tisk_eklep",
+      "cislo_za": 0,
+      "id_tisk": 40394,
+      "ova_c": 1187,
+      "ova_r": 16,
+      "verejne": 1
+    }
+  ],
+  "formats_in_sample": {
+    "doc": 27,
+    "docx": 18,
+    "pdf": 91,
+    "xls": 3,
+    "xlsx": 13
+  },
+  "hist_datum_format_sample": [
+    {
+      "datum": "2026-12-04 00:00"
+    },
+    {
+      "datum": "2026-12-04 00:00"
+    },
+    {
+      "datum": "2026-12-04 00:00"
+    }
+  ],
+  "hist_last_30_days": [
+    {
+      "den": "3021-03-31",
+      "kroky": 1
+    },
+    {
+      "den": "2026-12-04",
+      "kroky": 6
+    },
+    {
+      "den": "2026-12-03",
+      "kroky": 40
+    },
+    {
+      "den": "2026-12-02",
+      "kroky": 16
+    },
+    {
+      "den": "2026-12-01",
+      "kroky": 12
+    },
+    {
+      "den": "2026-11-30",
+      "kroky": 7
+    },
+    {
+      "den": "2026-11-27",
+      "kroky": 3
+    },
+    {
+      "den": "2026-11-26",
+      "kroky": 71
+    },
+    {
+      "den": "2026-11-25",
+      "kroky": 11
+    },
+    {
+      "den": "2026-11-24",
+      "kroky": 12
+    },
+    {
+      "den": "2026-11-23",
+      "kroky": 4
+    },
+    {
+      "den": "2026-11-20",
+      "kroky": 5
+    },
+    {
+      "den": "2026-11-19",
+      "kroky": 3
+    },
+    {
+      "den": "2026-11-18",
+      "kroky": 1
+    },
+    {
+      "den": "2026-11-16",
+      "kroky": 3
+    },
+    {
+      "den": "2026-11-13",
+      "kroky": 9
+    },
+    {
+      "den": "2026-11-12",
+      "kroky": 4
+    },
+    {
+      "den": "2026-11-11",
+      "kroky": 17
+    },
+    {
+      "den": "2026-11-10",
+      "kroky": 4
+    },
+    {
+      "den": "2026-11-09",
+      "kroky": 9
+    }
+  ],
+  "robots_note": "document downloads are /sqw/text/orig2.sqw?idd=… which psp.cz robots.txt disallows; no document was downloaded, page counts and scan share could not be measured",
+  "sample": [
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=267318",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=267309",
+          "text": "t009500.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=267308",
+          "text": "t009500.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=267311",
+          "text": "t0095a0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=267310",
+          "text": "t0095a0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=267313",
+          "text": "t0095b0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=267312",
+          "text": "t0095b0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=267315",
+          "text": "t0095c0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=267314",
+          "text": "t0095c0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=267317",
+          "text": "t0095d0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=267316",
+          "text": "t0095d0.xlsx"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 95,
+        "druh_tisku": 5,
+        "id_druh": 5,
+        "id_org_obd": 174,
+        "id_tisk": 43205,
+        "nazev_tisku": "Návrh rozpočtu SZIF na rok 2026"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=10\u0026CT=95\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=236571",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=236564",
+          "text": "t056300.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=236567",
+          "text": "t056300.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=236570",
+          "text": "t0563a0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=236569",
+          "text": "t0563a0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=236566",
+          "text": "t0563b0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=236568",
+          "text": "t0563b0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=236565",
+          "text": "t0563c0.pdf"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 563,
+        "druh_tisku": 5,
+        "id_druh": 5,
+        "id_org_obd": 173,
+        "id_tisk": 42651,
+        "nazev_tisku": "Rozpočet SFDI na rok 2024"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=9\u0026CT=563\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=199891",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=199888",
+          "text": "t002900.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=199885",
+          "text": "t002900.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=199886",
+          "text": "t0029a0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=199890",
+          "text": "t0029a0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=199887",
+          "text": "t0029b0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=199889",
+          "text": "t0029b0.docx"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 29,
+        "druh_tisku": 1,
+        "id_druh": 1,
+        "id_org_obd": 173,
+        "id_tisk": 42097,
+        "nazev_tisku": "Vl. n. z. o vstupu a dovozu některých kulturních statků"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=9\u0026CT=29\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=142167",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=142164",
+          "text": "t033800.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=142166",
+          "text": "t033800.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=142165",
+          "text": "t0338a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=142163",
+          "text": "t0338a0.doc"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 338,
+        "druh_tisku": 2,
+        "id_druh": 2,
+        "id_org_obd": 172,
+        "id_tisk": 40989,
+        "nazev_tisku": "Novela z. o provozu na pozemních komunikacích"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=8\u0026CT=338\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=113917",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=113914",
+          "text": "t043700.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=113915",
+          "text": "t043700.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=113913",
+          "text": "t0437a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=113916",
+          "text": "t0437a0.doc"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 437,
+        "druh_tisku": 2,
+        "id_druh": 2,
+        "id_org_obd": 171,
+        "id_tisk": 39881,
+        "nazev_tisku": "Novela z. o loteriích"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=7\u0026CT=437\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=86723",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=81517",
+          "text": "t105800.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=175036",
+          "text": "t105800.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=80504",
+          "text": "t1058a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=175038",
+          "text": "t1058a0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=175041",
+          "text": "t1058b0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=175040",
+          "text": "t1058b0.doc"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 1058,
+        "druh_tisku": 1,
+        "id_druh": 1,
+        "id_org_obd": 170,
+        "id_tisk": 39327,
+        "nazev_tisku": "Novela z. o sociálních službách"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=6\u0026CT=1058\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=222811",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=222806",
+          "text": "t038100.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=222810",
+          "text": "t038100.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=222809",
+          "text": "t0381a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=222807",
+          "text": "t0381a0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=222808",
+          "text": "t0381b0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=222805",
+          "text": "t0381b0.doc"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 381,
+        "druh_tisku": 4,
+        "id_druh": 4,
+        "id_org_obd": 173,
+        "id_tisk": 42464,
+        "nazev_tisku": "Rámcová dohoda mezi EU a Malajsií"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=9\u0026CT=381\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=278563",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=278560",
+          "text": "t026300.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=278561",
+          "text": "t0263a0.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=278562",
+          "text": "t0263b0.pdf"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 263,
+        "druh_tisku": 6,
+        "id_druh": 6,
+        "id_org_obd": 174,
+        "id_tisk": 43385,
+        "nazev_tisku": "Písemná interpelace E. Šrámkové na I. Bednárika ve věci postupu České republiky při posuzování systémů Tesla FSD Supervised a transparentnosti rozhodování o pokročilých asistenčních systémech"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=10\u0026CT=263\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=132087",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=132086",
+          "text": "t114000.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=132084",
+          "text": "t114000.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=132082",
+          "text": "t1140a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=132083",
+          "text": "t1140a0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=132080",
+          "text": "t1140b0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=132081",
+          "text": "t1140b0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=132079",
+          "text": "t1140c0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=132085",
+          "text": "t1140c0.docx"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 1140,
+        "druh_tisku": 4,
+        "id_druh": 4,
+        "id_org_obd": 171,
+        "id_tisk": 40615,
+        "nazev_tisku": "Opční prot.k úml.OSN o právech osob se zdravotním postižením"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=7\u0026CT=1140\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=87709",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=85929",
+          "text": "t070500.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=80985",
+          "text": "t070500.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=81676",
+          "text": "t0705a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=79551",
+          "text": "t0705a0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=95840",
+          "text": "t0705b0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=95839",
+          "text": "t0705b0.doc"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 705,
+        "druh_tisku": 45,
+        "id_druh": 45,
+        "id_org_obd": 170,
+        "id_tisk": 38953,
+        "nazev_tisku": "Nařízení Rady - program Evropa pro občany"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=6\u0026CT=705\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=113053",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=113052",
+          "text": "t043000.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=113050",
+          "text": "t0430a0.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=113051",
+          "text": "t0430b0.pdf"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 430,
+        "druh_tisku": 6,
+        "id_druh": 6,
+        "id_org_obd": 171,
+        "id_tisk": 39874,
+        "nazev_tisku": "Písemná interpelace M. Grebeníčka na B. Sobotku ve věci zákona č. 428/2012 Sb."
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=7\u0026CT=430\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=235995",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235954",
+          "text": "t054900.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235969",
+          "text": "t054900.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235989",
+          "text": "t0549a0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235955",
+          "text": "t0549a0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235962",
+          "text": "t0549b0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235982",
+          "text": "t0549b0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235951",
+          "text": "t0549c0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235976",
+          "text": "t0549c0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235957",
+          "text": "t0549d0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235987",
+          "text": "t0549d0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235974",
+          "text": "t0549e0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235975",
+          "text": "t0549e0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235990",
+          "text": "t0549f0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235956",
+          "text": "t0549f0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235991",
+          "text": "t0549g0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235984",
+          "text": "t0549g0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235986",
+          "text": "t0549h0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235973",
+          "text": "t0549h0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235967",
+          "text": "t0549i0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235960",
+          "text": "t0549i0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235985",
+          "text": "t0549j0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235961",
+          "text": "t0549j0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235965",
+          "text": "t0549k0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=235983",
+          "text": "t0549k0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235981",
+          "text": "t0549l0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235980",
+          "text": "t0549l0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235966",
+          "text": "t0549m0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=235970",
+          "text": "t0549m0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235953",
+          "text": "t0549n0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235964",
+          "text": "t0549n0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235994",
+          "text": "t0549o0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235971",
+          "text": "t0549o0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235992",
+          "text": "t0549p0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235977",
+          "text": "t0549p0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235950",
+          "text": "t0549q0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235958",
+          "text": "t0549q0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235978",
+          "text": "t0549r0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235993",
+          "text": "t0549r0.xlsx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235959",
+          "text": "t0549s0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=235979",
+          "text": "t0549s0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235952",
+          "text": "t0549t0.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235988",
+          "text": "t0549u0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=235968",
+          "text": "t0549u0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235949",
+          "text": "t0549v0.pdf"
+        },
+        {
+          "ext": "docx",
+          "href": "/sqw/text/orig2.sqw?idd=235948",
+          "text": "t0549v0.docx"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=235963",
+          "text": "t0549w0.pdf"
+        },
+        {
+          "ext": "xlsx",
+          "href": "/sqw/text/orig2.sqw?idd=235972",
+          "text": "t0549w0.xlsx"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 549,
+        "druh_tisku": 3,
+        "id_druh": 3,
+        "id_org_obd": 173,
+        "id_tisk": 42637,
+        "nazev_tisku": "Vl.n.z. o státním rozpočtu ČR na rok 2024"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=9\u0026CT=549\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=86534",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=80665",
+          "text": "t082800.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=130572",
+          "text": "t082800.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=130575",
+          "text": "t0828a0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=130574",
+          "text": "t0828a0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=130577",
+          "text": "t0828b0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=80196",
+          "text": "t0828b0.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=85744",
+          "text": "t0828c0.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=80145",
+          "text": "t0828c0.doc"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 828,
+        "druh_tisku": 45,
+        "id_druh": 45,
+        "id_org_obd": 170,
+        "id_tisk": 39084,
+        "nazev_tisku": "Návrh nařízení Rady - program Pericles 2020"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=6\u0026CT=828\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=68009",
+          "text": "t023800.pdf"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 238,
+        "druh_tisku": 41,
+        "id_druh": 41,
+        "id_org_obd": 170,
+        "id_tisk": 32609,
+        "nazev_tisku": "Požadavky na rozpočtové rámce"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=6\u0026CT=238\u0026CT1=0"
+    },
+    {
+      "documents": [
+        {
+          "ext": "",
+          "href": "/sqw/text/orig2.sqw?idd=89754",
+          "text": "Celý sněmovní tisk"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89723",
+          "text": "t0006000000.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=89738",
+          "text": "t0006000000.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89744",
+          "text": "t0006000001.pdf"
+        },
+        {
+          "ext": "xls",
+          "href": "/sqw/text/orig2.sqw?idd=89746",
+          "text": "t0006000001.xls"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89726",
+          "text": "t0006000002.pdf"
+        },
+        {
+          "ext": "xls",
+          "href": "/sqw/text/orig2.sqw?idd=89730",
+          "text": "t0006000002.xls"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89745",
+          "text": "t0006000003.pdf"
+        },
+        {
+          "ext": "xls",
+          "href": "/sqw/text/orig2.sqw?idd=89740",
+          "text": "t0006000003.xls"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89724",
+          "text": "t0006000004.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=89722",
+          "text": "t0006000004.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89752",
+          "text": "t0006000005.pdf"
+        },
+        {
+          "ext": "doc",
+          "href": "/sqw/text/orig2.sqw?idd=89728",
+          "text": "t0006000005.doc"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89750",
+          "text": "t0006000006.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89749",
+          "text": "t0006000007.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89725",
+          "text": "t0006000008.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89751",
+          "text": "t0006000009.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89747",
+          "text": "t0006000010.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89753",
+          "text": "t0006000011.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89741",
+          "text": "t0006000012.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89735",
+          "text": "t0006000013.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89721",
+          "text": "t0006000014.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89742",
+          "text": "t0006000015.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89739",
+          "text": "t0006000016.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89733",
+          "text": "t0006000017.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89727",
+          "text": "t0006000018.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89734",
+          "text": "t0006000019.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89748",
+          "text": "t0006000020.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89736",
+          "text": "t0006000021.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89737",
+          "text": "t0006000022.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89743",
+          "text": "t0006000023.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89732",
+          "text": "t0006000024.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89729",
+          "text": "t0006000025.pdf"
+        },
+        {
+          "ext": "pdf",
+          "href": "/sqw/text/orig2.sqw?idd=89731",
+          "text": "t0006000026.pdf"
+        }
+      ],
+      "status": 200,
+      "tisk": {
+        "cislo_za": 0,
+        "ct": 6,
+        "druh_tisku": 3,
+        "id_druh": 3,
+        "id_org_obd": 171,
+        "id_tisk": 39430,
+        "nazev_tisku": "Vl. n. z. o státním rozpočtu ČR na rok 2014"
+      },
+      "url": "https://www.psp.cz/sqw/text/tiskt.sqw?O=7\u0026CT=6\u0026CT1=0"
+    }
+  ],
+  "se_tisk_by_obdobi": [
+    {
+      "id_obdobi": 1,
+      "n": 204
+    },
+    {
+      "id_obdobi": 2,
+      "n": 380
+    },
+    {
+      "id_obdobi": 3,
+      "n": 379
+    },
+    {
+      "id_obdobi": 4,
+      "n": 475
+    },
+    {
+      "id_obdobi": 5,
+      "n": 405
+    },
+    {
+      "id_obdobi": 6,
+      "n": 363
+    },
+    {
+      "id_obdobi": 7,
+      "n": 383
+    },
+    {
+      "id_obdobi": 8,
+      "n": 449
+    },
+    {
+      "id_obdobi": 9,
+      "n": 385
+    },
+    {
+      "id_obdobi": 10,
+      "n": 357
+    },
+    {
+      "id_obdobi": 11,
+      "n": 343
+    },
+    {
+      "id_obdobi": 12,
+      "n": 341
+    },
+    {
+      "id_obdobi": 13,
+      "n": 317
+    },
+    {
+      "id_obdobi": 14,
+      "n": 332
+    },
+    {
+      "id_obdobi": 15,
+      "n": 302
+    }
+  ],
+  "senat": [
+    {
+      "orphan_psp": 32,
+      "orphan_senat": 3,
+      "psp_tisky_s_vazbou": 4397,
+      "se_tisk": 5415,
+      "vazby": 4500
+    }
+  ],
+  "senat_by_typ": [
+    {
+      "n": 5,
+      "typ": 5
+    },
+    {
+      "n": 174,
+      "typ": 10
+    },
+    {
+      "n": 2894,
+      "typ": 20
+    },
+    {
+      "n": 1,
+      "typ": 21
+    },
+    {
+      "n": 1426,
+      "typ": 30
+    }
+  ],
+  "t_url_by_period": [
+    {
+      "id_org_obd": 165,
+      "tisky": 2133,
+      "with_t_url": 2100
+    },
+    {
+      "id_org_obd": 166,
+      "tisky": 459,
+      "with_t_url": 452
+    },
+    {
+      "id_org_obd": 167,
+      "tisky": 1327,
+      "with_t_url": 0
+    },
+    {
+      "id_org_obd": 168,
+      "tisky": 1296,
+      "with_t_url": 1
+    },
+    {
+      "id_org_obd": 169,
+      "tisky": 1095,
+      "with_t_url": 0
+    },
+    {
+      "id_org_obd": 170,
+      "tisky": 1137,
+      "with_t_url": 0
+    },
+    {
+      "id_org_obd": 171,
+      "tisky": 1155,
+      "with_t_url": 0
+    },
+    {
+      "id_org_obd": 172,
+      "tisky": 1352,
+      "with_t_url": 0
+    },
+    {
+      "id_org_obd": 173,
+      "tisky": 1011,
+      "with_t_url": 0
+    },
+    {
+      "id_org_obd": 174,
+      "tisky": 382,
+      "with_t_url": 0
+    }
+  ],
+  "tisky_by_period_and_druh": [
+    {
+      "id_druh": 1,
+      "id_org_obd": 170,
+      "n": 347
+    },
+    {
+      "id_druh": 2,
+      "id_org_obd": 170,
+      "n": 274
+    },
+    {
+      "id_druh": 5,
+      "id_org_obd": 170,
+      "n": 195
+    },
+    {
+      "id_druh": 4,
+      "id_org_obd": 170,
+      "n": 181
+    },
+    {
+      "id_druh": 6,
+      "id_org_obd": 170,
+      "n": 115
+    },
+    {
+      "id_druh": 41,
+      "id_org_obd": 170,
+      "n": 14
+    },
+    {
+      "id_druh": 45,
+      "id_org_obd": 170,
+      "n": 6
+    },
+    {
+      "id_druh": 3,
+      "id_org_obd": 170,
+      "n": 4
+    },
+    {
+      "id_druh": 46,
+      "id_org_obd": 170,
+      "n": 1
+    },
+    {
+      "id_druh": 1,
+      "id_org_obd": 171,
+      "n": 376
+    },
+    {
+      "id_druh": 2,
+      "id_org_obd": 171,
+      "n": 268
+    },
+    {
+      "id_druh": 5,
+      "id_org_obd": 171,
+      "n": 238
+    },
+    {
+      "id_druh": 4,
+      "id_org_obd": 171,
+      "n": 147
+    },
+    {
+      "id_druh": 6,
+      "id_org_obd": 171,
+      "n": 112
+    },
+    {
+      "id_druh": 3,
+      "id_org_obd": 171,
+      "n": 5
+    },
+    {
+      "id_druh": 49,
+      "id_org_obd": 171,
+      "n": 4
+    },
+    {
+      "id_druh": 45,
+      "id_org_obd": 171,
+      "n": 4
+    },
+    {
+      "id_druh": 41,
+      "id_org_obd": 171,
+      "n": 1
+    },
+    {
+      "id_druh": 2,
+      "id_org_obd": 172,
+      "n": 406
+    },
+    {
+      "id_druh": 1,
+      "id_org_obd": 172,
+      "n": 355
+    },
+    {
+      "id_druh": 6,
+      "id_org_obd": 172,
+      "n": 246
+    },
+    {
+      "id_druh": 5,
+      "id_org_obd": 172,
+      "n": 245
+    },
+    {
+      "id_druh": 4,
+      "id_org_obd": 172,
+      "n": 87
+    },
+    {
+      "id_druh": 45,
+      "id_org_obd": 172,
+      "n": 5
+    },
+    {
+      "id_druh": 3,
+      "id_org_obd": 172,
+      "n": 5
+    },
+    {
+      "id_druh": 41,
+      "id_org_obd": 172,
+      "n": 3
+    },
+    {
+      "id_druh": 1,
+      "id_org_obd": 173,
+      "n": 361
+    },
+    {
+      "id_druh": 5,
+      "id_org_obd": 173,
+      "n": 264
+    },
+    {
+      "id_druh": 2,
+      "id_org_obd": 173,
+      "n": 172
+    },
+    {
+      "id_druh": 6,
+      "id_org_obd": 173,
+      "n": 106
+    },
+    {
+      "id_druh": 4,
+      "id_org_obd": 173,
+      "n": 89
+    },
+    {
+      "id_druh": 53,
+      "id_org_obd": 173,
+      "n": 10
+    },
+    {
+      "id_druh": 3,
+      "id_org_obd": 173,
+      "n": 6
+    },
+    {
+      "id_druh": 45,
+      "id_org_obd": 173,
+      "n": 3
+    },
+    {
+      "id_druh": 2,
+      "id_org_obd": 174,
+      "n": 98
+    },
+    {
+      "id_druh": 1,
+      "id_org_obd": 174,
+      "n": 86
+    },
+    {
+      "id_druh": 6,
+      "id_org_obd": 174,
+      "n": 85
+    },
+    {
+      "id_druh": 5,
+      "id_org_obd": 174,
+      "n": 81
+    },
+    {
+      "id_druh": 4,
+      "id_org_obd": 174,
+      "n": 25
+    },
+    {
+      "id_druh": 3,
+      "id_org_obd": 174,
+      "n": 3
+    },
+    {
+      "id_druh": 41,
+      "id_org_obd": 174,
+      "n": 2
+    },
+    {
+      "id_druh": 53,
+      "id_org_obd": 174,
+      "n": 1
+    },
+    {
+      "id_druh": 45,
+      "id_org_obd": 174,
+      "n": 1
+    }
+  ],
+  "tisky_za_by_period": [
+    {
+      "id_org_obd": 165,
+      "n": 699
+    },
+    {
+      "id_org_obd": 166,
+      "n": 714
+    },
+    {
+      "id_org_obd": 167,
+      "n": 2521
+    },
+    {
+      "id_org_obd": 168,
+      "n": 2714
+    },
+    {
+      "id_org_obd": 169,
+      "n": 1727
+    },
+    {
+      "id_org_obd": 170,
+      "n": 1802
+    },
+    {
+      "id_org_obd": 171,
+      "n": 2361
+    },
+    {
+      "id_org_obd": 172,
+      "n": 2415
+    },
+    {
+      "id_org_obd": 173,
+      "n": 1653
+    },
+    {
+      "id_org_obd": 174,
+      "n": 457
+    }
+  ]
+}

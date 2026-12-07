@@ -258,8 +258,10 @@ func runCounts(args []string) error {
 		return err
 	}
 	defer db.Close()
+	db.Exec(`CREATE INDEX IF NOT EXISTS i_hlp_period ON hl_poslanec(_period)`)
 	var per []map[string]any
 	for _, p := range periods {
+		fmt.Println("counts", p.Label)
 		r := map[string]any{"period": p.Label, "no": p.No, "id_organ": p.ID}
 		r["poslanci"] = one(db, `SELECT count(DISTINCT id_osoba) FROM poslanec WHERE id_obdobi=?`, p.ID)
 		r["kluby"] = one(db, `SELECT count(*) FROM organy WHERE id_typ_organu=1 AND organ_id_organ=?`, p.ID)
@@ -347,7 +349,7 @@ func qaTypes(db *sql.DB) ([]map[string]any, error) {
 			FalseVariant: "jiný kraj; vyvrácení = řádek poslanec", FalsePerFact: 1},
 		{ID: "T8_spoke_on_point", Question: "Vystoupil(a) {osoba} k bodu „{bod}“ na {schuze}. schůzi ({obdobi}. VO)? (ano/ne s odkazem na stenozáznam)",
 			CountSQL:     `SELECT count(*) FROM (SELECT DISTINCT id_osoba, id_bod FROM x_speech WHERE id_bod>0 AND id_osoba>0)`,
-			ExampleSQL:   `SELECT o.jmeno||' '||o.prijmeni AS osoba, b.uplny_naz AS bod, s.schuze, s.id_org, 'ano' AS odpoved, s.id_steno, s.aname, s.turn FROM x_speech s JOIN osoby o USING(id_osoba) JOIN (SELECT DISTINCT id_bod, uplny_naz FROM bod_schuze WHERE pozvanka IS NULL) b ON b.id_bod=s.id_bod WHERE s.id_bod>0 ORDER BY ` + ord("s.rid") + ` LIMIT 3`,
+			ExampleSQL:   `SELECT o.jmeno||' '||o.prijmeni AS osoba, b.uplny_naz AS bod, s.schuze, s.id_org, 'ano' AS odpoved, s.id_steno, s.aname, s.turn FROM x_speech s JOIN osoby o USING(id_osoba) JOIN bod_schuze b ON b.id_bod=s.id_bod AND b.pozvanka IS NULL WHERE s.id_bod>0 ORDER BY ` + ord("s.rid") + ` LIMIT 3`,
 			FalseVariant: "Nevhodné pro vyvrácení: absence v rec ≠ „nevystoupil“ (neveřejné části, chybějící id_bod) → jen pozitivní otázky", FalsePerFact: 0},
 		{ID: "T9_meeting_dates", Question: "Kdy začala {schuze}. schůze Poslanecké sněmovny ({obdobi}. VO)?",
 			CountSQL:     `SELECT count(*) FROM x_schuze`,
@@ -356,6 +358,7 @@ func qaTypes(db *sql.DB) ([]map[string]any, error) {
 	}
 	var out []map[string]any
 	for _, t := range types {
+		fmt.Println("qa", t.ID)
 		n := one(db, t.CountSQL)
 		ex, err := queryRows(db, t.ExampleSQL)
 		if err != nil {

@@ -31,3 +31,15 @@
 - 2026-12-07 11:27 `psp steno sample` ok — 24s, budget total 761.4 MB
 - 2026-12-07 11:28 `psp steno parse` ok — 33s, budget total 761.4 MB
 - 2026-12-07 11:30 `psp steno parse` ok — 54s, budget total 761.4 MB
+- 2026-12-07 11:35 `psp counts` ok — 19s, budget total 761.5 MB
+- 2026-12-07 11:35 `psp page https://www.psp.cz/sqw/text/tiskt.sqw?O=10&CT=111&CT1=0` ok — 0s, budget total 761.5 MB
+- 2026-12-07 11:37 `psp tisky` ok — 14s, budget total 761.7 MB
+- 2026-12-07 11:39 `psp handoff` ok — 0s, budget total 761.5 MB
+- 2026-12-07 11:40 `psp steno sizes` ok — 9m28s, budget total 761.6 MB
+- 2026-12-07 11:40 `psp handoff` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:41 `psp handoff` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:41 `psp page https://videoarchiv.psp.cz/` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:41 `psp page https://videoarchiv.psp.cz/podminky.php` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:41 `psp page https://videoarchiv.psp.cz/navod.php` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:47 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB
+- 2026-12-07 11:48 `psp assemble handoff PSP_RECON_HANDOFF.md` ok — 0s, budget total 761.6 MB
