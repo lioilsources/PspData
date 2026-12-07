@@ -1,5 +1,5 @@
 # PSP_RECON_HANDOFF.md — průzkum otevřených dat PSP pro L40S (UC26–UC32)
-Datum průzkumu 7. 12. 2026 · běželo na L40S VM (T-Mobile Business Cloud sandbox, Ubuntu 24.04), rešerše a kód z Macu · commit repa PspData (viz git log)
+Datum průzkumu 7. 12. 2026 · běželo na L40S VM (T-Mobile Business Cloud sandbox, Ubuntu 24.04), rešerše a kód z Macu · commit repa PspData dcc4f98
 
 Všechna čísla mají v závorce zdrojový soubor. Cesty `recon/…` jsou relativní k datovému adresáři `/cold/datasets/psp/` na VM; kopie všech `recon/*.json` je i v repu PspData (`recon/`).
 
