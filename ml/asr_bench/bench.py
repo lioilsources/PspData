@@ -14,6 +14,7 @@ import io
 import json
 import os
 import sys
+import subprocess
 import tarfile
 import time
 
@@ -30,17 +31,16 @@ MODELS = {"fw-turbo": "deepdml/faster-whisper-large-v3-turbo-ct2", "hf-turbo": "
 
 def load_audio_bytes(b, ext):
     import soundfile as sf
-    import torch
-    import torchaudio
     x, sr = sf.read(io.BytesIO(b), dtype="float32", always_2d=True)
     x = x.mean(axis=1)
-    if sr != SR:
-        x = torchaudio.functional.resample(torch.from_numpy(x), sr, SR).numpy()
+    if sr != SR:  # torchaudio is not in every venv (NeMo): resample with ffmpeg
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                              "-ar", str(SR), "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), check=True, capture_output=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).copy()
     return x
 
 
 def decode_file(path, start=None, dur=None):
-    import subprocess
     cmd = ["ffmpeg", "-v", "error", "-nostdin"]
     if start is not None:
         cmd += ["-ss", str(start)]

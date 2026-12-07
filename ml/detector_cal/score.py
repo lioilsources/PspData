@@ -16,6 +16,7 @@ import os
 import random
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -52,19 +53,26 @@ def form(src, kind, start=None, dur=None):
     if kind == "orig":
         x = to16k(src, start, dur)
     else:
-        enc = {"aac128": ["-c:a", "aac", "-b:a", "128k", "-f", "adts"],
-               "opus24": ["-c:a", "libopus", "-b:a", "24k", "-f", "ogg"],
-               "band8k": ["-ar", "8000", "-c:a", "pcm_s16le", "-f", "wav"]}[kind]
+        # AAC goes through an .m4a file as in R7c: the MP4 edit list trims the encoder priming
+        # samples, a raw ADTS stream does not (and shifts the 64 600-sample window)
+        enc, ext = {"aac128": (["-c:a", "aac", "-b:a", "128k"], ".m4a"),
+                    "opus24": (["-c:a", "libopus", "-b:a", "24k"], ".ogg"),
+                    "band8k": (["-ar", "8000", "-c:a", "pcm_s16le"], ".wav")}[kind]
         pre = []
         if start is not None:
             pre += ["-ss", str(start)]
         if dur is not None:
             pre += ["-t", str(dur)]
-        if isinstance(src, bytes):
-            b = ff(pre + ["-i", "pipe:0", "-ac", "1"] + enc + ["-"], src)
-        else:
-            b = ff(pre + ["-i", src, "-ac", "1"] + enc + ["-"])
-        x = to16k(b)
+        fd, tmp = tempfile.mkstemp(suffix=ext)
+        os.close(fd)
+        try:
+            if isinstance(src, bytes):
+                ff(pre + ["-i", "pipe:0", "-ac", "1"] + enc + ["-y", tmp], src)
+            else:
+                ff(pre + ["-i", src, "-ac", "1"] + enc + ["-y", tmp])
+            x = to16k(tmp)
+        finally:
+            os.remove(tmp)
     if len(x) >= CUT:
         return x[:CUT].astype(np.float16)
     return np.tile(x, CUT // max(len(x), 1) + 1)[:CUT].astype(np.float16)
