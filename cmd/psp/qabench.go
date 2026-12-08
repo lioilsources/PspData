@@ -82,7 +82,7 @@ func pageText(h string) string {
 
 func qaBenchExport(args []string) error {
 	fs := flag.NewFlagSet("qa bench export", flag.ContinueOnError)
-	in := fs.String("in", P("qa", "psp-qa-v1", "items.jsonl"), "QA items")
+	in := fs.String("in", P("qa", "psp-qa-v1", "statements.jsonl"), "PSP-QA statements")
 	natural := fs.String("natural", P("qa", "psp-qa-v1", "statements_natural.jsonl"), "natural wording (id, text), optional")
 	n := fs.Int("n", 100, "items per type and truth value from the test split")
 	out := fs.String("out", P("qa", "bench_items.jsonl"), "output")
@@ -122,8 +122,12 @@ func qaBenchExport(args []string) error {
 	}
 	defer db.Close()
 	srv := newServer(db, P("processed"))
+	// in-process requests, no network: the public per-address rate limit would refuse all but the first few
+	srv.limiter = newLimiter(1e9, time.Now)
 	h := srv.routes()
 	var sel []benchItem
+	codes := map[int]int{}
+	defer func() { slog.Info("qa bench evidence pages", "http_codes", codes) }()
 	for _, k := range keys {
 		g := groups[k]
 		for _, i := range rng.Perm(len(g))[:min(*n, len(g))] {
@@ -135,6 +139,7 @@ func qaBenchExport(args []string) error {
 			if u, err := url.Parse(it.Gold.URL); err == nil && u.Path != "" {
 				rec := httptest.NewRecorder()
 				h.ServeHTTP(rec, httptest.NewRequest("GET", u.RequestURI(), nil))
+				codes[rec.Code]++
 				if rec.Code == 200 {
 					b.Evidence = truncateRunes(pageText(rec.Body.String()), 2500)
 				}
