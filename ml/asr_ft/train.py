@@ -150,7 +150,8 @@ def main():
     model = WhisperForConditionalGeneration.from_pretrained(src, torch_dtype=torch.float32).to("cuda")
     model.config.apply_spec_augment, model.config.mask_time_prob = True, cfg.get("mask_time_prob", 0.05)
     model.generation_config.forced_decoder_ids = None
-    model.gradient_checkpointing_enable()
+    # non-reentrant: the reentrant variant fails with a second backward through the decoder graph
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.config.use_cache = False
     # labels start after <|startoftranscript|>: the model shifts labels right and prepends it itself
     prefix = proc.tokenizer.convert_tokens_to_ids(["<|cs|>", "<|transcribe|>", "<|notimestamps|>"])

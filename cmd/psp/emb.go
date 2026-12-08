@@ -361,7 +361,8 @@ func embBM25(args []string) error {
 	fs := flag.NewFlagSet("emb bm25", flag.ContinueOnError)
 	in := fs.String("in", P("emb", "queries.jsonl")+","+P("emb", "prints.jsonl"), "query files")
 	k := fs.Int("k", 50, "hits per query")
-	out := fs.String("out", P("emb", "bm25.jsonl"), "output")
+	out := fs.String("out", P("emb", "bm25.jsonl"), "output (appended: queries already in it are skipped)")
+	skip := fs.String("skip-splits", "train", "query splits without BM25 lists (a search takes seconds on the full corpus; train negatives come from the dense model)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -370,7 +371,22 @@ func embBM25(args []string) error {
 		return err
 	}
 	defer db.Close()
-	f, err := os.Create(*out)
+	done := map[string]bool{}
+	if b, err := os.ReadFile(*out); err == nil {
+		for _, l := range strings.Split(string(b), "\n") {
+			var r struct {
+				QID string `json:"qid"`
+			}
+			if json.Unmarshal([]byte(l), &r) == nil && r.QID != "" {
+				done[r.QID] = true
+			}
+		}
+	}
+	skipSplit := map[string]bool{}
+	for _, x := range splitList(*skip) {
+		skipSplit[x] = true
+	}
+	f, err := os.OpenFile(*out, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 	if err != nil {
 		return err
 	}
@@ -386,8 +402,9 @@ func embBM25(args []string) error {
 			var q struct {
 				QID   string `json:"qid"`
 				Query string `json:"query"`
+				Split string `json:"split"`
 			}
-			if json.Unmarshal([]byte(l), &q) != nil || q.QID == "" {
+			if json.Unmarshal([]byte(l), &q) != nil || q.QID == "" || done[q.QID] || skipSplit[q.Split] {
 				continue
 			}
 			hits, _, err := retrieval.Search(db, retrieval.Query{Text: q.Query, Limit: *k})
@@ -400,7 +417,7 @@ func embBM25(args []string) error {
 			}
 			enc.Encode(map[string]any{"qid": q.QID, "hits": ids})
 			n++
-			if n%5000 == 0 {
+			if n%500 == 0 {
 				slog.Info("emb bm25", "queries", n)
 			}
 		}

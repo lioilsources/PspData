@@ -14,6 +14,7 @@ import glob
 import json
 import os
 import random
+import signal
 import subprocess
 import sys
 import tempfile
@@ -132,6 +133,9 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
+    # filler job: on SIGTERM leave at once; whole (set, form) blocks are already in scores.jsonl
+    # and the next start skips them, so only the block in progress is redone
+    signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
     import onnxruntime as ort
     try:
         ort.preload_dlls()
