@@ -20,6 +20,11 @@ DATA = os.environ.get("PSP_DATA", "/cold/datasets/psp")
 R7C = {"W2V2-AASIST": {"orig": 73.2, "aac128": 73.5}, "XLSR-SLS": {"orig": 14.3, "aac128": 19.7}}
 
 
+# SpeechAntiSpoofingBenchmarks parquet labels: 0 = bona fide, 1 = spoof (ASVspoof 2019 LA eval has
+# ~10 % bona fide: 479 of 4921 here, all with p_bona ≈ 1)
+BONA = ("bonafide", "bona-fide", "real", "0")
+SPOOF = ("spoof", "fake", "1")
+
 def logit(p):
     p = np.clip(np.asarray(p, dtype=np.float64), 1e-7, 1 - 1e-7)
     return np.log(p / (1 - p))
@@ -85,8 +90,8 @@ def main():
                 tp = {}
                 for sp in ("asvspoof2019_la", "inthewild"):
                     rs = g.get((sp, d, f), [])
-                    sc = np.array([r["p_bona"] for r in rs if r["label"] in ("spoof", "0", "fake")])
-                    gen = np.array([r["p_bona"] for r in rs if r["label"] in ("bonafide", "1", "bona-fide", "real")])
+                    sc = np.array([r["p_bona"] for r in rs if r["label"] in SPOOF])
+                    gen = np.array([r["p_bona"] for r in rs if r["label"] in BONA])
                     if len(sc):
                         tp[sp] = {"tpr_pct": round(100 * float(np.mean(sc < t)), 2), "n_spoof": int(len(sc)),
                                   "own_bonafide_fpr_pct": round(100 * float(np.mean(gen < t)), 2) if len(gen) else None}
@@ -98,7 +103,7 @@ def main():
             if dd != d or s == "r7c":
                 continue
             for r in rs:
-                y = 1 if (s == "bona" or r["label"] in ("bonafide", "1", "bona-fide", "real")) else 0
+                y = 1 if (s == "bona" or r["label"] in BONA) else 0
                 key = day.get(r["id"], "") if s == "bona" else s + r["id"]
                 (fit_x if half(key) else ev_x).append(r["p_bona"])
                 (fit_y if half(key) else ev_y).append(y)
