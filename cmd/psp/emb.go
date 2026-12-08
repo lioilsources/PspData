@@ -362,6 +362,7 @@ func embBM25(args []string) error {
 	in := fs.String("in", P("emb", "queries.jsonl")+","+P("emb", "prints.jsonl"), "query files")
 	k := fs.Int("k", 50, "hits per query")
 	out := fs.String("out", P("emb", "bm25.jsonl"), "output (appended: queries already in it are skipped)")
+	shard := fs.String("shard", "", "k/n: only queries whose index modulo n is k (run n processes, then concatenate)")
 	skip := fs.String("skip-splits", "train", "query splits without BM25 lists (a search takes seconds on the full corpus; train negatives come from the dense model)")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -382,6 +383,13 @@ func embBM25(args []string) error {
 			}
 		}
 	}
+	sk, sn := 0, 1
+	if *shard != "" {
+		if _, err := fmt.Sscanf(*shard, "%d/%d", &sk, &sn); err != nil || sn < 1 || sk < 0 || sk >= sn {
+			return fmt.Errorf("--shard %q: want k/n", *shard)
+		}
+	}
+	idx := -1
 	skipSplit := map[string]bool{}
 	for _, x := range splitList(*skip) {
 		skipSplit[x] = true
@@ -404,7 +412,11 @@ func embBM25(args []string) error {
 				Query string `json:"query"`
 				Split string `json:"split"`
 			}
-			if json.Unmarshal([]byte(l), &q) != nil || q.QID == "" || done[q.QID] || skipSplit[q.Split] {
+			if json.Unmarshal([]byte(l), &q) != nil || q.QID == "" || skipSplit[q.Split] {
+				continue
+			}
+			idx++
+			if idx%sn != sk || done[q.QID] {
 				continue
 			}
 			hits, _, err := retrieval.Search(db, retrieval.Query{Text: q.Query, Limit: *k})
