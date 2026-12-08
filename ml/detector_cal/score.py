@@ -74,6 +74,8 @@ def form(src, kind, start=None, dur=None):
             x = to16k(tmp)
         finally:
             os.remove(tmp)
+    if len(x) < SR:  # under 1 s (empty decode, segment past the end of the file): not scored
+        return None
     if len(x) >= CUT:
         return x[:CUT].astype(np.float16)
     return np.tile(x, CUT // max(len(x), 1) + 1)[:CUT].astype(np.float16)
