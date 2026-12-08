@@ -224,7 +224,8 @@ def cmd_train(a):
 
     def enc(strs):
         feats = m.tokenize(strs)
-        feats = {k: v.to("cuda") for k, v in feats.items()}
+        # sentence-transformers 5 also returns non-tensor entries (e.g. the prompt text)
+        feats = {k: (v.to("cuda") if hasattr(v, "to") else v) for k, v in feats.items()}
         with torch.autocast("cuda", dtype=torch.bfloat16):
             return m(feats)["sentence_embedding"].float()
 
