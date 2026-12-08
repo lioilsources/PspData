@@ -180,6 +180,17 @@ def env_of(name):
     return _ENV_CACHE[name]
 
 
+TEMPOS = (1.0, 0.97, 0.98, 0.99, 1.01, 1.02, 1.03)
+
+
+def stretch(e, f):
+    """Envelope of a clip played at tempo f, mapped back to archive time (length × f)."""
+    if f == 1.0:
+        return e
+    n = max(2, int(round(len(e) * f)))
+    return np.interp(np.linspace(0, len(e) - 1, n), np.arange(len(e)), e)
+
+
 def best_in(windows, e):
     best = (-1.0, None, None)
     for w in windows:
@@ -253,21 +264,44 @@ def cmd_audio(a):
                "window": None, "offset_s": None, "consistent": None, "reasons": reasons}
         cands = tx.get("windows") or []
         path = "text"
+        tempo = 1.0
         if tx.get("match") in ("exact", "found", "partial") and cands:
-            score, w, off = best_in(cands, e)
+            # a re-encoded clip may be sped up or slowed down a little: try tempo factors
+            score, w, off, tempo = -1.0, None, None, 1.0
+            for f in TEMPOS:
+                s1, w1, o1 = best_in(cands, stretch(e, f))
+                if s1 > score:
+                    score, w, off, tempo = s1, w1, o1, f
+                if f == 1.0 and s1 >= NCC_MATCH:
+                    break
         elif torch_env is not None:
             path = "blind"
             score, w, off = blind(e, None, torch_env)
         else:
             score, w, off = -1.0, None, None
-        res["audio_ncc"], res["path"] = round(score, 4), path
-        if score >= NCC_MATCH:
+        res["audio_ncc"], res["path"], res["tempo"] = round(score, 4), path, tempo
+        et = stretch(e, tempo)
+        seg = 500  # 5 s sub-segments
+        if score < NCC_MATCH and path == "text" and len(et) >= 2 * seg:
+            # no single place matches the whole clip: match its 5 s pieces; two or more pieces at
+            # different places of the archive are a splice
+            sub = [(k,) + best_in(cands, et[k:k + seg]) for k in range(0, len(et) - seg + 1, seg)]
+            good = [(k, w2, o2 - k * HOP / SR) for k, s2, w2, o2 in sub if s2 >= NCC_MATCH]
+            if len(good) >= 2:
+                k0, w, off = good[0]
+                res["sub_matches"] = [{"from_s": round(k * HOP / SR, 1), "window": w2, "offset_s": round(o2, 2)} for k, w2, o2 in good]
+                consistent = all(w2 == w and abs(o2 - off) <= 2.0 for _, w2, o2 in good)
+                res.update(found=True, window=w, offset_s=round(off, 2), part=tx.get("id_steno"), consistent=consistent,
+                           audio_ncc=round(max(s2 for _, s2, _, _ in sub), 4))
+                if not consistent:
+                    reasons.append("úseky klipu odpovídají různým místům archivu (sestřih)")
+        if res["found"]:
+            pass
+        elif score >= NCC_MATCH:
             res.update(found=True, window=w, offset_s=round(off, 2), part=tx.get("id_steno"))
-            # 5 s sub-segments: same window and consistent offsets → consistent; otherwise a splice
             sub = []
-            seg = 500
-            for k in range(0, len(e) - seg + 1, seg):
-                s2, w2, o2 = best_in(cands or [w], e[k:k + seg]) if path == "text" else best_in([w], e[k:k + seg])
+            for k in range(0, len(et) - seg + 1, seg):
+                s2, w2, o2 = best_in(cands or [w], et[k:k + seg]) if path == "text" else best_in([w], et[k:k + seg])
                 sub.append((s2, w2, (o2 - k * HOP / SR) if o2 is not None else None))
             good = [(w2, o2) for s2, w2, o2 in sub if s2 >= NCC_MATCH]
             consistent = all(w2 == w and abs(o2 - off) <= 2.0 for w2, o2 in good) and len(good) >= max(1, len(sub) - 1)
