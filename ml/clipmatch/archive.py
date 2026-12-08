@@ -203,11 +203,16 @@ def blind(e, all_names, torch_env):
         n = L.shape[1]
         nfft = 1 << int(np.ceil(np.log2(n + m)))
         corr = torch.fft.irfft(torch.fft.rfft(L, nfft) * torch.conj(torch.fft.rfft(s, nfft)), nfft)[:, : n - m + 1]
-        c1 = torch.nn.functional.pad(torch.cumsum(L, 1), (1, 0))
-        c2 = torch.nn.functional.pad(torch.cumsum(L * L, 1), (1, 0))
+        # local mean/variance in float64 on row-centred data: float32 cumulative sums over 84 000
+        # frames cancel catastrophically, and padded or silent stretches have no variance at all;
+        # both gave "NCC" far above 1 (blind search found every foreign clip)
+        Lc = (L - L.mean(1, keepdim=True)).double()
+        c1 = torch.nn.functional.pad(torch.cumsum(Lc, 1), (1, 0))
+        c2 = torch.nn.functional.pad(torch.cumsum(Lc * Lc, 1), (1, 0))
         mu = (c1[:, m:] - c1[:, :-m]) / m
-        var = torch.clamp((c2[:, m:] - c2[:, :-m]) / m - mu * mu, min=1e-9)
-        c = corr / (m * torch.sqrt(var))
+        var = (c2[:, m:] - c2[:, :-m]) / m - mu * mu
+        c = (corr.double() / (m * torch.sqrt(torch.clamp(var, min=1e-9)))).float()
+        c = torch.where(var.float() > 1e-2, c, torch.full_like(c, -1.0)).clamp(max=1.0)
         v, idx = c.max(1)
         k = int(torch.argmax(v))
         if float(v[k]) > best[0]:
