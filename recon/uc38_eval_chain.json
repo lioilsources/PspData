@@ -1,0 +1,400 @@
+{
+  "accuracy": 0.24,
+  "by_type": {
+    "T1": {
+      "N": 793,
+      "OK": 0,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 793,
+      "InvalidEvidence": 0
+    },
+    "T2": {
+      "N": 798,
+      "OK": 0,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 798,
+      "InvalidEvidence": 0
+    },
+    "T3": {
+      "N": 816,
+      "OK": 618,
+      "FalseRefuted": 4,
+      "Flipped": 0,
+      "Unverifiable": 194,
+      "InvalidEvidence": 0
+    },
+    "T4": {
+      "N": 781,
+      "OK": 763,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 18,
+      "InvalidEvidence": 0
+    },
+    "T5": {
+      "N": 768,
+      "OK": 151,
+      "FalseRefuted": 91,
+      "Flipped": 1,
+      "Unverifiable": 525,
+      "InvalidEvidence": 0
+    },
+    "T6": {
+      "N": 772,
+      "OK": 1,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 771,
+      "InvalidEvidence": 0
+    },
+    "T7": {
+      "N": 803,
+      "OK": 0,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 803,
+      "InvalidEvidence": 0
+    },
+    "T8": {
+      "N": 384,
+      "OK": 0,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 384,
+      "InvalidEvidence": 0
+    },
+    "T9": {
+      "N": 523,
+      "OK": 0,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 523,
+      "InvalidEvidence": 0
+    }
+  },
+  "failures": [
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000001",
+      "reason": "unknown_speaker",
+      "text": "Poslankyně Klára Kocmanová hlasovala 16. 2. 2022 v hlasování č. 16 na 9. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000002",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Josef Cogan hlasoval 16. 2. 2022 v hlasování č. 16 na 9. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000003",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Petr Sadovský hlasoval 9. 4. 2024 v hlasování č. 11 na 98. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000004",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jan Bureš hlasoval 13. 10. 2023 v hlasování č. 24 na 77. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000005",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jiří Carbol hlasoval 16. 2. 2022 v hlasování č. 16 na 9. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000006",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jan Síla se 16. 2. 2022 v hlasování č. 15 na 9. schůzi zdržel hlasování."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000008",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Ivo Vondrák hlasoval 13. 10. 2023 v hlasování č. 23 na 77. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000009",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Martin Šmída hlasoval 10. 2. 2026 v hlasování č. 17 na 7. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000010",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Josef Nerušil hlasoval 13. 10. 2026 v hlasování č. 49 na 34. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000014",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Robert Králíček hlasoval 13. 10. 2026 v hlasování č. 50 na 34. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000015",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Petr Sokol hlasoval 3. 6. 2026 v hlasování č. 167 na 20. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000016",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jakub Krainer se 10. 2. 2026 v hlasování č. 17 na 7. schůzi zdržel hlasování."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000017",
+      "reason": "unknown_speaker",
+      "text": "Poslanec David Pražák hlasoval 3. 11. 2026 v hlasování č. 336 na 34. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000018",
+      "reason": "unknown_speaker",
+      "text": "Poslankyně Klára Kocmanová hlasovala 26. 8. 2022 v hlasování č. 28 na 33. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000019",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Josef Cogan hlasoval 26. 8. 2022 v hlasování č. 28 na 33. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000020",
+      "reason": "ambiguous_reference",
+      "text": "Poslankyně Alena Schillerová se 16. 2. 2022 v hlasování č. 15 na 9. schůzi zdržela hlasování."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000021",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Rudolf Salvetr hlasoval 17. 5. 2023 v hlasování č. 78 na 65. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000023",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jan Síla hlasoval 26. 8. 2022 v hlasování č. 27 na 33. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000025",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Ivo Vondrák hlasoval 9. 4. 2024 v hlasování č. 11 na 98. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000026",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Martin Šmída se 13. 10. 2026 v hlasování č. 49 na 34. schůzi zdržel hlasování."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000027",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Tomio Okamura hlasoval 10. 2. 2026 v hlasování č. 18 na 7. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000028",
+      "reason": "unknown_speaker",
+      "text": "Poslankyně Zdeňka Blišťanová se 13. 10. 2026 v hlasování č. 49 na 34. schůzi zdržela hlasování."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000029",
+      "reason": "unknown_speaker",
+      "text": "Poslankyně Marie Kršková hlasovala 13. 10. 2026 v hlasování č. 50 na 34. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000030",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Libor Forman hlasoval 13. 10. 2026 v hlasování č. 49 na 34. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000031",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Kamal Farhan hlasoval 10. 2. 2026 v hlasování č. 18 na 7. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000032",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Petr Sokol hlasoval 13. 10. 2026 v hlasování č. 50 na 34. schůzi proti."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000033",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jakub Krainer hlasoval 3. 6. 2026 v hlasování č. 166 na 20. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000035",
+      "reason": "unknown_speaker",
+      "text": "Poslankyně Klára Kocmanová hlasovala 17. 5. 2023 v hlasování č. 79 na 65. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000036",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Josef Cogan hlasoval 9. 2. 2023 v hlasování č. 73 na 52. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000037",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Drahoslav Ryba hlasoval 27. 5. 2025 v hlasování č. 17 na 139. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000038",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jan Bureš hlasoval 9. 4. 2024 v hlasování č. 12 na 98. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000039",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jiří Carbol hlasoval 17. 5. 2023 v hlasování č. 79 na 65. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000040",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jan Síla hlasoval 17. 5. 2023 v hlasování č. 78 na 65. schůzi proti."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000041",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jiří Slavík hlasoval 13. 10. 2023 v hlasování č. 23 na 77. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000042",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Ivo Vondrák se 13. 10. 2023 v hlasování č. 24 na 77. schůzi zdržel hlasování."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000043",
+      "reason": "unknown_speaker",
+      "text": "Poslankyně Lenka Martínková Španihelová hlasovala 13. 10. 2026 v hlasování č. 50 na 34. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000044",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Tomio Okamura hlasoval 3. 6. 2026 v hlasování č. 167 na 20. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000045",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Jan Jakob hlasoval 10. 2. 2026 v hlasování č. 18 na 7. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000047",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Vojtěch Krňanský hlasoval 13. 10. 2026 v hlasování č. 50 na 34. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000048",
+      "reason": "unknown_speaker",
+      "text": "Poslanec Kamal Farhan hlasoval 3. 6. 2026 v hlasování č. 167 na 20. schůzi pro."
+    }
+  ],
+  "gates": {
+    "accuracy_ge_0.99": false,
+    "chain_accuracy_ge_0.90": false,
+    "chain_false_refuted_le_0.5pct": false,
+    "false_refuted_0": false,
+    "invalid_evidence_0": true
+  },
+  "llm": true,
+  "seconds": 15.58,
+  "split": "test",
+  "total": {
+    "N": 6438,
+    "OK": 1533,
+    "FalseRefuted": 95,
+    "Flipped": 1,
+    "Unverifiable": 4809,
+    "InvalidEvidence": 0
+  },
+  "unverifiable_reasons": {
+    "T1:ambiguous_reference": 2,
+    "T1:unknown_speaker": 790,
+    "T1:unsupported_predicate": 1,
+    "T2:ambiguous_reference": 798,
+    "T3:ambiguous_person": 118,
+    "T3:ambiguous_reference": 26,
+    "T3:no_record": 50,
+    "T4:ambiguous_club": 4,
+    "T4:ambiguous_person": 14,
+    "T5:unsupported_value": 525,
+    "T6:ambiguous_reference": 768,
+    "T6:not_published": 1,
+    "T6:unsupported_value": 2,
+    "T7:ambiguous_club": 52,
+    "T7:ambiguous_person": 2,
+    "T7:ambiguous_reference": 4,
+    "T7:unsupported_predicate": 745,
+    "T8:ambiguous_person": 15,
+    "T8:ambiguous_reference": 315,
+    "T8:unknown_speaker": 54,
+    "T9:unsupported_predicate": 523
+  }
+}

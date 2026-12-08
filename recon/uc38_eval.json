@@ -1,0 +1,95 @@
+{
+  "accuracy": 1,
+  "by_type": {
+    "T1": {
+      "N": 793,
+      "OK": 793,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T2": {
+      "N": 798,
+      "OK": 798,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T3": {
+      "N": 816,
+      "OK": 816,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T4": {
+      "N": 781,
+      "OK": 781,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T5": {
+      "N": 793,
+      "OK": 793,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T6": {
+      "N": 795,
+      "OK": 795,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T7": {
+      "N": 803,
+      "OK": 803,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T8": {
+      "N": 388,
+      "OK": 388,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T9": {
+      "N": 523,
+      "OK": 523,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    }
+  },
+  "failures": null,
+  "gates": {
+    "accuracy_ge_0.99": true,
+    "false_refuted_0": true,
+    "invalid_evidence_0": true
+  },
+  "llm": false,
+  "seconds": 12.75,
+  "split": "test",
+  "total": {
+    "N": 6490,
+    "OK": 6490,
+    "FalseRefuted": 0,
+    "Flipped": 0,
+    "Unverifiable": 0,
+    "InvalidEvidence": 0
+  },
+  "unverifiable_reasons": {}
+}

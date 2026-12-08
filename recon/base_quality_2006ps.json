@@ -1,0 +1,120 @@
+{
+  "gates": [
+    {
+      "name": "parts_without_speech (parse errors)",
+      "value": 0,
+      "target": "0",
+      "pass": true
+    },
+    {
+      "name": "parts_empty_published",
+      "value": 0,
+      "target": "measure"
+    },
+    {
+      "name": "parts_parsed",
+      "value": 7545,
+      "target": "= steno index (7546)",
+      "pass": false
+    },
+    {
+      "name": "parts_vs_recon",
+      "value": 7545,
+      "target": "7546 ± 1 %",
+      "pass": true
+    },
+    {
+      "name": "chars_million",
+      "value": 47.36,
+      "target": "measure"
+    },
+    {
+      "name": "speeches",
+      "value": 55282,
+      "target": "measure"
+    },
+    {
+      "name": "speeches_without_id_osoba_pct (all parts)",
+      "value": 12.21,
+      "target": "measure"
+    },
+    {
+      "name": "speeches_without_id_osoba_pct",
+      "value": 1.05,
+      "target": "≤ 1 (parts with rec)",
+      "pass": false
+    },
+    {
+      "name": "continuations_linked_pct",
+      "value": 88.69,
+      "target": "measure"
+    },
+    {
+      "name": "href_header_with_first_name_only (surname changed)",
+      "value": 0,
+      "target": "measure"
+    },
+    {
+      "name": "label_contains_surname_pct",
+      "value": 100,
+      "target": "≥ 95",
+      "pass": true
+    },
+    {
+      "name": "speeches_with_id_bod_pct",
+      "value": 98.95,
+      "target": "≥ 0",
+      "pass": true
+    },
+    {
+      "name": "parts_waiting_for_rec",
+      "value": 1331,
+      "target": "measure"
+    },
+    {
+      "name": "speeches_with_id_tisk_pct",
+      "value": 63,
+      "target": "measure"
+    },
+    {
+      "name": "mp_speeches_with_club_pct",
+      "value": 88.2,
+      "target": "measure"
+    },
+    {
+      "name": "u2060_in_text",
+      "value": 0,
+      "target": "0",
+      "pass": true
+    },
+    {
+      "name": "parts_with_audio_window_pct",
+      "value": 0,
+      "target": "measure"
+    }
+  ],
+  "rec_druh_fill_o9": [
+    {
+      "druh": "null",
+      "n": 44299
+    }
+  ],
+  "roles": [
+    {
+      "n": 27113,
+      "role": "chair"
+    },
+    {
+      "n": 22047,
+      "role": "mp"
+    },
+    {
+      "n": 5383,
+      "role": "government"
+    },
+    {
+      "n": 739,
+      "role": "other"
+    }
+  ]
+}
