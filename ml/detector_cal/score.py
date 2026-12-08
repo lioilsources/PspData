@@ -135,9 +135,10 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
-    # filler job: on SIGTERM leave at once; whole (set, form) blocks are already in scores.jsonl
-    # and the next start skips them, so only the block in progress is redone
-    signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
+    # filler job: on SIGTERM finish the (set, form) block in progress (about a minute), then exit 0;
+    # the next start skips blocks already in scores.jsonl
+    stop = {"flag": False}
+    signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))
     import onnxruntime as ort
     try:
         ort.preload_dlls()
@@ -175,6 +176,10 @@ def main():
                 continue
             items, forms = fn()
             for kind in forms:
+                if stop["flag"]:
+                    print("SIGTERM: stopping between blocks", flush=True)
+                    out.flush()
+                    os._exit(0)
                 if (items[0]["set"] if items else g, kind) in done:
                     continue
                 xs = list(ex.map(_job, [(it["src"], kind, it.get("start"), it.get("dur")) for it in items], chunksize=16))
