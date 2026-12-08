@@ -145,6 +145,12 @@ def cmd_build(a):
     print("clips", len(truth), "splices", k)
 
 
+def decode16k(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
 def cmd_asr(a):
     from faster_whisper import WhisperModel
     import torch
@@ -156,7 +162,9 @@ def cmd_asr(a):
     with open(out, "w") as f:
         for t in truth:
             t0 = time.time()
-            segs, _ = m.transcribe(os.path.join(C, t["file"]), language="cs", beam_size=1, vad_filter=True)
+            # decode with ffmpeg: faster-whisper's PyAV call does not match the installed av
+            audio = decode16k(os.path.join(C, t["file"]))
+            segs, _ = m.transcribe(audio, language="cs", beam_size=1, vad_filter=True)
             f.write(json.dumps({"id": t["id"], "text": " ".join(s.text.strip() for s in segs), "asr_s": round(time.time() - t0, 3)},
                                ensure_ascii=False) + "\n")
     print("asr", len(truth), "→", out)

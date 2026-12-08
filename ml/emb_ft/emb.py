@@ -167,7 +167,10 @@ def cmd_negatives(a):
     m = load_model(meta["model"])
     pv = torch.from_numpy(v).to("cuda", torch.float16)
     qs = [q for q in jl(os.path.join(E, "queries.jsonl")) if q["split"] in ("train", "dev")]
-    bm25 = {r["qid"]: r["hits"] for r in jl(os.path.join(E, "bm25.jsonl"))}
+    # BM25 lists exist only for the evaluation splits (psp emb bm25 --skip-splits train): train
+    # negatives come from the dense model alone
+    bp = os.path.join(E, "bm25.jsonl")
+    bm25 = {r["qid"]: r["hits"] for r in jl(bp)} if os.path.exists(bp) else {}
     qv = m.encode([q["query"] for q in qs], batch_size=128, convert_to_numpy=True, **qprompt(m))
     qv = qv / np.linalg.norm(qv, axis=1, keepdims=True)
     dense = topk_dense(qv, pv, 30)
