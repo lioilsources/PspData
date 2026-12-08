@@ -210,7 +210,7 @@ def cmd_train(a):
     state = json.load(open(state_p)) if (a.resume and os.path.exists(state_p)) else {"step": 0, "best": None, "evals": []}
     src = os.path.join(out, "last") if (a.resume and os.path.exists(os.path.join(out, "last"))) else cfg["base"]
     m = load_model(src, train=True)
-    m[0].auto_model.gradient_checkpointing_enable()  # 64 queries + 384 documents × 512 tokens per step
+    m[0].auto_model.gradient_checkpointing_enable()  # batch queries + 7 × batch documents × 512 tokens per step
     m.train()
     opt = torch.optim.AdamW(m.parameters(), lr=cfg["lr"])
     if a.resume and os.path.exists(os.path.join(out, "opt.pt")):
