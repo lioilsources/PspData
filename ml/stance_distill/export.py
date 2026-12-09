@@ -39,7 +39,7 @@ def main():
     dummy = encode(tok, [rows[0]["input"]], max_len, head_tail)
     torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), onnx_p, input_names=["input_ids", "attention_mask"],
                       output_names=["logits"], dynamic_axes={"input_ids": {0: "b", 1: "t"}, "attention_mask": {0: "b", 1: "t"}, "logits": {0: "b"}},
-                      opset_version=17)
+                      opset_version=17, dynamo=False)  # TorchScript exporter: no onnxscript dependency
     quantize_dynamic(onnx_p, q_p, weight_type=QuantType.QInt8)
     so = ort.SessionOptions()
     so.intra_op_num_threads = a.threads
