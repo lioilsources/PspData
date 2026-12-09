@@ -35,6 +35,12 @@ def on_term(*_):
     STOP["flag"] = True
 
 
+def worker_ignores_term(_):
+    # qctl signals the whole process group; a DataLoader worker killed by SIGTERM makes the main
+    # process raise before it can checkpoint, so workers leave SIGTERM to the main process
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+
+
 def read_audio(item):
     import soundfile as sf
     import torchaudio
@@ -190,18 +196,18 @@ def main():
     loader_items = [train[i] for i in idx[state["pos"]:]]
     ds = Data(loader_items, proc, prefix)
     dl = torch.utils.data.DataLoader(ds, batch_size=bs, collate_fn=collate, num_workers=cfg.get("workers", 4),
-                                     prefetch_factor=4, persistent_workers=False)
+                                     prefetch_factor=4, persistent_workers=False, worker_init_fn=worker_ignores_term)
     it = iter(dl)
     model.train()
     torch.cuda.reset_peak_memory_stats()
     t_run = time.time()
     losses = []
     max_gpu_s = cfg.get("max_gpu_hours", 36) * 3600
-    while state["step"] < total:
-        t_step = time.time()
-        opt.zero_grad(set_to_none=True)
+    def micro_steps(n):
+        """Forward/backward over n micro-batches; None when the last epoch ran out."""
+        nonlocal it, dl, total
         lsum = 0.0
-        for _ in range(accum):
+        for _ in range(n):
             try:
                 feats, lab = next(it)
             except StopIteration:
@@ -209,17 +215,37 @@ def main():
                 state["pos"] = 0
                 if state["epoch"] >= cfg.get("max_epochs", 3):
                     total = state["step"]
-                    break
+                    return None
                 idx = order(state["epoch"])
                 dl = torch.utils.data.DataLoader(Data([train[i] for i in idx], proc, prefix), batch_size=bs, collate_fn=collate,
-                                                 num_workers=cfg.get("workers", 4), prefetch_factor=4)
+                                                 num_workers=cfg.get("workers", 4), prefetch_factor=4,
+                                                 worker_init_fn=worker_ignores_term)
                 it = iter(dl)
                 feats, lab = next(it)
             state["pos"] += len(lab)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                loss = model(input_features=feats.to("cuda"), labels=lab.to("cuda")).loss / accum
+                loss = model(input_features=feats.to("cuda"), labels=lab.to("cuda")).loss / n
             loss.backward()
             lsum += loss.item()
+        return lsum
+
+    while state["step"] < total:
+        t_step = time.time()
+        opt.zero_grad(set_to_none=True)
+        lsum = 0.0
+        pos0, epoch0 = state["pos"], state["epoch"]
+        try:
+            lsum = micro_steps(accum)
+        except RuntimeError as e:
+            if not (STOP["flag"] or "killed by signal" in str(e)):
+                raise
+            # interrupted inside a step: keep the last finished step and its data position
+            state["pos"], state["epoch"] = pos0, epoch0
+            save(out, state["step"], model, opt, sched, state)
+            print(f"SIGTERM inside a step: saved step {state['step']}, exiting", flush=True)
+            return 0
+        if lsum is None:
+            break
         if state["step"] >= total:
             break
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
