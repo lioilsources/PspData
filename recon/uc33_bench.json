@@ -25,6 +25,14 @@
       },
       "rtf": 0.0078,
       "vram_peak_gb": 2.58
+    },
+    "L": {
+      "segments": 12,
+      "wer": 20.1,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0045,
+      "vram_peak_gb": 2.23
     }
   },
   "fw-turbo": {
@@ -52,6 +60,14 @@
         "double_words_pct": 0.3
       },
       "rtf": 0.0193,
+      "vram_peak_gb": 0.0
+    },
+    "L": {
+      "segments": 12,
+      "wer": 13.6,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0155,
       "vram_peak_gb": 0.0
     }
   },
@@ -81,6 +97,14 @@
       },
       "rtf": 0.0032,
       "vram_peak_gb": 8.91
+    },
+    "L": {
+      "segments": 12,
+      "wer": 16.77,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0012,
+      "vram_peak_gb": 5.42
     }
   },
   "hf-v3": {
@@ -109,6 +133,14 @@
       },
       "rtf": 0.0194,
       "vram_peak_gb": 9.32
+    },
+    "L": {
+      "segments": 12,
+      "wer": 19.56,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0144,
+      "vram_peak_gb": 7.76
     }
   },
   "nemo-canary": {
@@ -137,6 +169,14 @@
       },
       "rtf": 0.0122,
       "vram_peak_gb": 12.42
+    },
+    "L": {
+      "segments": 12,
+      "wer": 14.73,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.007,
+      "vram_peak_gb": 9.59
     }
   }
 }

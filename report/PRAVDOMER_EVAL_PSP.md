@@ -6,14 +6,16 @@ Podklad pro repo Pravdoměru; do něj ho přenese jeho session. Čísla jsou z `
 
 Česká parlamentní řeč, test P je ParCzech4Speech 1.0 (5 123 segmentů, 10,2 h). Test F je FLEURS cs (723 segmentů). WER je po normalizaci (malá písmena, bez interpunkce); RTF je čas přepisu na sekundu zvuku na jedné L40S.
 
-| Model | WER P | WER F | WER P, výroky ≤ 3 s | RTF P | VRAM | Licence |
-|---|---|---|---|---|---|---|
-| NVIDIA Canary-1b-v2 (NeMo) | **4,67 %** | **8,71 %** | 6,1 % | 0,012 | 12,4 GB | CC BY 4.0 |
-| Whisper large-v3 (transformers) | 5,97 % | 10,40 % | 7,3 % | 0,019 | 9,3 GB | MIT |
-| faster-whisper large-v3-turbo (CTranslate2) | 6,25 % | 11,63 % | 8,5 % | 0,019 | — | MIT |
-| Whisper large-v3-turbo (transformers) | 6,30 % | 11,71 % | 8,3 % | 0,008 | 2,6 GB | MIT |
-| NVIDIA Parakeet-tdt-0.6b-v3 (NeMo) | 6,62 % | 12,30 % | 10,0 % | **0,003** | 8,9 GB | CC BY 4.0 |
-| Whisper turbo doladěný na PSP (T1) | *běží* | *běží* | — | — | — | CC BY 4.0 (data) |
+| Model | WER P | WER F | WER L (dlouhé záznamy) | WER P, výroky ≤ 3 s | RTF P | VRAM | Licence |
+|---|---|---|---|---|---|---|---|
+| NVIDIA Canary-1b-v2 (NeMo, kousky 30 s) | **4,67 %** | **8,71 %** | 14,7 % | 6,1 % | 0,012 | 12,4 GB | CC BY 4.0 |
+| Whisper large-v3 (transformers) | 5,97 % | 10,40 % | 19,6 % | 7,3 % | 0,019 | 9,3 GB | MIT |
+| faster-whisper large-v3-turbo (CTranslate2, VAD) | 6,25 % | 11,63 % | **13,6 %** | 8,5 % | 0,019 | — | MIT |
+| Whisper large-v3-turbo (transformers) | 6,30 % | 11,71 % | 20,1 % | 8,3 % | 0,008 | 2,6 GB | MIT |
+| NVIDIA Parakeet-tdt-0.6b-v3 (NeMo) | 6,62 % | 12,30 % | 16,8 % | 10,0 % | **0,003** | 8,9 GB | CC BY 4.0 |
+| Whisper turbo doladěný na PSP (T1) | *běží* | *běží* | *běží* | — | — | — | CC BY 4.0 (data) |
+
+Sada L: 12 jednacích dnů 2021ps, ~20 h souvislého zvuku, srovnání proti stenozáznamu. Stenozáznam je redigovaný, takže L ukazuje i redakci, ne jen chyby modelu. Na dlouhém záznamu vyhrává faster-whisper s VAD. Pipeline v transformers (kousky 30 s bez časových značek) ztrácí 6 bodů.
 
 - **Doporučení dnes:**
   - Canary-1b-v2 je nejpřesnější. Potřebuje ale NeMo, které služba `asr` na SPARKu nemá (formát služby je otevřená otázka U7).
