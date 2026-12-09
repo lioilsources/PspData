@@ -68,9 +68,17 @@ Archiv: plénum 2013-11-25 až 2023-07-26 (27 tisíc oken AudioPSP). Testovalo s
 
 ## S6 — Klasifikátor postoje jako vzor destilace
 
-*Doplní se po destilaci (UC36, žáci mmBERT-base a XLM-R large, ONNX int8 na 2 jádrech).*
-
-Postup se dá přenést na „teplotu“:
-1. Velký model (Qwen3-30B-A3B) označí 20 let projevů. Extrakce výroků a postoje k bodu dává ~13 tis. projevů za hodinu.
-2. Shoda s hlasováním slouží jako slabá kontrola: postoj v rozpravě odpovídá závěrečnému hlasování řečníka v 75–85 % (podle období).
-3. Malý kodér se doučí na označených datech a běží na CPU.
+Postup se dá přenést na „teplotu“ i jiné štítky nad projevy:
+1. **Učitel:** Qwen3-30B-A3B označil 224 tis. projevů 2006–2026 za 16,8 h GPU a 5,4 kWh (~4 Kč na 1 000 projevů).
+2. **Slabá kontrola:** postoj v rozpravě sedí se závěrečným hlasováním řečníka v 75–85 % podle období.
+3. **Rozhodčí:** větší model (Qwen3-32B) na 300 projevech za období ukáže, kde je hranice štítků neostrá. Učitel a rozhodčí se shodnou jen ve 45–53 % všech šesti tříd, ale u pro/proti v 64–78 %; opačná polarita je výjimečná.
+4. **Žák:** XLM-R large doučený na 78,5 tis. projevech za 1,3 h dává:
+   - macro-F1 63,0 a přesnost 69 % proti učiteli;
+   - ECE 0,087;
+   - 202 projevů/s na GPU;
+   - v ONNX int8 2,2 projevu/s na dvou jádrech a 1,9 GB RAM, za cenu 2,3 bodu přesnosti.
+5. **Pasti:**
+   - mmBERT (ModernBERT) dynamickou kvantizaci int8 nesnese: přesnost spadne z 68 % na 56 %.
+   - Torch 2.9 exportuje do ONNX přes `onnxscript`; bez něj je nutné `dynamo=False`.
+   - Model nad 2 GB se ukládá s externími váhami do jednoho souboru.
+6. **Před zobrazením uživatelům je potřeba zlatý vzorek:** brány pro/proti proti zlatu a rozptyl mezi kluby. Štítky hodnotí výrok, ne člověka, a žebříčky osob se nedělají.

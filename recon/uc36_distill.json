@@ -1,0 +1,112 @@
+{
+ "mmbert": {
+  "student": "jhu-clsp/mmBERT-base",
+  "max_len": 2560,
+  "train": 78506,
+  "dev": 4135,
+  "train_gpu_s": 6261,
+  "class_counts_train": {
+   "for": 20732,
+   "neutral": 25838,
+   "unclear": 12071,
+   "against": 9880,
+   "none": 6026,
+   "conditional": 3959
+  },
+  "evals": [
+   {
+    "step": 4906,
+    "dev_macro_f1": 56.54
+   },
+   {
+    "step": 9812,
+    "dev_macro_f1": 58.19
+   },
+   {
+    "step": 14718,
+    "dev_macro_f1": 58.9
+   }
+  ],
+  "test-A": {
+   "vs_teacher": {
+    "n": 15416,
+    "macro_f1": 61.77,
+    "accuracy": 68.24,
+    "ece": 0.1493,
+    "for_against_accuracy": 71.48
+   },
+   "speeches_per_s_gpu": 121.1
+  },
+  "test-B": {
+   "vs_teacher": {
+    "n": 5498,
+    "macro_f1": 61.85,
+    "accuracy": 65.99,
+    "ece": 0.1664,
+    "for_against_accuracy": 71.57
+   },
+   "speeches_per_s_gpu": 109.1
+  },
+  "teacher_vs_judge_by_period_pct": {
+   "2006ps": 53.0,
+   "2010ps": 52.7,
+   "2013ps": 45.7,
+   "2017ps": 45.3
+  }
+ },
+ "xlmr": {
+  "student": "FacebookAI/xlm-roberta-large",
+  "max_len": 512,
+  "train": 78506,
+  "dev": 4135,
+  "train_gpu_s": 4525,
+  "class_counts_train": {
+   "for": 20732,
+   "neutral": 25838,
+   "unclear": 12071,
+   "against": 9880,
+   "none": 6026,
+   "conditional": 3959
+  },
+  "evals": [
+   {
+    "step": 4906,
+    "dev_macro_f1": 55.94
+   },
+   {
+    "step": 9812,
+    "dev_macro_f1": 59.94
+   },
+   {
+    "step": 14718,
+    "dev_macro_f1": 60.74
+   }
+  ],
+  "test-A": {
+   "vs_teacher": {
+    "n": 15416,
+    "macro_f1": 63.01,
+    "accuracy": 69.19,
+    "ece": 0.0871,
+    "for_against_accuracy": 75.64
+   },
+   "speeches_per_s_gpu": 201.9
+  },
+  "test-B": {
+   "vs_teacher": {
+    "n": 5498,
+    "macro_f1": 61.93,
+    "accuracy": 66.06,
+    "ece": 0.1121,
+    "for_against_accuracy": 72.92
+   },
+   "speeches_per_s_gpu": 191.1
+  },
+  "teacher_vs_judge_by_period_pct": {
+   "2006ps": 53.0,
+   "2010ps": 52.7,
+   "2013ps": 45.7,
+   "2017ps": 45.3
+  }
+ }
+}

@@ -43,9 +43,27 @@ def main():
     rows = [r for r in jl(os.path.join(DATA, "stance", "data.jsonl")) if r["split"] == "test-A"][: a.n]
     onnx_p, q_p = os.path.join(d, "model.onnx"), os.path.join(d, "model.int8.onnx")
     dummy = encode(tok, [rows[0]["input"]], max_len, head_tail)
-    torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), onnx_p, input_names=["input_ids", "attention_mask"],
-                      output_names=["logits"], dynamic_axes={"input_ids": {0: "b", 1: "t"}, "attention_mask": {0: "b", 1: "t"}, "logits": {0: "b"}},
-                      opset_version=17, dynamo=False)  # TorchScript exporter: no onnxscript dependency
+    import shutil
+    import tempfile
+
+    import onnx
+    tmp = tempfile.mkdtemp(dir=d)
+    try:
+        # a model over 2 GB is written with one external file per tensor: export to a temp dir,
+        # then save next to the other files with all weights in model.onnx.data
+        torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"]), os.path.join(tmp, "model.onnx"),
+                          input_names=["input_ids", "attention_mask"], output_names=["logits"],
+                          dynamic_axes={"input_ids": {0: "b", 1: "t"}, "attention_mask": {0: "b", 1: "t"}, "logits": {0: "b"}},
+                          opset_version=17, dynamo=False)  # TorchScript exporter: no onnxscript dependency
+        m = onnx.load(os.path.join(tmp, "model.onnx"))
+        for f in ("model.onnx", "model.onnx.data"):
+            if os.path.exists(os.path.join(d, f)):
+                os.remove(os.path.join(d, f))
+        onnx.save_model(m, onnx_p, save_as_external_data=True, all_tensors_to_one_file=True, location="model.onnx.data",
+                        size_threshold=1024)
+        del m
+    finally:
+        shutil.rmtree(tmp)
     # per-channel weights: on mmBERT 77 % label agreement vs 69 % per-tensor (100 test-A speeches); still below the gate
     quantize_dynamic(onnx_p, q_p, weight_type=QuantType.QInt8, per_channel=True)
     so = ort.SessionOptions()
@@ -73,11 +91,13 @@ def main():
            "label_agreement_fp32_vs_torch_pct": round(100 * float(np.mean(agree["fp32"])), 2),
            "accuracy_vs_teacher_pct": {k: round(100 * float(np.mean(np.array(v) == teacher)), 1) for k, v in labels.items()},
            "gate_99": float(np.mean(agree["int8"])) >= 0.99, "cpu_int8_speeches_per_s": round(len(rows) / t_onnx["int8"], 2),
-           "cpu_fp32_speeches_per_s": round(len(rows) / t_onnx["fp32"], 2), "onnx_fp32_mb": round(os.path.getsize(onnx_p) / 2**20, 1),
+           "cpu_fp32_speeches_per_s": round(len(rows) / t_onnx["fp32"], 2),
+           "onnx_fp32_mb": round(sum(os.path.getsize(os.path.join(d, f)) for f in ("model.onnx", "model.onnx.data")
+                                     if os.path.exists(os.path.join(d, f))) / 2**20, 1),
            "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
            "onnx_mb": round(os.path.getsize(q_p) / 2**20, 1), "labels": LABELS}
     agg = json.load(open("recon/uc36_onnx.json")) if os.path.exists("recon/uc36_onnx.json") else {}
-    agg[a.student] = res
+    agg.setdefault(a.student, {}).update(res)  # keeps bench_only_* entries
     json.dump(agg, open("recon/uc36_onnx.json", "w"), indent=1)
     print(json.dumps(res))
 
