@@ -1,0 +1,19 @@
+{
+ "train_triples": 42700,
+ "steps": 1334,
+ "gpu_s": 11094,
+ "evals": [
+  {
+   "step": 500,
+   "dev_recall@10": 91.6
+  },
+  {
+   "step": 1000,
+   "dev_recall@10": 92.4
+  },
+  {
+   "step": 1334,
+   "dev_recall@10": 92.4
+  }
+ ]
+}
