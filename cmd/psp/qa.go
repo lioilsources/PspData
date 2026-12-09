@@ -727,7 +727,8 @@ func qaEval(args []string) error {
 	fs := flag.NewFlagSet("qa eval", flag.ContinueOnError)
 	in := fs.String("in", "", "statements.jsonl (default $PSP_DATA/qa/psp-qa-v1/statements.jsonl)")
 	splitName := fs.String("split", "test", "dev|test|all")
-	useLLM := fs.Bool("llm", false, "use struct-v1 structures (qa/psp-qa-v1/struct_llm.json) instead of gold ones: the full chain")
+	useLLM := fs.Bool("llm", false, "use LLM structures (qa/psp-qa-v1/struct_*llm.json) instead of gold ones: the full chain")
+	promptFlag := fs.String("prompt", structPrompt, "with --llm: struct prompt version whose outputs are evaluated")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -752,7 +753,7 @@ func qaEval(args []string) error {
 		if strings.Contains(filepath.Base(*in), "natural") {
 			set = "natural"
 		}
-		if llmS, err = qaLLMStructures(set); err != nil {
+		if llmS, err = qaLLMStructures(set, *promptFlag); err != nil {
 			return err
 		}
 	}
@@ -760,6 +761,7 @@ func qaEval(args []string) error {
 	per := map[string]*acc{}
 	reasons := map[string]int{}
 	var fails []map[string]any
+	failsPer := map[string]int{} // a few failures of every type
 	total := &acc{}
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 1<<20), 16<<20)
@@ -805,11 +807,12 @@ func qaEval(args []string) error {
 				total.InvalidEvidence++
 			}
 		}
-		if v.Label != it.Gold.Label && len(fails) < 40 {
+		if v.Label != it.Gold.Label && failsPer[it.Type] < 6 {
+			failsPer[it.Type]++
 			fails = append(fails, map[string]any{"id": it.ID, "text": it.Text, "gold": it.Gold.Label, "got": v.Label, "reason": v.Reason})
 		}
 	}
-	out := map[string]any{"split": *splitName, "llm": *useLLM, "total": total, "accuracy": round2(float64(total.OK) / float64(max(1, total.N))),
+	out := map[string]any{"split": *splitName, "llm": *useLLM, "prompt": map[bool]string{true: *promptFlag, false: ""}[*useLLM], "total": total, "accuracy": round2(float64(total.OK) / float64(max(1, total.N))),
 		"by_type": per, "unverifiable_reasons": reasons, "failures": fails, "seconds": round2(time.Since(t0).Seconds()),
 		"gates": map[string]any{"accuracy_ge_0.99": float64(total.OK)/float64(max(1, total.N)) >= 0.99, "false_refuted_0": total.FalseRefuted == 0,
 			"invalid_evidence_0": total.InvalidEvidence == 0}}
@@ -820,9 +823,14 @@ func qaEval(args []string) error {
 		acc := float64(total.OK) / float64(max(1, total.N))
 		g["chain_accuracy_ge_0.90"] = acc >= 0.90
 		g["chain_false_refuted_le_0.5pct"] = float64(total.FalseRefuted) <= 0.005*float64(total.N)
+		name = "uc38_eval_chain"
 		if strings.Contains(filepath.Base(*in), "natural") {
-			name = "uc38_eval_chain_natural.json"
+			name += "_natural"
 		}
+		if v := strings.TrimPrefix(*promptFlag, "struct-"); v != "v1" {
+			name += "_" + v
+		}
+		name += ".json"
 	}
 	if err := writeJSON(P("recon", name), out); err != nil {
 		return err

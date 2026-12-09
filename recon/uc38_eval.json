@@ -59,10 +59,10 @@
     },
     "T8": {
       "N": 388,
-      "OK": 388,
+      "OK": 387,
       "FalseRefuted": 0,
       "Flipped": 0,
-      "Unverifiable": 0,
+      "Unverifiable": 1,
       "InvalidEvidence": 0
     },
     "T9": {
@@ -74,22 +74,33 @@
       "InvalidEvidence": 0
     }
   },
-  "failures": null,
+  "failures": [
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000112",
+      "reason": "no_record",
+      "text": "Pavel Blažek vystoupil na 15. schůzi (2021ps) k bodu „Vládní návrh zákona o některých opatřeních v souvislosti s ozbrojeným konfliktem na území Ukrajiny vyvolaným invazí vojsk Ruské federace“."
+    }
+  ],
   "gates": {
     "accuracy_ge_0.99": true,
     "false_refuted_0": true,
     "invalid_evidence_0": true
   },
   "llm": false,
-  "seconds": 12.75,
+  "prompt": "",
+  "seconds": 17.47,
   "split": "test",
   "total": {
     "N": 6490,
-    "OK": 6490,
+    "OK": 6489,
     "FalseRefuted": 0,
     "Flipped": 0,
-    "Unverifiable": 0,
+    "Unverifiable": 1,
     "InvalidEvidence": 0
   },
-  "unverifiable_reasons": {}
+  "unverifiable_reasons": {
+    "T8:no_record": 1
+  }
 }

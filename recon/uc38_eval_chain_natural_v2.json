@@ -1,0 +1,453 @@
+{
+  "accuracy": 0.7,
+  "by_type": {
+    "T1": {
+      "N": 793,
+      "OK": 384,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 409,
+      "InvalidEvidence": 0
+    },
+    "T2": {
+      "N": 798,
+      "OK": 6,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 792,
+      "InvalidEvidence": 0
+    },
+    "T3": {
+      "N": 816,
+      "OK": 584,
+      "FalseRefuted": 17,
+      "Flipped": 1,
+      "Unverifiable": 214,
+      "InvalidEvidence": 0
+    },
+    "T4": {
+      "N": 781,
+      "OK": 758,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 23,
+      "InvalidEvidence": 0
+    },
+    "T5": {
+      "N": 793,
+      "OK": 499,
+      "FalseRefuted": 8,
+      "Flipped": 1,
+      "Unverifiable": 285,
+      "InvalidEvidence": 0
+    },
+    "T6": {
+      "N": 795,
+      "OK": 795,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T7": {
+      "N": 803,
+      "OK": 795,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 8,
+      "InvalidEvidence": 0
+    },
+    "T8": {
+      "N": 387,
+      "OK": 194,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 193,
+      "InvalidEvidence": 0
+    },
+    "T9": {
+      "N": 523,
+      "OK": 495,
+      "FalseRefuted": 2,
+      "Flipped": 1,
+      "Unverifiable": 25,
+      "InvalidEvidence": 0
+    }
+  },
+  "failures": [
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000002",
+      "reason": "ambiguous_reference",
+      "text": "Poslanec Josef Cogan hlasoval 16. února 2022 v hlasování na 9. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000004",
+      "reason": "ambiguous_reference",
+      "text": "Poslanec Jan Bureš hlasoval v září 2023 na 77. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000005",
+      "reason": "ambiguous_time",
+      "text": "Poslanec Jiří Carbol hlasoval v září 2023 na 9. schůzi proti hlasování č. 16."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000008",
+      "reason": "ambiguous_reference",
+      "text": "Poslanec Ivo Vondrák hlasoval 13. října 2023 na 77. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000009",
+      "reason": "ambiguous_reference",
+      "text": "Poslanec Martin Šmída hlasoval v září 2023 na 7. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000010",
+      "reason": "ambiguous_time",
+      "text": "Poslanec Josef Nerušil hlasoval v září 2026 na 34. schůzi v hlasování č. 49 pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T2-000001",
+      "reason": "ambiguous_reference",
+      "text": "V hlasování na 16. schůzi dne 23. března 2022 byl návrh „Novela zákona o pozemních komunikacích - EU“ přijat, přičemž pro něj hlasovalo 147 poslanců."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T2-000002",
+      "reason": "ambiguous_reference",
+      "text": "V září 2022 byl na 41. schůzi návrh „Vl.n.z., kterým se upravují otázky souvis. s užíváním bytů - EU“ zamítnut, přičemž pro něj hlasovalo 128 poslanců."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T2-000003",
+      "reason": "ambiguous_reference",
+      "text": "V hlasování na 55. schůzi dne 4. března 2023 byl návrh „Novela zákona o důchodovém pojištění“ zamítnut, přičemž pro něj hlasovalo 68 poslanců."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T2-000004",
+      "reason": "ambiguous_reference",
+      "text": "V hlasování na 66. schůzi dne 14. 6. 2023 byl návrh „Novela zákona o sdružení v politických stranách a v politických hnutích“ přijat; pro hlasovalo 1 poslanec."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T2-000006",
+      "reason": "ambiguous_reference",
+      "text": "V září 2023 byl na 103. schůzi návrh „Pořad schůze“ zamítnut, přičemž pro něj hlasovalo 79 poslanců."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T2-000008",
+      "reason": "ambiguous_reference",
+      "text": "V úterý 13. února 2025 na 130. schůzi byl návrh „Novela zákona o ochraně přírody a krajiny - EU“ zamítnut, přičemž pro něj hlasovalo 90 poslanců."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000005",
+      "reason": "no_record",
+      "text": "Jan Hamáček byl ke dni 17. prosince 2015 předsedou orgánu Ázerbájdžánu."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000013",
+      "reason": "no_record",
+      "text": "Václav Exner byl dne 8. října 2000 ve funkci místopředsedy podvýboru pro telekomunikace, poštu a informační systémy v orgánu Podvýbor pro telekomunikace, poštu a informační systémy."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T3-000022",
+      "reason": "ambiguous_person",
+      "text": "Jozef Šoltész byl dne 3. srpna 1946 předsedou Ústavodárné národní shromáždění."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000023",
+      "reason": "ambiguous_person",
+      "text": "Ludovít Okánik byl dne 28. prosince 1918 předsedou Výboru zemědělského."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T3-000026",
+      "reason": "no_record",
+      "text": "Petr Gazdík byl dne 14. listopadu 2013 ve funkci 1. místopředsedy Poslaneckého klubu TOP 09 a Starostů."
+    },
+    {
+      "gold": "supported",
+      "got": "refuted",
+      "id": "qa1-T3-000039",
+      "reason": "",
+      "text": "Kateřina Valachová byla dne 1. prosince 2019 místopředsedkou orgánu Podvýbor pro mládež a volnočasové aktivity."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000080",
+      "reason": "ambiguous_person",
+      "text": "Jaroslava Pokorná Jermanová byla ke dni 19. února 2023 členkou poslaneckého klubu Nezařazena."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000096",
+      "reason": "ambiguous_club",
+      "text": "Jan Richter byl ke dni 22. října 2019 členem poslaneckého klubu Nezařazených."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000116",
+      "reason": "ambiguous_person",
+      "text": "Jana Zwyrtek Hamplová byla členkou poslaneckého klubu US-DEU k 3. lednu 2006."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T4-000145",
+      "reason": "ambiguous_person",
+      "text": "Hana Kordová Marvanová byla ke dni 31. března 1997 členkou poslaneckého klubu ODS."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000162",
+      "reason": "ambiguous_club",
+      "text": "Petr Kudela byl ke dni 29. října 2015 členem poslaneckého klubu Nezařazených."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T4-000171",
+      "reason": "ambiguous_club",
+      "text": "Přemysl Rabas byl 21. září 2006 členem poslaneckého klubu Nez.-SZ."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T5-000002",
+      "reason": "ambiguous_reference",
+      "text": "Písemnou interpelací na L. Metnara ve věci podpory českého leteckého obranného průmyslu předložil 2. prosince 2020 navrhovatel Vojtěch Filip."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T5-000011",
+      "reason": "ambiguous_reference",
+      "text": "Novela zákona o hornické činnosti byla předložena navrhovatelem, ministr průmyslu a obchodu, dne 29. září 2010."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T5-000015",
+      "reason": "ambiguous_reference",
+      "text": "Návrh novely zákona o volbách do Parlamentu ČR a dalších zákonů předložil navrhovatel Ruml Jan v červenci 1996."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T5-000016",
+      "reason": "ambiguous_reference",
+      "text": "Návrh rozpočtu Státního fondu rozvoje bydlení na rok 2012 předložil ministr pro místní rozvoj dne 17. září 2011."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T5-000023",
+      "reason": "ambiguous_reference",
+      "text": "Návrh na vydání zákona, kterým se mění zákon č. 140/161 Sb., předložili navrhovatelé Mach Karel, Palas Jaroslav dne 13. května 1997."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T5-000024",
+      "reason": "ambiguous_reference",
+      "text": "Zpráva o činnosti orgánového výboru Poslanecké sněmovny od 30. 6. do 31. 7. 1995 byla předložena 12. 2. 1900."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000097",
+      "reason": "ambiguous_person",
+      "text": "Pavla Pivoňka Vaňková byla zvolena ve volebním období 2025ps ve volebním kraji Jihočeský."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T7-000258",
+      "reason": "ambiguous_person",
+      "text": "Irena Ferčíková Konečná byla ve volebním období 2025ps zvolena ve volebním kraji Plzeňský."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000445",
+      "reason": "ambiguous_person",
+      "text": "Augustin Karel Andrle Sylor byl ve volebním období 2013 zvolen ve volebním kraji Pardubický."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000665",
+      "reason": "ambiguous_person",
+      "text": "Jana Mračková Vildumetzová byla zvolena ve volebním období 2021 ve volebním kraji Karlovarský."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T7-000668",
+      "reason": "ambiguous_person",
+      "text": "Zuzka Bebarová Rujbrová byla ve volebním období 2002 zvolena ve volebním kraji Středočeský."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000669",
+      "reason": "ambiguous_person",
+      "text": "Dana Filipová byla ve volebním období 2010 zvolena ve volebním kraji Jihomoravský."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000001",
+      "reason": "no_record",
+      "text": "Berenika Peštová vystoupila na 112. schůzi v roce 2021 k bodu o vládním návrhu zákona, kterým se mění zákon č. 201/2012 Sb., o ochraně ovzduší, ve znění pozdějších předpisů, a další související zákony."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000003",
+      "reason": "no_record",
+      "text": "Renata Oulehlová vystoupila na 94. schůzi v roce 2021 k návrhu poslance Mariana Jurečky a dalších na vydání zákona, kterým se mění zákon č. 108/2006 Sb., o sociálních službách, ve znění pozdějších předpisů."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000005",
+      "reason": "no_record",
+      "text": "Pavel Bělobrádek vystoupil na 105. schůzi v roce 2021 k návrhu poslanců Josefa Bernarda, Markéty Pekarové Adamové, Marka Výborného, Martina Baxy a Kláry Kocmanové na vydání zákona, kterým se mění zákon č. 245/2000 Sb., o státních svátcích, o ostatních svátcích, o významných dnech a o dnech pracovního klidu, ve znění pozdějších předpisů."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000012",
+      "reason": "no_record",
+      "text": "Patrik Nacher vystoupil na 94. schůzi v roce 2021 k návrhu poslanců Michaela Rataje, Jana Bauera, Miloše Nového, Olgy Richterové a Antonína Tesaříka na vydání zákona, kterým se mění zákon č. 634/1992 Sb., o ochraně spotřebitele, ve znění pozdějších předpisů."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000013",
+      "reason": "no_record",
+      "text": "Ladislav Okleštěk vystoupil na 88. schůzi v roce 2021 k návrhu poslanců Víta Rakušana, Petra Fialy, Mariana Jurečky, Markéty Pekarové Adamové, Ivana Bartoše, Josefa Cogana, Marka Bendy, Aleše Dufka, Jana Jakoba, Jakuba Michálka, Lucie Potůčkové, Evy Decroix, Jiřího Navrátila, Michala Zuny a Olgy Richterové na vydání zákona, kterým se mění zákon o správě voleb a některé další zákony."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000017",
+      "reason": "no_record",
+      "text": "Jan Bauer vystoupil na 50. schůzi v roce 2021 k bodu o vládním návrhu zákona, kterým se mění zákon o ochraně hospodářské soutěže a zákon o působnosti Úřadu pro ochranu hospodářské soutěže."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T9-000031",
+      "reason": "unsupported_value",
+      "text": "130. schůze Poslanecké sněmovny (2021ps) se konala 13. února 2025."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T9-000156",
+      "reason": "ambiguous_reference",
+      "text": "První schůze Poslanecké sněmovny v letech 2002 se konala 14. července 2002."
+    },
+    {
+      "gold": "supported",
+      "got": "refuted",
+      "id": "qa1-T9-000185",
+      "reason": "",
+      "text": "Čtvrtá schůze Poslanecké sněmovny začala v září 2010."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T9-000204",
+      "reason": "ambiguous_reference",
+      "text": "První schůze Poslanecké sněmovny v roce 2002ps se konala 15. března 2003."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T9-000208",
+      "reason": "ambiguous_reference",
+      "text": "První schůze Poslanecké sněmovny v roce 2013 se konala 23. července 2014."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T9-000214",
+      "reason": "ambiguous_reference",
+      "text": "První schůze Poslanecké sněmovny v roce 2011 se konala 6. února 2011."
+    }
+  ],
+  "gates": {
+    "accuracy_ge_0.99": false,
+    "chain_accuracy_ge_0.90": false,
+    "chain_false_refuted_le_0.5pct": true,
+    "false_refuted_0": false,
+    "invalid_evidence_0": true
+  },
+  "llm": true,
+  "prompt": "struct-v2",
+  "seconds": 20.68,
+  "split": "test",
+  "total": {
+    "N": 6489,
+    "OK": 4510,
+    "FalseRefuted": 27,
+    "Flipped": 3,
+    "Unverifiable": 1949,
+    "InvalidEvidence": 0
+  },
+  "unverifiable_reasons": {
+    "T1:ambiguous_person": 15,
+    "T1:ambiguous_reference": 321,
+    "T1:ambiguous_time": 73,
+    "T2:ambiguous_reference": 775,
+    "T2:ambiguous_time": 17,
+    "T3:ambiguous_person": 118,
+    "T3:no_record": 96,
+    "T4:ambiguous_club": 7,
+    "T4:ambiguous_person": 16,
+    "T5:ambiguous_reference": 279,
+    "T5:status_unknown": 1,
+    "T5:unsupported_value": 5,
+    "T7:ambiguous_person": 8,
+    "T8:ambiguous_person": 18,
+    "T8:no_record": 175,
+    "T9:ambiguous_reference": 23,
+    "T9:unsupported_value": 2
+  }
+}

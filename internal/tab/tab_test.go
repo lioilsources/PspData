@@ -34,3 +34,49 @@ func TestNegationFlipsEvidence(t *testing.T) {
 		t.Fatal("flip")
 	}
 }
+
+func TestCzDate(t *testing.T) {
+	for in, want := range map[string]string{
+		"16.02.2022":  "2022-02-16",
+		"27. 5. 2013": "2013-05-27",
+		"2013-05-27":  "2013-05-27",
+		"květen 2013": "květen 2013",
+	} {
+		if got := czDate(in); got != want {
+			t.Errorf("czDate(%q) = %q, want %q", in, got, want)
+		}
+	}
+	if m, ok := dateMatches("27. 5. 2013", "2013-05-27"); !ok || !m {
+		t.Errorf("Czech date should match ISO date")
+	}
+}
+
+func TestOrgFor(t *testing.T) {
+	if orgFor(Structure{Object: Object{Obdobi: "2010PS"}}, Context{Obdobi: "2021ps"}) != 170 {
+		t.Errorf("period named in the statement should win")
+	}
+	if orgFor(Structure{}, Context{Obdobi: "2021ps"}) != 173 {
+		t.Errorf("context period should be the fallback")
+	}
+}
+
+func TestFunctionMatches(t *testing.T) {
+	for _, c := range []struct {
+		claim, actual string
+		want          bool
+	}{
+		{"předseda", "Předseda komise SKBA", true},
+		{"Předseda komise SKBA", "Předseda komise SKBA", true},
+		{"místopředseda", "Předseda", false},
+		{"předseda", "Místopředseda", false},
+		{"", "Předseda", false},
+		{"předsedkyní", "Předseda", true},
+		{"předsedkyně", "Předseda komise", true},
+		{"místopředsedkyní", "Předseda", false},
+		{"členkou", "Člen", true},
+	} {
+		if got := functionMatches(c.claim, c.actual); got != c.want {
+			t.Errorf("functionMatches(%q, %q) = %v", c.claim, c.actual, got)
+		}
+	}
+}

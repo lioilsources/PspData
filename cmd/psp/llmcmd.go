@@ -270,6 +270,7 @@ func llmExport(args []string) error {
 	withPrint := fs.Bool("with-print", false, "only units linked to a print")
 	keys := fs.String("keys", "", "only units listed in this file (one utterance per line)")
 	qaFile := fs.String("qa", "", "struct/paraphrase: PSP-QA statements file instead of the database")
+	promptFlag := fs.String("prompt", structPrompt, "struct: prompt version")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -279,7 +280,7 @@ func llmExport(args []string) error {
 	switch *kind {
 	case "extract", "judge":
 	case "struct", "paraphrase":
-		return exportStruct(*kind, *out, *qaFile)
+		return exportStruct(*kind, *out, *qaFile, *promptFlag)
 	default:
 		return fmt.Errorf("kind %q not supported", *kind)
 	}

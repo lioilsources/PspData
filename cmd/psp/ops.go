@@ -38,8 +38,12 @@ func (s *server) internal(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// structPrompt is the struct prompt of the running pipeline and of /api/check-claim
+// (struct-v2: recon/uc38_eval_chain_v2.json).
+const structPrompt = "struct-v2"
+
 // pendingItems lists LLM work not answered yet: extract-v1 for utterances of the given
-// periods, struct-v1 for class A statements without a structure.
+// periods, structPrompt for class A statements without a structure.
 func pendingItems(db *sql.DB, kind, obdobi, since string, limit int) ([]llm.Item, error) {
 	switch kind {
 	case "extract":
@@ -86,7 +90,7 @@ func pendingItems(db *sql.DB, kind, obdobi, since string, limit int) ([]llm.Item
 		var out []llm.Item
 		for _, r := range all {
 			m, _ := json.Marshal(structMeta{StatementID: r.id})
-			out = append(out, llm.Item{Key: "struct-v1:" + r.id, Prompt: "struct-v1", MaxTokens: 300, Meta: m,
+			out = append(out, llm.Item{Key: structPrompt + ":" + r.id, Prompt: structPrompt, MaxTokens: 300, Meta: m,
 				User: structUser(r.date, agendaName(db, r.bod), printName(db, r.tisk), r.claim, r.quote)})
 		}
 		return out, nil

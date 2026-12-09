@@ -52,7 +52,8 @@ type Object struct {
 	IDOrgan     int64  `json:"id_organ,omitempty"`
 	IDBod       int64  `json:"id_bod,omitempty"`
 	IDOrg       int    `json:"id_org,omitempty"` // period organ, for meetings
-	Schuze      int    `json:"schuze,omitempty"`
+	Schuze      int    `json:"schuze,omitempty"` // meeting number (struct-v2: also for votes)
+	Obdobi      string `json:"obdobi,omitempty"` // period label such as "2010ps" when the statement names it
 }
 
 type Time struct {
@@ -168,16 +169,27 @@ func (c *Checker) check(s Structure, ctx Context) Verdict {
 
 func orgOf(ctx Context) int { return pspurl.OrgByPeriod[ctx.Obdobi] }
 
+// orgFor prefers a period named in the statement over the context's period.
+func orgFor(s Structure, ctx Context) int {
+	if o, ok := pspurl.OrgByPeriod[strings.ToLower(strings.TrimSpace(s.Object.Obdobi))]; ok {
+		return o
+	}
+	return orgOf(ctx)
+}
+
 func (c *Checker) person(s Structure, ctx Context) (int64, string) {
 	if s.Subject.IDOsoba != 0 {
 		return s.Subject.IDOsoba, ""
 	}
 	switch s.Subject.Type {
 	case "self":
-		if ctx.IDOsoba == 0 {
+		if ctx.IDOsoba != 0 {
+			return ctx.IDOsoba, ""
+		}
+		if strings.TrimSpace(s.Subject.Text) == "" {
 			return 0, "unknown_speaker"
 		}
-		return ctx.IDOsoba, ""
+		// no speaker known but the subject is named: resolve the name like a person
 	case "person":
 	default:
 		return 0, "unsupported_subject"
@@ -186,7 +198,7 @@ func (c *Checker) person(s Structure, ctx Context) (int64, string) {
 	if len(words) == 0 {
 		return 0, "ambiguous_person"
 	}
-	rows, err := c.DB.Query(`SELECT p.id_osoba, o.jmeno, o.prijmeni FROM psp.poslanec p JOIN psp.osoby o USING(id_osoba) WHERE p.id_obdobi = ?`, orgOf(ctx))
+	rows, err := c.DB.Query(`SELECT p.id_osoba, o.jmeno, o.prijmeni FROM psp.poslanec p JOIN psp.osoby o USING(id_osoba) WHERE p.id_obdobi = ?`, orgFor(s, ctx))
 	if err != nil {
 		return 0, "db_error"
 	}
@@ -364,7 +376,7 @@ func (c *Checker) print(s Structure, ctx Context) (int64, string) {
 	if o.IDTisk != 0 {
 		return o.IDTisk, ""
 	}
-	org := orgOf(ctx)
+	org := orgFor(s, ctx)
 	if o.Number != nil && (o.Type == "print" || o.Type == "") {
 		var id sql.NullInt64
 		c.DB.QueryRow(`SELECT id_tisk FROM psp.tisky WHERE id_org_obd = ? AND ct = ? AND coalesce(cislo_za,0) = 0`, org, *o.Number).Scan(&id)
@@ -390,6 +402,9 @@ func (c *Checker) finalVote(s Structure, ctx Context) (int64, string) {
 	if s.Object.IDHlasovani != 0 {
 		return s.Object.IDHlasovani, ""
 	}
+	if s.Object.Type == "vote" && s.Object.Number != nil {
+		return c.voteByNumber(s, ctx)
+	}
 	t, why := c.print(s, ctx)
 	if t == 0 {
 		return 0, why
@@ -403,6 +418,65 @@ func (c *Checker) finalVote(s Structure, ctx Context) (int64, string) {
 		return 0, why
 	}
 	return id.Int64, ""
+}
+
+// voteByNumber resolves "vote no. N at meeting M" in the statement's period; without a
+// meeting number the vote date must pick a single vote.
+func (c *Checker) voteByNumber(s Structure, ctx Context) (int64, string) {
+	org := orgFor(s, ctx)
+	day := ""
+	if s.Time.From != nil {
+		day = *s.Time.From
+	}
+	q := `SELECT id_hlasovani, datum FROM psp.hl_hlasovani WHERE id_organ = ? AND cislo = ?`
+	args := []any{org, *s.Object.Number}
+	switch {
+	case s.Object.Schuze != 0:
+		q += ` AND schuze = ?`
+		args = append(args, s.Object.Schuze)
+	case len(day) == 10:
+		q += ` AND datum = ?`
+		args = append(args, day[8:10]+"."+day[5:7]+"."+day[0:4])
+	default:
+		return 0, "ambiguous_reference"
+	}
+	rows, err := c.DB.Query(q, args...)
+	if err != nil {
+		return 0, "db_error"
+	}
+	defer rows.Close()
+	var ids []int64
+	var dates []string
+	for rows.Next() {
+		var id int64
+		var d string
+		rows.Scan(&id, &d)
+		ids = append(ids, id)
+		dates = append(dates, d)
+	}
+	if len(ids) == 0 {
+		return 0, "no_record"
+	}
+	if len(ids) > 1 {
+		return 0, "ambiguous_reference"
+	}
+	if len(day) == 10 && czDate(dates[0]) != day {
+		return 0, "ambiguous_time" // the date does not fit the numbered vote: never a refutation
+	}
+	return ids[0], ""
+}
+
+var czDateRe = regexp.MustCompile(`^\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\s*$`)
+
+// czDate turns "16.02.2022" or "16. 2. 2022" into "2022-02-16"; other text is returned as is.
+func czDate(t string) string {
+	m := czDateRe.FindStringSubmatch(t)
+	if m == nil {
+		return strings.TrimSpace(t)
+	}
+	d, _ := strconv.Atoi(m[1])
+	mo, _ := strconv.Atoi(m[2])
+	return fmt.Sprintf("%s-%02d-%02d", m[3], mo, d)
 }
 
 var yearRe = regexp.MustCompile(`\b(19|20)\d\d\b`)
@@ -633,7 +707,7 @@ func printPageText(p evidencepage.Print) string {
 
 // datePrecision compares a claimed date "2025", "2025-12" or "2025-12-01" with an actual date.
 func dateMatches(claim, actual string) (match, comparable bool) {
-	claim = strings.TrimSpace(claim)
+	claim = czDate(claim)
 	switch len(claim) {
 	case 4, 7, 10:
 		if len(actual) < len(claim) {
@@ -792,13 +866,16 @@ func (c *Checker) function(s Structure, ctx Context) Verdict {
 	if organ == "" {
 		return c.unv("ambiguous_reference")
 	}
+	if norm.Key(s.Value) == "" {
+		return c.unv("unsupported_value") // a missing value never refutes
+	}
 	var match, other *evidencepage.Membership
 	for i := range p.Functions {
 		m := &p.Functions[i]
 		if !covers(*m, d) || norm.Key(m.Organ) != norm.Key(organ) {
 			continue
 		}
-		if norm.Key(m.What) == norm.Key(s.Value) {
+		if functionMatches(s.Value, m.What) {
 			match = m
 		} else {
 			other = m
@@ -817,6 +894,36 @@ func (c *Checker) function(s Structure, ctx Context) Verdict {
 		map[string]any{"source_url": p.SourceURL, "table": "zarazeni", "id_osoba": osoba}))
 }
 
+// functionMatches accepts the full function name or its leading words ("předseda" for
+// "Předseda komise SKBA"); "místopředseda" never matches "předseda".
+func functionMatches(claim, actual string) bool {
+	cw, aw := norm.Words(claim), norm.Words(actual)
+	if len(cw) == 0 || len(cw) > len(aw) {
+		return false
+	}
+	for i := range cw {
+		if functionWord(cw[i]) != functionWord(aw[i]) {
+			return false
+		}
+	}
+	return true
+}
+
+// functionWord folds gender and case of a function title word: "předsedkyní", "předsedou"
+// and "předseda" give one key, "členkou" and "člen" another.
+func functionWord(w string) string {
+	for _, suf := range []string{"kyně", "kyní", "kyni", "kyňe"} {
+		if strings.HasSuffix(w, suf) {
+			w = strings.TrimSuffix(w, suf) + "a"
+			break
+		}
+	}
+	if strings.HasPrefix(w, "člen") {
+		return "člen"
+	}
+	return czstem.Stem(w)
+}
+
 func (c *Checker) clubMembership(s Structure, ctx Context) Verdict {
 	osoba, why := c.person(s, ctx)
 	if osoba == 0 {
@@ -831,7 +938,7 @@ func (c *Checker) clubMembership(s Structure, ctx Context) Verdict {
 	if s.Object.IDOrgan != 0 {
 		abbr = evidencepage.ClubAbbr(c.DB, s.Object.IDOrgan)
 	} else {
-		org := orgOf(ctx)
+		org := orgFor(s, ctx)
 		k, why := c.clubByText(s.Object.Text, org)
 		if k == 0 {
 			return c.unv(why)
@@ -873,14 +980,24 @@ func (c *Checker) mpRegion(s Structure, ctx Context) Verdict {
 		return c.unv("db_error")
 	}
 	obdobi := ctx.Obdobi
+	if o := orgFor(s, ctx); o != 0 {
+		obdobi = pspurl.PeriodByOrg[o]
+	}
 	if s.Object.IDOrg != 0 {
 		obdobi = pspurl.PeriodByOrg[s.Object.IDOrg]
+	}
+	region := s.Value
+	if norm.Key(region) == "" {
+		region = s.Object.Text // struct outputs sometimes put the region into the object
+	}
+	if norm.Key(region) == "" {
+		return c.unv("unsupported_value") // a missing value never refutes
 	}
 	for _, m := range p.Regions {
 		if m.Organ != obdobi {
 			continue
 		}
-		label := map[bool]string{true: "supported", false: "refuted"}[norm.Key(m.What) == norm.Key(s.Value)]
+		label := map[bool]string{true: "supported", false: "refuted"}[norm.Key(m.What) == norm.Key(region)]
 		return c.verdict(label, "", c.ev(fmt.Sprintf("/d/person/%d", osoba), stanceOf(label), evidencepage.RegionSentence(p.Name, m), personPageText(p), "",
 			map[string]any{"source_url": p.SourceURL, "table": "poslanec", "id_osoba": osoba}))
 	}
@@ -899,6 +1016,13 @@ func (c *Checker) spoke(s Structure, ctx Context) Verdict {
 	}
 	q := `SELECT id FROM speech WHERE id_osoba = ? AND id_bod = ? ORDER BY id LIMIT 1`
 	arg := s.Object.IDBod
+	if arg == 0 && s.Object.Type == "agenda_item" && strings.TrimSpace(s.Object.Text) != "" {
+		b, why := c.bodByText(s, ctx, osoba)
+		if b == 0 {
+			return c.unv(why)
+		}
+		arg = b
+	}
 	if arg == 0 {
 		t, why := c.print(s, ctx)
 		if t == 0 {
@@ -920,10 +1044,55 @@ func (c *Checker) spoke(s Structure, ctx Context) Verdict {
 		evidencepage.SpeechHeader(sp), sp.Date, map[string]any{"source_url": sp.SourceURL, "table": "speech", "speech_id": id.Int64}))
 }
 
+// bodByText finds an agenda item the person spoke to by its name, within the statement's
+// period and meeting. The name may be cut short.
+func (c *Checker) bodByText(s Structure, ctx Context, osoba int64) (int64, string) {
+	want := norm.Key(s.Object.Text)
+	if want == "" {
+		return 0, "ambiguous_reference"
+	}
+	rows, err := c.DB.Query(`SELECT DISTINCT b.id_bod, coalesce(b.uplny_naz, ''), sc."schůze" FROM speech sp
+		JOIN psp.bod_schuze b ON b.id_bod = sp.id_bod JOIN psp.schuze sc ON sc.id_schuze = b.id_schuze
+		WHERE sp.id_osoba = ? AND sc.id_org = ?`, osoba, orgFor(s, ctx))
+	if err != nil {
+		return 0, "db_error"
+	}
+	defer rows.Close()
+	hits := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		var name string
+		var schuze int
+		rows.Scan(&id, &name, &schuze)
+		if s.Object.Schuze != 0 && schuze != s.Object.Schuze {
+			continue
+		}
+		have := norm.Key(name)
+		if have == "" {
+			continue
+		}
+		if have == want || strings.HasPrefix(have, want) || strings.HasPrefix(want, have) {
+			hits[id] = true
+		}
+	}
+	// items of one meeting may share a name (readings); a speech to any of them counts, and
+	// spoke only ever supports
+	var best int64
+	for id := range hits {
+		if best == 0 || id < best {
+			best = id
+		}
+	}
+	if best == 0 {
+		return 0, "no_record" // absence never refutes
+	}
+	return best, ""
+}
+
 func (c *Checker) meetingStart(s Structure, ctx Context) Verdict {
 	org, schuze := s.Object.IDOrg, s.Object.Schuze
 	if org == 0 {
-		org = orgOf(ctx)
+		org = orgFor(s, ctx)
 	}
 	if schuze == 0 && s.Object.Number != nil {
 		schuze = *s.Object.Number
@@ -935,7 +1104,15 @@ func (c *Checker) meetingStart(s Structure, ctx Context) Verdict {
 	if err != nil {
 		return c.unv("no_record")
 	}
-	ok, comparable := dateMatches(s.Value, m.Start)
+	claim := s.Value
+	if strings.TrimSpace(claim) == "" && s.Time.From != nil {
+		claim = *s.Time.From
+	}
+	ok, comparable := dateMatches(claim, m.Start)
+	if f, t := s.Time.From, s.Time.To; f != nil && t != nil && *f != *t && (claim == *f || strings.TrimSpace(s.Value) == "") {
+		// a period ("in September 2008"): the start must fall inside it
+		ok, comparable = len(m.Start) >= 10 && m.Start[:10] >= *f && m.Start[:10] <= *t, true
+	}
 	if !comparable {
 		return c.unv("unsupported_value")
 	}

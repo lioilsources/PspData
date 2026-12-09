@@ -422,7 +422,7 @@ func (s *server) checkClaim(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 503, "llm_unavailable")
 		return
 	}
-	system, _ := llm_prompts.Get("struct-v1")
+	system, _ := llm_prompts.Get(structPrompt)
 	ctx, cancel := context.WithTimeout(r.Context(), 60*time.Second)
 	defer cancel()
 	o, err := s.llm.Chat(ctx, system, structUser(req.Date, "", "", req.Claim, req.Claim), 300, nil)

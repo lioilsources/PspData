@@ -28,12 +28,17 @@ type structMeta struct {
 	QASet string `json:"qa_set,omitempty"`
 }
 
-// qaStructFile is the struct-v1 output file for a PSP-QA wording ("" = template statements).
-func qaStructFile(set string) string {
-	if set == "" {
-		return P("qa", "psp-qa-v1", "struct_llm.json")
+// qaStructFile is the output file of a struct prompt for a PSP-QA wording ("" = template
+// statements). struct-v1 keeps its original names; later versions add their suffix.
+func qaStructFile(set, prompt string) string {
+	name := "struct_"
+	if set != "" {
+		name += set + "_"
 	}
-	return P("qa", "psp-qa-v1", "struct_"+set+"_llm.json")
+	if v := strings.TrimPrefix(prompt, "struct-"); prompt != "" && v != "v1" {
+		name += v + "_"
+	}
+	return P("qa", "psp-qa-v1", name+"llm.json")
 }
 
 func readQA(path string) ([]QAItem, error) {
@@ -66,9 +71,12 @@ func structUser(date, agenda, print, claim, quote string) string {
 		strings.ReplaceAll(claim, "<", "‹"), strings.ReplaceAll(quote, "<", "‹"))
 }
 
-// exportStruct writes struct-v1 items (class A statements, or PSP-QA texts) or paraphrase-v1
-// items (PSP-QA texts).
-func exportStruct(kind, out, qaFile string) error {
+// exportStruct writes struct items with the given prompt (class A statements, or PSP-QA texts)
+// or paraphrase-v1 items (PSP-QA texts).
+func exportStruct(kind, out, qaFile, prompt string) error {
+	if !strings.HasPrefix(prompt, "struct-") {
+		return fmt.Errorf("struct prompt %q: want struct-vN", prompt)
+	}
 	f, err := os.Create(out)
 	if err != nil {
 		return err
@@ -97,7 +105,7 @@ func exportStruct(kind, out, qaFile string) error {
 					User: "<vyrok>\n" + strings.ReplaceAll(q.Text, "<", "‹") + "\n</vyrok>"})
 				continue
 			}
-			put(llm.Item{Key: "struct-v1:" + q.ID, Prompt: "struct-v1", MaxTokens: 300, Meta: m,
+			put(llm.Item{Key: prompt + ":" + q.ID, Prompt: prompt, MaxTokens: 300, Meta: m,
 				User: structUser(q.Context.Date, "", "", q.Text, q.Text)})
 		}
 	} else {
@@ -127,7 +135,7 @@ func exportStruct(kind, out, qaFile string) error {
 		rows.Close()
 		for _, r := range all {
 			m, _ := json.Marshal(structMeta{StatementID: r.id})
-			put(llm.Item{Key: "struct-v1:" + r.id, Prompt: "struct-v1", MaxTokens: 300, Meta: m,
+			put(llm.Item{Key: prompt + ":" + r.id, Prompt: prompt, MaxTokens: 300, Meta: m,
 				User: structUser(r.date, agendaName(db, r.bod), printName(db, r.tisk), r.claim, r.quote)})
 		}
 	}
@@ -183,7 +191,7 @@ func importStruct(items map[string]llm.Item, outs []llm.Output, prompt string) e
 	if len(qa) > 0 {
 		path := P("qa", "psp-qa-v1", strings.TrimSuffix(prompt, "-v1")+"_llm.json")
 		if strings.HasPrefix(prompt, "struct-") {
-			path = qaStructFile(qaSet)
+			path = qaStructFile(qaSet, prompt)
 		}
 		if err := writeJSON(path, qa); err != nil {
 			return err
@@ -250,7 +258,7 @@ func runCheck(args []string) error {
 		case r.class == "B":
 			v = tab.Verdict{Label: "not_checked", Reason: "external", Method: tab.Method, Evidence: []tab.Evidence{}}
 		case r.structure == "":
-			continue // waits for struct-v1
+			continue // waits for its structure
 		default:
 			var s tab.Structure
 			if err := json.Unmarshal([]byte(r.structure), &s); err != nil {
@@ -288,10 +296,10 @@ func runCheck(args []string) error {
 	return finishRun(db, run, counts)
 }
 
-// qaLLMStructures loads struct-v1 outputs for PSP-QA (written by llm import).
-func qaLLMStructures(set string) (map[string]tab.Structure, error) {
+// qaLLMStructures loads struct outputs for PSP-QA (written by llm import).
+func qaLLMStructures(set, prompt string) (map[string]tab.Structure, error) {
 	var raw map[string]json.RawMessage
-	if err := readJSON(qaStructFile(set), &raw); err != nil {
+	if err := readJSON(qaStructFile(set, prompt), &raw); err != nil {
 		return nil, err
 	}
 	out := map[string]tab.Structure{}
