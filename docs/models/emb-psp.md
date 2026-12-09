@@ -15,7 +15,7 @@ Model se nezveřejňuje bez pokynu Olina (E6). Do `index/` jde jen tehdy, když 
 
 ## Trénink
 
-MultipleNegativesRankingLoss uvnitř Matryoshky (1024 / 512 / 256), lr 1e-5, dávka 64, 1 průchod, vstup 512 tokenů.
+MultipleNegativesRankingLoss uvnitř Matryoshky (1024 / 512 / 256), lr 1e-5, dávka 32 (64 se do 44 GB nevešla), 1 průchod (1 334 kroků, 2,9 h na L40S), vstup 512 tokenů.
 
 ## Licence výsledku
 
@@ -23,4 +23,8 @@ Apache-2.0. Zdroj textu: „Poslanecká sněmovna PČR, psp.cz“.
 
 ## Měření a omezení
 
-Viz `recon/uc34_emb.json`. Dotazy jsou syntetické. Test podle názvů tisků je na LLM nezávislý, ale měří jen jeden druh hledání.
+Viz `recon/uc34_emb.json`. Recall@10 na testu je 81,7 % proti 54,1 % u výchozího modelu (1024 dimenzí).
+Brána `print@10` neprošla (55,0 proti 56,9), takže `index/` zatím obsahuje vektory výchozího modelu (report/UC34.md).
+
+Dotazy jsou syntetické a model se přizpůsobil jejich stylu: na dotazech podle názvu tisku je mírně horší než výchozí.
+Test podle názvů tisků je na LLM nezávislý, ale měří jen jeden druh hledání.
