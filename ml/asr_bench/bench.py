@@ -102,9 +102,10 @@ def iter_longform():
 
 
 class Model:
-    def __init__(self, name):
+    def __init__(self, name, chunked=False):
         import torch
         self.name = name
+        self.chunked = chunked
         src = MODELS.get(name, name)
         if not torch.cuda.is_available():
             sys.exit("CUDA not available: refusing to run on CPU")
@@ -117,6 +118,10 @@ class Model:
         if name.startswith("fw-") or os.path.exists(os.path.join(src, "model.bin")):
             from faster_whisper import WhisperModel
             self.kind, self.m = "fw", WhisperModel(src, device="cuda", compute_type="float16")
+            if chunked:  # long form as VAD chunks ≤ 30 s without timestamps (fine-tuned models lose timestamp tokens)
+                from faster_whisper import BatchedInferencePipeline
+                self.batched = BatchedInferencePipeline(self.m)
+                self.name = name.rstrip("/") + "@chunks"
         else:
             from transformers import AutoProcessor, WhisperForConditionalGeneration, pipeline
             self.kind = "hf"
@@ -160,6 +165,10 @@ class Model:
         if self.kind == "nemo":  # plain 30 s chunks; no overlap merging
             chunks = [audio[i:i + 30 * SR] for i in range(0, len(audio), 30 * SR)]
             return " ".join(t for k in range(0, len(chunks), 16) for t in self._nemo(chunks[k:k + 16]))
+        if self.kind == "fw" and self.chunked:
+            segs, _ = self.batched.transcribe(audio, language="cs", beam_size=1, batch_size=16, without_timestamps=True,
+                                              condition_on_previous_text=False)
+            return " ".join(s.text.strip() for s in segs)
         if self.kind == "fw":
             segs, _ = self.m.transcribe(audio, language="cs", beam_size=1, vad_filter=True)
             return " ".join(s.text.strip() for s in segs)
@@ -260,17 +269,18 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch", type=int, default=24)
     ap.add_argument("--out", default="recon/uc33_bench.json")
+    ap.add_argument("--chunked", action="store_true", help="faster-whisper long form: batched VAD chunks, no timestamps")
     args = ap.parse_args()
     import torch
     torch.set_num_threads(4)
-    model = Model(args.model)
+    model = Model(args.model, args.chunked)
     res = json.load(open(args.out)) if os.path.exists(args.out) else {}
     for s in args.sets.split(","):
         path, perf = run_set(model, s, args.limit, args.batch)
         r = {**score(path), **perf}
         if args.limit:
             r["limit"] = args.limit
-        res.setdefault(os.path.basename(args.model.rstrip("/")), {})[s] = r
+        res.setdefault(os.path.basename(model.name.rstrip("/")), {})[s] = r
         json.dump(res, open(args.out, "w"), indent=2, ensure_ascii=False)
         print(s, json.dumps(r), flush=True)
 

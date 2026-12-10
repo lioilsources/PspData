@@ -13,14 +13,14 @@ Podklad pro repo Pravdoměru; do něj ho přenese jeho session. Čísla jsou z `
 | faster-whisper large-v3-turbo (CTranslate2, VAD) | 6,25 % | 11,63 % | **13,6 %** | 8,5 % | 0,019 | — | MIT |
 | Whisper large-v3-turbo (transformers) | 6,30 % | 11,71 % | 20,1 % | 8,3 % | 0,008 | 2,6 GB | MIT |
 | NVIDIA Parakeet-tdt-0.6b-v3 (NeMo) | 6,62 % | 12,30 % | 16,8 % | 10,0 % | **0,003** | 8,9 GB | CC BY 4.0 |
-| Whisper turbo doladěný na PSP (T1) | *běží* | *běží* | *běží* | — | — | — | CC BY 4.0 (data) |
+| **Whisper turbo doladěný na PSP (T1), CTranslate2** | **2,07 %** | **8,08 %** | **8,7 %** (dávky VAD) | **2,2 %** | 0,016 | — | CC BY 4.0 (data) |
 
 Sada L: 12 jednacích dnů 2021ps, ~20 h souvislého zvuku, srovnání proti stenozáznamu. Stenozáznam je redigovaný, takže L ukazuje i redakci, ne jen chyby modelu. Na dlouhém záznamu vyhrává faster-whisper s VAD. Pipeline v transformers (kousky 30 s bez časových značek) ztrácí 6 bodů.
 
 - **Doporučení dnes:**
-  - Canary-1b-v2 je nejpřesnější. Potřebuje ale NeMo, které služba `asr` na SPARKu nemá (formát služby je otevřená otázka U7).
-  - Pro faster-whisper je nejlepší volbou doladěný Whisper turbo, až doběhne T1. V pilotu měl po 300 krocích WER 4,3 % na 200 dev segmentech; výchozí model má na dev 5,6 %.
-  - Výsledný model bude ve formátu CTranslate2 float16, který faster-whisper načte přímo.
+  - Doladěný Whisper turbo (T1) je nejpřesnější na všech třech sadách. Je ve formátu CTranslate2 float16, který faster-whisper načte přímo (`$PSP_DATA/models/whisper-psp-turbo/whisper-psp-turbo-ct2`, hash v `recon/uc33_ft.json`).
+  - Dlouhý záznam přepisuj jen v `BatchedInferencePipeline` s `without_timestamps=True`. Model se učil bez časových značek a v sekvenčním režimu faster-whisperu má 22 % WER.
+  - Canary-1b-v2 je druhý nejlepší, ale potřebuje NeMo, které služba `asr` na SPARKu nemá (U7).
 - **Opakovaná slova u krátkých výroků** (známá vada Whisperu) jsou pod 0,5 % segmentů u všech modelů.
 - **Licence dat:** ParCzech4Speech je podle LINDAT CC BY 4.0 (na HF chybně cc-by-2.0, U2). Doladěný model nese uvedení zdroje: ÚFAL MFF UK, LINDAT, FLEURS.
 

@@ -4,7 +4,7 @@ Podklad pro `T-MOBILE_L40S_REPORT.md`; do repa TMobileSandbox ho přenese jeho s
 
 ## 1. Trénink na jedné kartě: Whisper na parlamentní češtině
 
-*Doplní se po doběhnutí T1 (Whisper large-v3-turbo, 758 h dat, 3 průchody, ~22 h GPU).*
+Doladěný Whisper large-v3-turbo snížil WER na sněmovní řeči z 6,3 % na 2,1 % a na celých jednacích dnech proti stenozáznamu z 13,4 % na 8,7 %. Lépe než výchozí model je i na FLEURS (11,7 → 8,1 %). Trénink trval 21,3 h čistého GPU (23,4 h na kartě) a spotřeboval 7,7 kWh, tedy ~1 290 Kč.
 
 - **Data:**
   - ParCzech4Speech po vyřazení testovacích řečníků a filtrech: 732,7 h (273 tis. položek po sloučení na ≤ 28 s).
@@ -22,6 +22,21 @@ Podklad pro `T-MOBILE_L40S_REPORT.md`; do repa TMobileSandbox ho přenese jeho s
   - 607 kroků za hodinu (dávka 16 × 4), VRAM 19,5 GB.
   - Po 300 krocích WER 4,3 % na 200 dev segmentech.
   - Přerušení a navázání z checkpointu funguje.
+- **Běh:**
+  - 13 191 kroků, 3 průchody, 2 274 h zvuku, tedy ~107 h zvuku za hodinu GPU.
+  - Vytížení 97 % při 329 W, špička VRAM 34,5 GB.
+  - Dev WER klesal plynule: 5,6 → 3,7 → 2,9 → 2,35 %. Model ještě nebyl nasycený.
+- **Po doladění** (WER, report/UC33.md):
+
+  | Sada | Výchozí turbo | Doladěný | Canary-1b-v2 |
+  |---|---|---|---|
+  | Sněmovna, krátké úseky (P) | 6,3 % | **2,1 %** | 4,7 % |
+  | FLEURS (F) | 11,7 % | **8,1 %** | 8,7 % |
+  | Celé jednací dny (L) | 13,4 % | **8,7 %** | 14,7 % |
+
+- **Past:**
+  - Fronta posílá SIGTERM celé skupině procesů. Ten zabil workery DataLoaderu a trénink spadl dřív, než uložil checkpoint.
+  - Oprava: workery SIGTERM ignorují a přerušený krok se vrátí.
 
 ## 2. Destilace: velký model označí 20 let projevů, malý se to naučí
 
@@ -75,20 +90,20 @@ Zakódování korpusu trvá 61 min (211 pasáží/s). Doladěný model je ale m�
 
 | Úloha | Hodin GPU | kWh | Hlavní číslo |
 |---|---|---|---|
-| UC33 srovnání ASR (5 modelů) | 1,3 | 0,22 | Canary 4,7 % WER, Whisper turbo 6,3 % |
-| UC33 doladění Whisperu (T1) | *~22* | *~7* | *doplní se* |
+| UC33 srovnání ASR (5 modelů, sady P, F, L) | 3,0 | 0,49 | Canary 4,7 % WER, Whisper turbo 6,3 % |
+| UC33 doladění Whisperu (T1) + měření | 25,2 | 7,96 | WER 6,3 → 2,1 %, dlouhý záznam 13,4 → 8,7 % |
 | UC34 embeddingy (dotazy, kódování, trénink, vyhodnocení) | 6,3 | 1,94 | recall@10 54 → 82 % |
 | UC35 hledání klipů | 0,4 | 0,08 | 95 % věrných klipů nalezeno |
 | UC36 dávka 224 tis. projevů + rozhodčí + destilace | 20,3 | 6,41 | žák 65× rychlejší, 69 % shoda s učitelem |
 | UC38 srovnání modelů a strukturace výroků | 0,7 | 0,23 | 30B-A3B s důkazem 84,6 %; řetězec 97 % |
 | UC39 detektory podvrhů | 1,0 | 0,15 | 1 % FPR → 92 % podvrhů chyceno |
-| **Celkem bez T1** | **~30** | **~9** | ~1 650 Kč |
+| **Celkem** | **~57** | **~17** | ~3 100 Kč |
 
 **Co pak běží doma na malém stroji:**
 - výchozí model pro dotazy a předpočítané vektory (0,8 GB float16);
 - klasifikátor postoje v ONNX int8 na dvou jádrech;
 - kontrola výroků s SQLite;
-- po T1 přepis doladěným Whisperem v CTranslate2.
+- přepis doladěným Whisperem v CTranslate2 (faster-whisper v dávkách VAD).
 
 L40S je potřeba jen na dávky a trénink, ne na provoz.
 

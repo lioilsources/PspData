@@ -178,5 +178,97 @@
       "rtf": 0.007,
       "vram_peak_gb": 9.59
     }
+  },
+  "whisper-psp-turbo-hf": {
+    "P": {
+      "segments": 5123,
+      "wer": 2.54,
+      "wer_no_digit": 2.08,
+      "cer": 0.99,
+      "short": {
+        "segments": 1674,
+        "wer": 2.22,
+        "double_words_pct": 0.06
+      },
+      "rtf": 0.0074,
+      "vram_peak_gb": 2.58
+    },
+    "F": {
+      "segments": 723,
+      "wer": 8.11,
+      "wer_no_digit": 7.65,
+      "cer": 4.68,
+      "short": {
+        "segments": 8,
+        "wer": 16.18,
+        "double_words_pct": 0.0
+      },
+      "rtf": 0.0047,
+      "vram_peak_gb": 2.58
+    },
+    "L": {
+      "segments": 12,
+      "wer": 9.29,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0045,
+      "vram_peak_gb": 2.23
+    }
+  },
+  "whisper-psp-turbo-ct2": {
+    "P": {
+      "segments": 5123,
+      "wer": 2.07,
+      "wer_no_digit": 2.01,
+      "cer": 0.63,
+      "short": {
+        "segments": 1674,
+        "wer": 2.22,
+        "double_words_pct": 0.06
+      },
+      "rtf": 0.0157,
+      "vram_peak_gb": 0.0
+    },
+    "F": {
+      "segments": 723,
+      "wer": 8.08,
+      "wer_no_digit": 7.52,
+      "cer": 2.37,
+      "short": {
+        "segments": 8,
+        "wer": 14.71,
+        "double_words_pct": 0.0
+      },
+      "rtf": 0.0106,
+      "vram_peak_gb": 0.0
+    },
+    "L": {
+      "segments": 12,
+      "wer": 21.97,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.015,
+      "vram_peak_gb": 0.0
+    }
+  },
+  "whisper-psp-turbo-ct2@chunks": {
+    "L": {
+      "segments": 12,
+      "wer": 8.68,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0076,
+      "vram_peak_gb": 0.0
+    }
+  },
+  "fw-turbo@chunks": {
+    "L": {
+      "segments": 12,
+      "wer": 13.44,
+      "wer_no_digit": null,
+      "cer": null,
+      "rtf": 0.0065,
+      "vram_peak_gb": 0.0
+    }
   }
 }

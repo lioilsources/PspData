@@ -1,6 +1,12 @@
 # whisper-psp-turbo — MODEL_CARD (návrh)
 
-Model se nezveřejňuje bez pokynu Olina (E6). Čísla doplní `report/UC33.md` po dokončení T1.
+Model se nezveřejňuje bez pokynu Olina (E6). Podrobnosti jsou v `report/UC33.md`.
+
+Soubory (`$PSP_DATA/models/whisper-psp-turbo/`):
+- `whisper-psp-turbo-hf/`: safetensors fp16, 1,6 GB;
+- `whisper-psp-turbo-ct2/`: CTranslate2 float16, 1,6 GB.
+
+Hashe jsou v `recon/uc33_ft.json`.
 
 ## Základ
 
@@ -23,11 +29,25 @@ Model nebyl trénován na `moravianai/CzechSpeech` ani na jeho datech (CC BY-NC,
 CC BY 4.0. Uvádějte: „ParCzech4Speech 1.0, AudioPSP 24.01 (ÚFAL MFF UK, LINDAT), FLEURS (Google);
 Poslanecká sněmovna PČR, psp.cz“.
 
+## Trénink
+
+13 191 kroků (3 průchody, dávka 16 × 4, lr 1e-5, zahřívání 500), checkpoint z kroku 13 000. Dev WER 5,58 → 2,35 %. Spotřeba 21,3 h GPU a 7,7 kWh na jedné L40S.
+
 ## Měření
+
+| Sada | Výchozí turbo | Tento model (CTranslate2) |
+|---|---|---|
+| P (ParCzech4Speech test, řečníci mimo trénink) | 6,25 % | 2,07 % |
+| P pod 4 s | 8,50 % | 2,22 % |
+| F (FLEURS cs) | 11,63 % | 8,08 % |
+| L (12 dnů 2021ps proti stenozáznamu, dávky VAD) | 13,44 % | 8,68 % |
+
 
 Viz `recon/uc33_bench.json` (WER, WER bez číslic, CER, RTF, VRAM; sady P, P-short, F, L) a `recon/uc33_ft.json`.
 
 ## Omezení
+
+- **Časové značky:** model se je neučil. Dlouhý záznam přepisuj přes faster-whisper `BatchedInferencePipeline` s `without_timestamps=True`. Sekvenční režim, který posouvá okno podle časových značek, má na L 22 % WER.
 
 - Stenozáznam je redigovaný, takže WER proti němu (sada L) zahrnuje i redakci, nejen chyby modelu.
 - Číslovky se nepřevádějí. WER se proto uvádí i bez segmentů s číslicemi.
