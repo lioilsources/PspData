@@ -124,13 +124,13 @@ type stanceRow struct {
 	batch, judge string
 }
 
-func stanceLabelsFor(db *sql.DB, ids []int64) ([]stanceRow, error) {
+func stanceLabelsFor(db *sql.DB, ids []int64, batchOnly bool) ([]stanceRow, error) {
 	var out []stanceRow
 	for _, id := range ids {
 		r := stanceRow{utt: id}
 		db.QueryRow(`SELECT label FROM stance WHERE utterance = ? AND superseded_by IS NULL ORDER BY run_id DESC LIMIT 1`, id).Scan(&r.batch)
 		db.QueryRow(`SELECT label FROM silver WHERE kind = 'stance' AND item = ?`, fmt.Sprint(id)).Scan(&r.judge)
-		if r.batch != "" && r.judge != "" {
+		if r.batch != "" && (r.judge != "" || batchOnly) {
 			out = append(out, r)
 		}
 	}
@@ -140,11 +140,17 @@ func stanceLabelsFor(db *sql.DB, ids []int64) ([]stanceRow, error) {
 // evalSheet writes the blind annotation sheet: 100 units where batch and judge disagree,
 // 100 random where they agree. No model labels in the sheet.
 func evalSheet(db *sql.DB, args []string) error {
+	fs := flag.NewFlagSet("eval sheet", flag.ContinueOnError)
+	// 2025ps has no judge labels: -random N takes N units with a batch label, stratified by the sample order
+	random := fs.Int("random", 0, "units with only a batch label (no judge needed)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
 	ids, err := readSample()
 	if err != nil {
 		return fmt.Errorf("run psp eval sample first: %w", err)
 	}
-	rows, err := stanceLabelsFor(db, ids)
+	rows, err := stanceLabelsFor(db, ids, *random > 0)
 	if err != nil {
 		return err
 	}
@@ -157,12 +163,19 @@ func evalSheet(db *sql.DB, args []string) error {
 		}
 	}
 	rng := rand.New(rand.NewSource(136))
+	if *random > 0 {
+		dis, agr = nil, rows
+		rng.Shuffle(len(agr), func(i, j int) { agr[i], agr[j] = agr[j], agr[i] })
+		if len(agr) > *random {
+			agr = agr[:*random]
+		}
+	}
 	rng.Shuffle(len(dis), func(i, j int) { dis[i], dis[j] = dis[j], dis[i] })
 	rng.Shuffle(len(agr), func(i, j int) { agr[i], agr[j] = agr[j], agr[i] })
 	if len(dis) > 100 {
 		dis = dis[:100]
 	}
-	if len(agr) > 100 {
+	if len(agr) > 100 && *random == 0 {
 		agr = agr[:100]
 	}
 	sel := append(append([]stanceRow{}, dis...), agr...)
