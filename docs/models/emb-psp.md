@@ -1,6 +1,6 @@
 # emb-psp — MODEL_CARD (návrh)
 
-Model se nezveřejňuje bez pokynu Olina (E6). Do `index/` jde jen tehdy, když splní brány z plánu 2 §7.2. Jinak tam jdou vektory základního modelu.
+Olin rozhodl o nasazení do `index/` navzdory bráně `print@10` a o zveřejnění (E6), obojí 11. 12. 2026.
 
 ## Základ
 
@@ -24,7 +24,7 @@ Apache-2.0. Zdroj textu: „Poslanecká sněmovna PČR, psp.cz“.
 ## Měření a omezení
 
 Viz `recon/uc34_emb.json`. Recall@10 na testu je 81,7 % proti 54,1 % u výchozího modelu (1024 dimenzí).
-Brána `print@10` neprošla (55,0 proti 56,9), takže `index/` zatím obsahuje vektory výchozího modelu (report/UC34.md).
+Brána `print@10` neprošla (55,0 proti 56,9). `index/` přesto obsahuje vektory tohoto modelu (512 dimenzí), podle rozhodnutí Olina (report/UC34.md).
 
 Dotazy jsou syntetické a model se přizpůsobil jejich stylu: na dotazech podle názvu tisku je mírně horší než výchozí.
 Test podle názvů tisků je na LLM nezávislý, ale měří jen jeden druh hledání.

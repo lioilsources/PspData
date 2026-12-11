@@ -151,7 +151,9 @@ def main():
     out = os.path.join(DATA, cfg.get("out", "models/whisper-psp-turbo/run"))
     os.makedirs(out, exist_ok=True)
     last = ckpts(out)[-1] if (args.resume and ckpts(out)) else None
-    src = os.path.join(out, last) if last else cfg["base"]
+    # "init": continue from earlier weights (path under $PSP_DATA) with a fresh optimizer and schedule
+    init = os.path.join(DATA, cfg["init"]) if cfg.get("init") else cfg["base"]
+    src = os.path.join(out, last) if last else init
     proc = AutoProcessor.from_pretrained(cfg["base"])
     model = WhisperForConditionalGeneration.from_pretrained(src, torch_dtype=torch.float32).to("cuda")
     model.config.apply_spec_augment, model.config.mask_time_prob = True, cfg.get("mask_time_prob", 0.05)
@@ -189,7 +191,7 @@ def main():
 
     def order(epoch):
         idx = list(range(len(train)))
-        random.Random(33 + epoch).shuffle(idx)
+        random.Random(cfg.get("seed", 33) + epoch).shuffle(idx)
         return idx
 
     idx = order(state["epoch"])
