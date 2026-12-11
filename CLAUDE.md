@@ -8,4 +8,4 @@
 - Gate: `go vet ./... && go build ./... && go test ./...`.
 - Dvě databáze: `psp.sqlite` = zrcadlo PSP (staví se do `.new`, pak přejmenuje), `app.sqlite` = odvozená data s migracemi v `internal/store/migrations` (nasazenou migraci needitovat).
 - Odchylka od lang.md: sloupce a klíče převzaté z PSP mají názvy z dokumentace PSP (`id_osoba`, `id_tisk`, `id_hlasovani`, `id_bod`, `id_steno`, `schuze`, `turn`), aby šly spojovat s `psp.sqlite`.
-- Repo je zatím jen lokální; název a veřejnost rozhodne Olin.
+- Repo je veřejné (`lioilsources/PspData`): platí `public-repo.md`, žádné názvy disků, strojů ani interní adresy.
