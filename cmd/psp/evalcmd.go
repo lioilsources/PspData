@@ -50,10 +50,12 @@ func evalSample(db *sql.DB, args []string) error {
 	fs := flag.NewFlagSet("eval sample", flag.ContinueOnError)
 	n := fs.Int("n", 600, "units")
 	seed := fs.Int64("seed", 36, "seed")
+	// 2025ps only keeps the sample out of the student's training data (plan 2, §11: train ends with 2021ps)
+	obd := fs.String("obdobi", "2021ps,2025ps", "comma-separated periods")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	units, err := loadUnits(db, []string{"2021ps", "2025ps"}, "")
+	units, err := loadUnits(db, strings.Split(*obd, ","), "")
 	if err != nil {
 		return err
 	}
