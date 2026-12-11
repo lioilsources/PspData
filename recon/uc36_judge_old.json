@@ -1,0 +1,42 @@
+{
+ "setup": "judge-v1 on profile A (qwen3-32b) over 300 units per period (seed 36) vs. the batch model (qwen3-30b-a3b, extract-v1); missing batch row = none",
+ "gpu": {
+  "seconds": 621,
+  "gpu_util_avg": 99.7,
+  "power_avg_w": 344.8,
+  "energy_wh": 59.5,
+  "items": 1200
+ },
+ "by_period": {
+  "2006ps": {
+   "n": 300,
+   "agreement_all_labels_pct": 53.0,
+   "judge_polar_n": 152,
+   "polar_agreement_pct": 78.3,
+   "opposite_polarity": 3
+  },
+  "2010ps": {
+   "n": 300,
+   "agreement_all_labels_pct": 52.7,
+   "judge_polar_n": 149,
+   "polar_agreement_pct": 77.9,
+   "opposite_polarity": 1
+  },
+  "2013ps": {
+   "n": 300,
+   "agreement_all_labels_pct": 45.7,
+   "judge_polar_n": 121,
+   "polar_agreement_pct": 67.8,
+   "opposite_polarity": 5
+  },
+  "2017ps": {
+   "n": 300,
+   "agreement_all_labels_pct": 45.3,
+   "judge_polar_n": 136,
+   "polar_agreement_pct": 64.0,
+   "opposite_polarity": 3
+  }
+ },
+ "largest_disagreement": "batch neutral vs judge none: 191 of 1200 (label boundary, not polarity)",
+ "alignment_counts_note": "see recon/uc36_alignment.json"
+}

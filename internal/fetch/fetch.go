@@ -18,13 +18,11 @@ import (
 	"time"
 )
 
-const UserAgent = "PspData-recon/0.1 (+https://olin.now)"
+const UserAgent = "PspData/1.0 (+https://olin.now)"
 
-// Budget caps from the recon plan (A3).
-const (
-	TotalCap = 5 << 30
-	AudioCap = 1 << 30
-)
+// AudioCap limits audio downloads over the lifetime of budget.json (recon plan A3).
+// The total recon cap no longer applies; each run is limited by Client.RunCap instead.
+const AudioCap = 1 << 30
 
 var ErrBudget = errors.New("download budget exceeded")
 var ErrBackoff = errors.New("server asked to back off twice (429/503); stopping this part")
@@ -54,6 +52,9 @@ type Client struct {
 	backoffs    int
 	budget      budgetFile
 	BackoffWait time.Duration
+	// RunCap limits bytes downloaded by this process (0 = no per-run limit).
+	RunCap  int64
+	runUsed int64
 }
 
 func New(budgetPath string) *Client {
@@ -98,6 +99,7 @@ func (c *Client) account(cat string, n int64) error {
 	defer c.mu.Unlock()
 	c.budget.Total += n
 	c.budget.ByCat[cat] += n
+	c.runUsed += n
 	if c.BudgetPath != "" {
 		_ = os.MkdirAll(filepath.Dir(c.BudgetPath), 0o755)
 		b, _ := json.MarshalIndent(c.budget, "", "  ")
@@ -109,8 +111,8 @@ func (c *Client) account(cat string, n int64) error {
 func (c *Client) checkBudget(cat string, expect int64) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.budget.Total+expect > TotalCap {
-		return ErrBudget
+	if c.RunCap > 0 && c.runUsed+expect > c.RunCap {
+		return fmt.Errorf("%w: per-run cap %d MB", ErrBudget, c.RunCap>>20)
 	}
 	if cat == "audio" && c.budget.ByCat["audio"]+expect > AudioCap {
 		return ErrBudget

@@ -1,0 +1,59 @@
+:root {
+	--paper: #f3f4f1;
+	--sheet: #fbfbf9;
+	--ink: #1e2430;
+	--ink-2: #5a6170;
+	--rule: #c9cdd3;
+	--link: #2b4c7e;
+	--marker: #f2e27a;
+	--ok: #2f6b4f;
+	--bad: #a33a2b;
+	--unk: #7a6a3a;
+	--bar: #3f5873;
+	--serif: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Sitka Text', Cambria, Georgia, serif;
+	--sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--margin: 11rem;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #161a20;
+		--sheet: #1c2129;
+		--ink: #e6e8ec;
+		--ink-2: #a2a9b6;
+		--rule: #39404c;
+		--link: #9db8e0;
+		--marker: #6b5f1c;
+		--ok: #7cc3a0;
+		--bad: #ec8f80;
+		--unk: #d4c08a;
+		--bar: #8fa8c4;
+		color-scheme: dark;
+	}
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--sans); }
+body { margin: 0; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+	outline: 3px solid var(--link); outline-offset: 2px;
+}
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.5rem; font-weight: 650; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; margin: 2.2rem 0 0.6rem; font-weight: 650; }
+h3 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+p { max-width: 68ch; }
+.muted { color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+mark { background: var(--marker); color: inherit; padding: 0.05em 0.1em; border-radius: 2px; }
+blockquote, .steno { font-family: var(--serif); font-size: 1.06rem; line-height: 1.65; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.35rem 0.8rem 0.35rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 0.9rem; }
+td.r, th.r { text-align: right; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type='search'], input[type='text'], input[type='date'], select, textarea {
+	background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 0.45rem 0.6rem;
+}
+button { background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; padding: 0.5rem 1rem; cursor: pointer; }
+button.quiet { background: transparent; color: var(--link); padding: 0.5rem 0.2rem; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

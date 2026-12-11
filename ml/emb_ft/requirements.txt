@@ -1,0 +1,5 @@
+# venv /cold/venvs/emb (uv, torch from the cu128 index)
+torch==2.9.*
+sentence-transformers>=5.1
+transformers>=4.57,<5
+numpy>=2.0

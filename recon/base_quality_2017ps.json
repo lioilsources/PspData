@@ -1,0 +1,128 @@
+{
+  "gates": [
+    {
+      "name": "parts_without_speech (parse errors)",
+      "value": 0,
+      "target": "0",
+      "pass": true
+    },
+    {
+      "name": "parts_empty_published",
+      "value": 0,
+      "target": "measure"
+    },
+    {
+      "name": "parts_parsed",
+      "value": 11961,
+      "target": "= steno index (11961)",
+      "pass": true
+    },
+    {
+      "name": "parts_vs_recon",
+      "value": 11961,
+      "target": "11961 ± 1 %",
+      "pass": true
+    },
+    {
+      "name": "chars_million",
+      "value": 83.33,
+      "target": "measure"
+    },
+    {
+      "name": "speeches",
+      "value": 85101,
+      "target": "measure"
+    },
+    {
+      "name": "speeches_without_id_osoba_pct (all parts)",
+      "value": 1.48,
+      "target": "measure"
+    },
+    {
+      "name": "speeches_without_id_osoba_pct",
+      "value": 1.25,
+      "target": "≤ 1 (parts with rec)",
+      "pass": false
+    },
+    {
+      "name": "continuations_linked_pct",
+      "value": 81.99,
+      "target": "measure"
+    },
+    {
+      "name": "href_header_with_first_name_only (surname changed)",
+      "value": 0,
+      "target": "measure"
+    },
+    {
+      "name": "label_contains_surname_pct",
+      "value": 100,
+      "target": "≥ 95",
+      "pass": true
+    },
+    {
+      "name": "speeches_with_id_bod_pct",
+      "value": 91.49,
+      "target": "≥ 0",
+      "pass": true
+    },
+    {
+      "name": "parts_waiting_for_rec",
+      "value": 969,
+      "target": "measure"
+    },
+    {
+      "name": "speeches_with_id_tisk_pct",
+      "value": 61.46,
+      "target": "measure"
+    },
+    {
+      "name": "mp_speeches_with_club_pct",
+      "value": 100,
+      "target": "measure"
+    },
+    {
+      "name": "u2060_in_text",
+      "value": 0,
+      "target": "0",
+      "pass": true
+    },
+    {
+      "name": "parts_with_audio_window_pct",
+      "value": 93.71,
+      "target": "measure"
+    }
+  ],
+  "rec_druh_fill_o9": [
+    {
+      "druh": 2,
+      "n": 270
+    },
+    {
+      "druh": 3,
+      "n": 1403
+    },
+    {
+      "druh": 4,
+      "n": 41928
+    },
+    {
+      "druh": 5,
+      "n": 39509
+    }
+  ],
+  "roles": [
+    {
+      "n": 42771,
+      "role": "chair"
+    },
+    {
+      "n": 40724,
+      "role": "mp"
+    },
+    {
+      "n": 1606,
+      "role": "other"
+    }
+  ]
+}

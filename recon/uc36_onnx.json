@@ -1,0 +1,98 @@
+{
+ "mmbert": {
+  "student": "jhu-clsp/mmBERT-base",
+  "n": 300,
+  "threads": 2,
+  "label_agreement_int8_vs_torch_pct": 68.0,
+  "label_agreement_fp32_vs_torch_pct": 100.0,
+  "accuracy_vs_teacher_pct": {
+   "torch": 68.0,
+   "int8": 56.0,
+   "fp32": 68.0
+  },
+  "gate_99": false,
+  "cpu_int8_speeches_per_s": 1.47,
+  "cpu_fp32_speeches_per_s": 0.83,
+  "onnx_fp32_mb": 1173.7,
+  "peak_rss_mb": 7814.3,
+  "onnx_mb": 294.9,
+  "labels": [
+   "for",
+   "against",
+   "conditional",
+   "neutral",
+   "unclear",
+   "none"
+  ],
+  "bench_only_int8": {
+   "student": "jhu-clsp/mmBERT-base",
+   "variant": "int8",
+   "n": 100,
+   "threads": 2,
+   "cpu_speeches_per_s": 1.56,
+   "median_tokens": 498,
+   "rss_before_model_mb": 1198.0,
+   "peak_rss_mb": 1741.6,
+   "affinity_cpus": 2
+  },
+  "bench_only_fp32": {
+   "student": "jhu-clsp/mmBERT-base",
+   "variant": "fp32",
+   "n": 100,
+   "threads": 2,
+   "cpu_speeches_per_s": 0.83,
+   "median_tokens": 498,
+   "rss_before_model_mb": 1198.1,
+   "peak_rss_mb": 3135.9,
+   "affinity_cpus": 2
+  }
+ },
+ "xlmr": {
+  "student": "FacebookAI/xlm-roberta-large",
+  "n": 300,
+  "threads": 2,
+  "label_agreement_int8_vs_torch_pct": 85.33,
+  "label_agreement_fp32_vs_torch_pct": 100.0,
+  "accuracy_vs_teacher_pct": {
+   "torch": 69.0,
+   "int8": 66.7,
+   "fp32": 69.0
+  },
+  "gate_99": false,
+  "cpu_int8_speeches_per_s": 2.35,
+  "cpu_fp32_speeches_per_s": 0.69,
+  "onnx_fp32_mb": 2136.3,
+  "peak_rss_mb": 11517.9,
+  "onnx_mb": 536.7,
+  "labels": [
+   "for",
+   "against",
+   "conditional",
+   "neutral",
+   "unclear",
+   "none"
+  ],
+  "bench_only_int8": {
+   "student": "FacebookAI/xlm-roberta-large",
+   "variant": "int8",
+   "n": 100,
+   "threads": 2,
+   "cpu_speeches_per_s": 2.15,
+   "median_tokens": 405,
+   "rss_before_model_mb": 1387.8,
+   "peak_rss_mb": 1899.1,
+   "affinity_cpus": 2
+  },
+  "bench_only_fp32": {
+   "student": "FacebookAI/xlm-roberta-large",
+   "variant": "fp32",
+   "n": 100,
+   "threads": 2,
+   "cpu_speeches_per_s": 0.62,
+   "median_tokens": 405,
+   "rss_before_model_mb": 1387.9,
+   "peak_rss_mb": 2437.0,
+   "affinity_cpus": 2
+  }
+ }
+}

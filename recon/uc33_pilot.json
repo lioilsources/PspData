@@ -1,0 +1,17 @@
+{
+ "baseline_dev_wer": 5.578,
+ "baseline_eval_s": 65.6,
+ "sigterm_step": 100,
+ "resumed_from_step": 100,
+ "steps": 300,
+ "loss_first_50": 0.1027,
+ "loss_last_50": 0.1024,
+ "steps_per_h": 607.5,
+ "vram_peak_gb": 19.54,
+ "dev200_wer_after": 4.317,
+ "batch": 16,
+ "accum": 4,
+ "train_items": 281408,
+ "steps_per_epoch": 4397,
+ "hours_for_3_epochs": 21.7
+}

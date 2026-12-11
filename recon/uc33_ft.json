@@ -1,0 +1,263 @@
+{
+ "base": "openai/whisper-large-v3-turbo",
+ "steps": 13191,
+ "epochs": 3,
+ "steps_per_epoch": 4397,
+ "best_step": 13000,
+ "best_dev_wer": 2.351,
+ "dev_evals": [
+  {
+   "step": 0,
+   "dev_wer": 5.578
+  },
+  {
+   "step": 1000,
+   "dev_wer": 4.256
+  },
+  {
+   "step": 2000,
+   "dev_wer": 3.735
+  },
+  {
+   "step": 3000,
+   "dev_wer": 3.276
+  },
+  {
+   "step": 4000,
+   "dev_wer": 3.171
+  },
+  {
+   "step": 5000,
+   "dev_wer": 3.067
+  },
+  {
+   "step": 6000,
+   "dev_wer": 2.865
+  },
+  {
+   "step": 7000,
+   "dev_wer": 2.824
+  },
+  {
+   "step": 8000,
+   "dev_wer": 2.782
+  },
+  {
+   "step": 9000,
+   "dev_wer": 2.629
+  },
+  {
+   "step": 10000,
+   "dev_wer": 2.587
+  },
+  {
+   "step": 11000,
+   "dev_wer": 2.42
+  },
+  {
+   "step": 12000,
+   "dev_wer": 2.469
+  },
+  {
+   "step": 13000,
+   "dev_wer": 2.351
+  }
+ ],
+ "train_items": 281408,
+ "train_hours": 758.0,
+ "audio_hours_processed": 2274,
+ "gpu_hours_steps": 21.27,
+ "wall_hours_on_gpu": 23.39,
+ "energy_kwh": 7.7,
+ "power_avg_w": 329.1,
+ "vram_peak_gb": 34.5,
+ "qctl_starts": 11,
+ "lost_to_preemption_note": "preemptions before commit 3f83cb6 crashed (DataLoader workers got SIGTERM) and resumed from the last 500-step checkpoint; about 1.5 GPU-h repeated",
+ "cost_czk_at_55_per_h": 1286,
+ "files": {
+  "hf_fp16": {
+   "path": "models/whisper-psp-turbo/whisper-psp-turbo-hf/model.safetensors",
+   "sha256": "678aa59e3dfd54ee11269c42b01b49323d0eabe52bc9239b18ec2e7ed51b1f18",
+   "size_gb": 1.6
+  },
+  "ct2_float16": {
+   "path": "models/whisper-psp-turbo/whisper-psp-turbo-ct2/model.bin",
+   "sha256": "c754db850bd7e0868cd03b0664d74e9047e3a274686bb191d701e1083348c73d",
+   "size_gb": 1.6
+  }
+ },
+ "before_after": {
+  "hf-turbo": {
+   "F": {
+    "segments": 723,
+    "wer": 11.71,
+    "wer_no_digit": 11.15,
+    "cer": 3.23,
+    "short": {
+     "segments": 8,
+     "wer": 29.41,
+     "double_words_pct": 0.0
+    },
+    "rtf": 0.0048,
+    "vram_peak_gb": 2.58
+   },
+   "P": {
+    "segments": 5123,
+    "wer": 6.3,
+    "wer_no_digit": 6.13,
+    "cer": 1.87,
+    "short": {
+     "segments": 1674,
+     "wer": 8.26,
+     "double_words_pct": 0.36
+    },
+    "rtf": 0.0078,
+    "vram_peak_gb": 2.58
+   },
+   "L": {
+    "segments": 12,
+    "wer": 20.1,
+    "wer_no_digit": null,
+    "cer": null,
+    "rtf": 0.0045,
+    "vram_peak_gb": 2.23
+   }
+  },
+  "fw-turbo": {
+   "F": {
+    "segments": 723,
+    "wer": 11.63,
+    "wer_no_digit": 11.08,
+    "cer": 3.23,
+    "short": {
+     "segments": 8,
+     "wer": 35.29,
+     "double_words_pct": 0.0
+    },
+    "rtf": 0.0134,
+    "vram_peak_gb": 0.0
+   },
+   "P": {
+    "segments": 5123,
+    "wer": 6.25,
+    "wer_no_digit": 6.15,
+    "cer": 1.72,
+    "short": {
+     "segments": 1674,
+     "wer": 8.5,
+     "double_words_pct": 0.3
+    },
+    "rtf": 0.0193,
+    "vram_peak_gb": 0.0
+   },
+   "L": {
+    "segments": 12,
+    "wer": 13.6,
+    "wer_no_digit": null,
+    "cer": null,
+    "rtf": 0.0155,
+    "vram_peak_gb": 0.0
+   }
+  },
+  "fw-turbo@chunks": {
+   "L": {
+    "segments": 12,
+    "wer": 13.44,
+    "wer_no_digit": null,
+    "cer": null,
+    "rtf": 0.0065,
+    "vram_peak_gb": 0.0
+   }
+  },
+  "whisper-psp-turbo-hf": {
+   "P": {
+    "segments": 5123,
+    "wer": 2.54,
+    "wer_no_digit": 2.08,
+    "cer": 0.99,
+    "short": {
+     "segments": 1674,
+     "wer": 2.22,
+     "double_words_pct": 0.06
+    },
+    "rtf": 0.0074,
+    "vram_peak_gb": 2.58
+   },
+   "F": {
+    "segments": 723,
+    "wer": 8.11,
+    "wer_no_digit": 7.65,
+    "cer": 4.68,
+    "short": {
+     "segments": 8,
+     "wer": 16.18,
+     "double_words_pct": 0.0
+    },
+    "rtf": 0.0047,
+    "vram_peak_gb": 2.58
+   },
+   "L": {
+    "segments": 12,
+    "wer": 9.29,
+    "wer_no_digit": null,
+    "cer": null,
+    "rtf": 0.0045,
+    "vram_peak_gb": 2.23
+   }
+  },
+  "whisper-psp-turbo-ct2": {
+   "P": {
+    "segments": 5123,
+    "wer": 2.07,
+    "wer_no_digit": 2.01,
+    "cer": 0.63,
+    "short": {
+     "segments": 1674,
+     "wer": 2.22,
+     "double_words_pct": 0.06
+    },
+    "rtf": 0.0157,
+    "vram_peak_gb": 0.0
+   },
+   "F": {
+    "segments": 723,
+    "wer": 8.08,
+    "wer_no_digit": 7.52,
+    "cer": 2.37,
+    "short": {
+     "segments": 8,
+     "wer": 14.71,
+     "double_words_pct": 0.0
+    },
+    "rtf": 0.0106,
+    "vram_peak_gb": 0.0
+   },
+   "L": {
+    "segments": 12,
+    "wer": 21.97,
+    "wer_no_digit": null,
+    "cer": null,
+    "rtf": 0.015,
+    "vram_peak_gb": 0.0
+   }
+  },
+  "whisper-psp-turbo-ct2@chunks": {
+   "L": {
+    "segments": 12,
+    "wer": 8.68,
+    "wer_no_digit": null,
+    "cer": null,
+    "rtf": 0.0076,
+    "vram_peak_gb": 0.0
+   }
+  }
+ },
+ "gates": {
+  "P_wer_le_4": true,
+  "F_wer_le_base_plus_0_5": true,
+  "L_wer_below_11_8": "yes for transformers (9.29) and CT2 chunked (8.68); no for CT2 sequential (21.97)",
+  "P_short_double_words_le_base": true,
+  "ct2_vs_hf_le_0_2": "F 0.03; P 0.47 explained by one HF repetition loop (+260 words on 0000003331)"
+ },
+ "heldout_speakers_note": "all 59 dev/test speakers were removed from training, so every P segment is a speaker not in training"
+}

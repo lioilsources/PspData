@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "2006ps": {
+      "abstained": 177,
+      "differ": 314,
+      "match": 1342,
+      "no_final_vote": 2995,
+      "not_mp": 220,
+      "not_voted": 757,
+      "unclear": 1322
+    },
+    "2010ps": {
+      "abstained": 130,
+      "differ": 257,
+      "match": 1453,
+      "no_final_vote": 2472,
+      "not_mp": 178,
+      "not_voted": 709,
+      "unclear": 1121
+    },
+    "2013ps": {
+      "abstained": 682,
+      "differ": 607,
+      "match": 1843,
+      "no_final_vote": 2759,
+      "not_mp": 75,
+      "not_voted": 844,
+      "unclear": 1785
+    },
+    "2017ps": {
+      "abstained": 592,
+      "differ": 460,
+      "match": 1719,
+      "no_final_vote": 3319,
+      "not_mp": 111,
+      "not_voted": 726,
+      "unclear": 1408
+    }
+  },
+  "note": "pairs = (person, print) with a stance row; labels per plan 1 §11.4; not_mp = speaker is not an MP of the period",
+  "run_id": 27
+}
