@@ -1,34 +1,66 @@
-# stance-psp — MODEL_CARD (návrh)
+---
+language: cs
+license: mit
+base_model: FacebookAI/xlm-roberta-large
+library_name: transformers
+pipeline_tag: text-classification
+tags: [stance-detection, czech, parliament, onnx]
+---
 
-Klasifikátor postoje řečníka k tisku v jednom vystoupení. Má šest tříd: `for | against | conditional | neutral | unclear | none`.
-Nenasazuje se, dokud není změřen proti zlatému vzorku (E8). Nezveřejňuje se bez pokynu (E6).
+# stance-psp-xlmr
 
-## Základ
+Postoj řečníka k projednávanému tisku v jednom vystoupení v Poslanecké sněmovně PČR. Šest tříd: `for | against | conditional | neutral | unclear | none`.
 
-- Doporučený: `FacebookAI/xlm-roberta-large` (MIT), 512 tokenů (začátek a konec projevu). Na test-A má macro-F1 63,0 a ECE 0,087.
-- Srovnání: `jhu-clsp/mmBERT-base` (MIT), vstup až 2 560 tokenů. Na test-A má macro-F1 61,8, ale int8 ho poškozuje.
+**Výzkumný model:** měřený je jen proti štítkům učitele (LLM), ne proti ručním štítkům. Nepoužívejte ho k hodnocení konkrétních lidí.
 
-## Data
+## Použití
 
-- Štítky učitele z dávky `extract-v1` (Qwen3-30B-A3B-Instruct-2507) nad stenozáznamy Poslanecké sněmovny PČR (psp.cz).
-- Štítky `for` a `against` se do tréninku berou jen s confidence ≥ 0,8.
-- Vstup: název bodu, název tisku a text projevu. **Bez jména a klubu řečníka.**
-- Dělení po schůzích: test-A jsou jiné schůze téhož období, test-B je celé 2025ps (posun v čase). Zlatý vzorek se do tréninku nikdy nedostane.
+Vstup má tvar `Bod: <název bodu>\nTisk: sněmovní tisk <číslo> – <název>\n\n<text projevu>`, bez jména a klubu řečníka. Model bere 512 tokenů. Delší vstup se při tréninku zkracoval na začátek a konec, takže běžné oříznutí konce dá horší výsledek:
 
-## Měření
+```python
+import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+name = "Ol1n/stance-psp-xlmr"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForSequenceClassification.from_pretrained(name).eval()
 
-`recon/uc36_distill.json`: makro-F1 proti učiteli, přesnost for/against proti zlatu, rozptyl mezi kluby a ECE.
-`recon/uc36_onnx.json`: shoda ONNX int8 a float32 s PyTorch, přesnost proti učiteli, rychlost a paměť na 2 jádrech.
-Zlatý vzorek zatím není, takže brány pro použití (pro/proti proti zlatu, třída V, rozptyl mezi kluby) nejsou změřené.
+def encode(text, keep=510):
+    x = tok(text, add_special_tokens=False)["input_ids"]
+    if len(x) > keep:
+        x = x[: keep // 2] + x[-(keep - keep // 2):]
+    return torch.tensor([[tok.cls_token_id] + x + [tok.sep_token_id]])
+
+ids = encode("Bod: …\nTisk: sněmovní tisk 1 – …\n\nVážené kolegyně, …")
+with torch.no_grad():
+    p = model(input_ids=ids, attention_mask=torch.ones_like(ids)).logits.softmax(-1)[0]
+print({model.config.id2label[i]: round(v, 3) for i, v in enumerate(p.tolist())})
+```
 
 ## Soubory
 
-`$PSP_DATA/models/stance-psp/<žák>/`:
-- `best/` — PyTorch a tokenizer;
-- `model.onnx` + `model.onnx.data` — float32;
-- `model.int8.onnx` — dynamická int8, po kanálech; u XLM-R stojí 2,3 bodu přesnosti, u mmBERT 12.
+- `model.safetensors`: PyTorch.
+- `onnx/model.onnx` a `onnx/model.onnx.data`: float32, štítky shodné s PyTorchem na 300 projevech.
+- `onnx/model.int8.onnx`: dynamická int8. Se štítky PyTorchu se shoduje jen v 85 % a stojí 2,3 bodu přesnosti, na 2 jádrech CPU zvládne 2,2 projevu/s.
+
+## Data
+
+- 78 506 projevů 2006–2025 ze stenozáznamů (psp.cz), štítky učitele Qwen3-30B-A3B-Instruct-2507.
+- Štítky `for` a `against` jen s jistotou učitele ≥ 0,8.
+- Dělení po schůzích: test-A jsou jiné schůze týchž období, test-B je celé období od roku 2025.
+
+## Měření proti učiteli
+
+| Sada | n | Macro-F1 | Přesnost | ECE |
+|---|---|---|---|---|
+| test-A | 15 416 | 63,0 | 69,2 % | 0,087 |
+| test-B | 5 498 | 61,9 | 66,1 % | 0,112 |
 
 ## Omezení
 
-Model hodnotí výrok v projevu, ne člověka. Na zlatém vzorku se měří stejně pro všechny kluby a rozptyl mezi kluby se uvádí.
-Učitel sám chybuje, takže shoda s učitelem neznamená správnost.
+- Učitel sám chybuje: s nezávislým rozhodčím (Qwen3-32B) se u všech šesti tříd shoduje jen ve 45–53 % projevů. Shoda s učitelem tedy neznamená správnost.
+- Proti ručním štítkům ani rozptyl mezi kluby zatím měřený není.
+- Model hodnotí výrok v projevu, ne člověka.
+
+## Licence a zdroje
+
+MIT jako základní model. Zdroj textu: Poslanecká sněmovna PČR, psp.cz. Kód a měření: https://github.com/lioilsources/PspData

@@ -4,6 +4,7 @@ Reads $PSP_DATA/det/scores.jsonl from score.py. Score s = P(bona fide); "flagged
 - check vs R7c (seed-32 segments): flagged share at the default 0.5, per group and form;
 - genuine speech: FPR at 0.5 by year × form × detector (aggregates only, no names);
 - thresholds giving FPR ≤ 1 % and ≤ 0.1 % on genuine parliament speech, TPR on the public spoof sets at them;
+- Czech synthetic speech (MLAAD) at the same thresholds, per TTS system, with FLEURS cs as genuine control;
 - K1: logistic calibration of logit(s) fitted on half the data (genuine split by sitting day, spoof by id hash),
   ECE (10 bins) on the other half.
 Writes recon/detector_calibration.json.
@@ -24,6 +25,9 @@ R7C = {"W2V2-AASIST": {"orig": 73.2, "aac128": 73.5}, "XLSR-SLS": {"orig": 14.3,
 # ~10 % bona fide: 479 of 4921 here, all with p_bona ≈ 1)
 BONA = ("bonafide", "bona-fide", "real", "0")
 SPOOF = ("spoof", "fake", "1")
+# evaluation only: never in the calibration fit (MLAAD is CC BY-NC, and it has to stay an unseen test)
+EVAL_ONLY = ("r7c", "mlaad_cs", "fleurs_cs")
+
 
 def logit(p):
     p = np.clip(np.asarray(p, dtype=np.float64), 1e-7, 1 - 1e-7)
@@ -52,7 +56,7 @@ def main():
     for r in rows:
         g[(r["set"], r["det"], r["form"])].append(r)
     out = {"score": "P(bona fide) from the detector's log-softmax; flagged = below threshold",
-           "check_r7c": {}, "genuine_fpr_default": {}, "thresholds": {}, "calibration": {}, "counts": {}}
+           "check_r7c": {}, "genuine_fpr_default": {}, "thresholds": {}, "czech_synthetic": {}, "calibration": {}, "counts": {}}
     for (s, d, f), rs in sorted(g.items()):
         out["counts"][f"{s}|{d}|{f}"] = len(rs)
     # check
@@ -95,12 +99,23 @@ def main():
                     if len(sc):
                         tp[sp] = {"tpr_pct": round(100 * float(np.mean(sc < t)), 2), "n_spoof": int(len(sc)),
                                   "own_bonafide_fpr_pct": round(100 * float(np.mean(gen < t)), 2) if len(gen) else None}
+                cs = g.get(("mlaad_cs", d, f), [])
+                if cs:
+                    by = collections.defaultdict(list)
+                    for r in cs:
+                        by[r["attack"]].append(r["p_bona"] < t)
+                    fl = [r["p_bona"] < t for r in g.get(("fleurs_cs", d, f), [])]
+                    out["czech_synthetic"].setdefault(f"{d}|{f}", {})[f"fpr_{fpr}"] = {
+                        "threshold": round(t, 6), "n_spoof": len(cs),
+                        "tpr_pct": round(100 * float(np.mean([r["p_bona"] < t for r in cs])), 2),
+                        "by_tts_pct": {k: round(100 * float(np.mean(v)), 1) for k, v in sorted(by.items())},
+                        "n_fleurs": len(fl), "fleurs_fpr_pct": round(100 * float(np.mean(fl)), 2) if fl else None}
                 th[f"fpr_{fpr}"] = {"threshold": round(t, 6), "spoof_sets": tp}
             out["thresholds"][f"{d}|{f}"] = th
         # K1: one logistic calibration per detector over all forms; y = 1 bona fide
         fit_x, fit_y, ev_x, ev_y = [], [], [], []
         for (s, dd, f), rs in g.items():
-            if dd != d or s == "r7c":
+            if dd != d or s in EVAL_ONLY:
                 continue
             for r in rs:
                 y = 1 if (s == "bona" or r["label"] in BONA) else 0
@@ -114,7 +129,7 @@ def main():
             cal = 1 / (1 + np.exp(-(a * logit(ev_x) + b)))
             out["calibration"][d] = {"formula": "P(bona fide) = 1 / (1 + exp(-(a * logit(s) + b)))", "a": round(a, 5), "b": round(b, 5),
                                      "fit_n": len(fit_y), "eval_n": len(ev_y), "ece_raw": ece(ev_x, ev_y), "ece_calibrated": ece(cal, ev_y)}
-    out["not_measured"] = ["Czech synthetic speech (MLAAD only after E4, own synthesis only after E5): TPR numbers are English spoof sets only",
+    out["not_measured"] = ["own Czech synthesis of parliament-like speech (E5)",
                            "per-speaker and per-gender FPR: needs speaker attribution of 2013ps/2017ps parts (H0)"]
     os.makedirs("recon", exist_ok=True)
     json.dump(out, open("recon/detector_calibration.json", "w"), indent=1, ensure_ascii=False)

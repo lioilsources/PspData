@@ -4,6 +4,8 @@ Genuine: the A0 bona fide sample (audio/bona/<id>.flac, 10 s, 48 kHz) in four fo
   orig (decoded as stored), aac128, opus24, band8k (8 kHz sample rate and back).
 Spoof sets (U13): SpeechAntiSpoofingBenchmarks/ASVspoof2019_LA (ODC-By) and /InTheWild (Apache-2.0),
 up to --per-set utterances each (seed 39), same four forms.
+Czech synthetic speech: MLAAD fake/cs (CC BY-NC 4.0, all 7 TTS systems; evaluation only), with genuine
+Czech outside parliament (FLEURS cs_cz train, CC BY 4.0, seed 39) as its control.
 Check: the 600 R7c segments (seed 32, ml/detector_fp selection) on orig MP3 and AAC 128.
 Detector input as in the cards: first 64 600 samples at 16 kHz (tile if shorter); output P(bona fide).
 Writes $PSP_DATA/det/scores.jsonl (one line per item × form × detector). Nothing is labelled fake.
@@ -120,6 +122,19 @@ def items_spoof(name, per_set, rng):
     return out, (list(rows[0].keys()) if rows else [])
 
 
+def items_mlaad():
+    root = os.path.join(DATA, "mlaad_cs", "fake", "cs")
+    files = sorted(glob.glob(os.path.join(root, "*", "*.wav")))
+    return [{"set": "mlaad_cs", "id": os.path.relpath(p, root), "src": p, "label": "spoof",
+             "attack": os.path.basename(os.path.dirname(p))} for p in files]
+
+
+def items_fleurs(n, seed=39):
+    files = sorted(glob.glob(os.path.join(DATA, "fleurs", "train_wav", "**", "*.wav"), recursive=True))
+    random.Random(seed).shuffle(files)
+    return [{"set": "fleurs_cs", "id": os.path.basename(p), "src": p, "label": "bonafide"} for p in files[:n]]
+
+
 def items_check():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "detector_fp"))
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -163,6 +178,8 @@ def main():
         return f
     groups["asvspoof2019_la"] = spoof("asvspoof2019_la")
     groups["inthewild"] = spoof("inthewild")
+    groups["mlaad_cs"] = lambda: (items_mlaad(), FORMS)
+    groups["fleurs_cs"] = lambda: (items_fleurs(2000), FORMS)
     os.makedirs(os.path.join(DATA, "det"), exist_ok=True)
     outp = os.path.join(DATA, "det", "scores.jsonl")
     done = set()
@@ -175,6 +192,8 @@ def main():
             if args.only and g not in args.only.split(","):
                 continue
             items, forms = fn()
+            if not items:
+                sys.exit(f"{g}: no input files")
             for kind in forms:
                 if stop["flag"]:
                     print("SIGTERM: stopping between blocks", flush=True)
@@ -200,7 +219,8 @@ def main():
                         out.write(json.dumps({**rec, "form": kind, "det": name, "p_bona": round(scores[name][j], 6)}) + "\n")
                 out.flush()
                 print(g, kind, len(ok), "of", len(items), flush=True)
-    json.dump(meta, open(os.path.join(DATA, "det", "spoof_meta.json"), "w"))
+    if meta:
+        json.dump(meta, open(os.path.join(DATA, "det", "spoof_meta.json"), "w"))
 
 
 if __name__ == "__main__":
