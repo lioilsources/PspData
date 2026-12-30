@@ -1,6 +1,6 @@
-# Kapitola pro T-MOBILE_L40S_REPORT: 20 let Poslanecké sněmovny na jedné L40S
+# Kapitola pro souhrnný report o L40S: 20 let Poslanecké sněmovny na jedné L40S
 
-Podklad pro `T-MOBILE_L40S_REPORT.md`; do repa TMobileSandbox ho přenese jeho session. Všechno běželo na jedné L40S (48 GB) ve frontě `qctl`, kterou s kartou sdílí další projekty. Dlouhé úlohy byly výplně: uhnou kratším úlohám a z checkpointu navážou. Cena je počítána při ~55 Kč za hodinu GPU.
+Podklad pro `L40S_REPORT.md`; do repa sandboxu ho přenese jeho session. Všechno běželo na jedné L40S (48 GB) ve frontě `qctl`, kterou s kartou sdílí další projekty. Dlouhé úlohy byly výplně: uhnou kratším úlohám a z checkpointu navážou. Cena je počítána při ~55 Kč za hodinu GPU.
 
 ## 1. Trénink na jedné kartě: Whisper na parlamentní češtině
 

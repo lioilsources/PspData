@@ -20,7 +20,7 @@ z `PSP_RECON_HANDOFF.md` (commit 354d852) a z karet modelů a datových sad na H
 
 ### 0.1 Stroj
 
-L40S VM v sandboxu T-Mobile: 1× NVIDIA L40S 46 GB, 8 vCPU, 23 GB RAM, Ubuntu 24.04, driver 595. Disky: `/srv` 63 GB volných (horké cache, HF váhy v `/srv/hf`), `/cold` 243 GB volných (data a výstupy; projekt má `/cold/datasets/psp` = `$PSP_DATA`). Sandbox je zatím bez limitu (H§15/5), ale je to dočasný stroj: každý model a index musí mít cestu na SPARK (ARM64) nebo JODU (x86_64, malý stroj) – §15.
+L40S VM v cloudovém sandboxu: 1× NVIDIA L40S 46 GB, 8 vCPU, 23 GB RAM, Ubuntu 24.04, driver 595. Disky: `/srv` 63 GB volných (horké cache, HF váhy v `/srv/hf`), `/cold` 243 GB volných (data a výstupy; projekt má `/cold/datasets/psp` = `$PSP_DATA`). Sandbox je zatím bez limitu (H§15/5), ale je to dočasný stroj: každý model a index musí mít cestu na SPARK (ARM64) nebo JODU (x86_64, malý stroj) – §15.
 
 **Úzká hrdla, se kterými plán počítá:** 8 vCPU (dekódování zvuku brzdí víc než GPU – mikrotesty měly vytížení GPU 4–21 %, H§8) a místo na `/cold` (§5.1).
 
@@ -28,9 +28,9 @@ L40S VM v sandboxu T-Mobile: 1× NVIDIA L40S 46 GB, 8 vCPU, 23 GB RAM, Ubuntu 24
 
 - GPU **jen přes `qctl`** (`~/bin/qctl add -` s JSON `{"name","kind":"cmd","profile","est_min","cmd"}`). Krátké úlohy mají přednost. **Každý trénink je výplň** (`"filler": true`): startuje ve volnu, na SIGTERM musí do 15 minut uložit checkpoint a skončit, po návratu do fronty pokračuje. Cizí úlohy nepřerušuj.
 - Profily: **off** = prázdná GPU pro vlastní proces (trénink, ASR, detektory, embeddingy přes sentence-transformers); **L** = Qwen3-30B-A3B-2507-FP8, kontext 4 096 (37 400 vstup / 4 300 výstup tok/s, H K.3); **A** = Qwen3-32B-FP8 (rozhodčí). Profily ostatních modelů viz U10.
-- Každý běh na GPU přes `psp gpulog --label <label> -- <příkaz>` (vzniká v plánu 1 §5.3; dokud neexistuje, použij `~/tmobile-sandbox/bench/gpu_log.sh` a `summarize.py` stejně jako `ml/run_microtests.sh`). Výsledek v `/srv/work/bench/results/<label>.json`.
+- Každý běh na GPU přes `psp gpulog --label <label> -- <příkaz>` (vzniká v plánu 1 §5.3; dokud neexistuje, použij `$L40S_REPO/bench/gpu_log.sh` a `summarize.py` stejně jako `ml/run_microtests.sh`). Výsledek v `/srv/work/bench/results/<label>.json`.
 - Dlouhé úlohy bez GPU (stahování, dekódování) pouštěj přes `nohup` s logem a PID v `run/` repa, ne přes `qctl`.
-- Před každým během přečti `~/tmobile-sandbox/MODEL_NOTES.md`, nová zjištění doplň.
+- Před každým během přečti `$L40S_REPO/MODEL_NOTES.md`, nová zjištění doplň.
 - Python jen pro ML: `ml/<úloha>/`, vlastní venv v `/cold/venvs/<úloha>` přes `uv` (sdílená `UV_CACHE_DIR`, `UV_LINK_MODE=hardlink`), spouštět `python -I`. Stahování, soupisy a skládání reportů jsou Go (`cmd/psp`). Žádné nové shell skripty.
 - Pasti z průzkumu (H§8): CTranslate2 potřebuje `libcublas.so.12` (nastav `LD_LIBRARY_PATH` na knihovny CUDA 12 z kol torch); `onnxruntime-gpu` drž na 1.22.0 (1.32 chce CUDA 13 a tiše spadne na CPU); každý skript musí odmítnout běh na CPU, když má běžet na GPU.
 - Datové sady z HF stahuj `hf download … --local-dir /cold/datasets/psp/<sada>`, ne do cache na `/srv`.
@@ -44,7 +44,7 @@ L40S VM v sandboxu T-Mobile: 1× NVIDIA L40S 46 GB, 8 vCPU, 23 GB RAM, Ubuntu 24
 
 Sedm use casů nad parlamentními daty jako samostatné úlohy pro L40S: každý má vlastní vstupy, čísla
 a report. Na rozdíl od plánu 1 tu nevzniká služba ani web. Vznikají **modely, indexy a měření**:
-pro report T-Mobile (trénink i dávková inference na jedné kartě) a pro Pravdoměr (styčné plochy S3–S6).
+pro souhrnný report o L40S (trénink i dávková inference na jedné kartě) a pro Pravdoměr (styčné plochy S3–S6).
 
 **Dolaďování** – čtyři tréninky a jedna kalibrace:
 
@@ -549,7 +549,7 @@ Sessions 1–3 běží souběžně s plánem 1. Soubory si nepřekážejí: tent
 ## 16. Reporty
 
 - `report/UC33.md`, `UC35.md`, `UC39.md` píše tento plán celé. Do `report/UC34.md`, `UC36.md`, `UC38.md` (zakládá je plán 1) přidává oddíl s plnou historií a doladěním; když soubor neexistuje, založí ho. Formát podle H K.5: nadpis s jedním číslem, jedna věta o nastavení, 3–5 odrážek s čísly (objem, čas, propustnost, vytížení GPU, VRAM, W, kWh, cena na jednotku při ~55 Kč/h, vady), řádek „Další kroky“.
-- **Kapitola do `T-MOBILE_L40S_REPORT.md`:** připrav `report/TMOBILE_PSP.md`; do repa `TMobileSandbox` ji přenese jeho session. Co tahle vlna ukazuje:
+- **Kapitola do `L40S_REPORT.md`:** připrav `report/L40S_PSP.md`; do repa sandboxu ji přenese jeho session. Co tahle vlna ukazuje:
   1. **Trénink na jedné kartě:** Whisper doladěný na 1 131 h parlamentní řeči, WER před a po, hodiny, kWh, cena.
   2. **Destilace:** velký model označí 20 let projevů, malý se to naučí; kolikrát je rychlejší a o kolik horší.
   3. **Dávková inference:** 340 tisíc projevů, tokeny/s, vytížení, kWh, cena na 1 000 projevů.
@@ -573,7 +573,7 @@ Sessions 1–3 běží souběžně s plánem 1. Soubory si nepřekážejí: tent
 | U7 | V jakém formátu načítá Whisper služba `asr` na SPARKu. | Dokumentace AiStacku a brokeru, dotaz přes Directora. Na SPARKu nic nespouštěj. | session 2 |
 | U8 | Rychlost stahování z LINDAT a případné limity. | Změř na prvním taru; jedno spojení. | session 1 |
 | U9 | Markup stenozáznamů 2006ps, 2010ps, 2013ps. | Vzorek 3 schůzí na období (§5.3). | session 4 |
-| U10 | Profily `qctl` a porty pro Qwen3.6-35B, Gemmu, Mistral, EuroLLM, Nemotron, Qwen3-8B. | Na VM `~/tmobile-sandbox/50_vllm/switch.sh`, compose soubory, `MODEL_NOTES.md`. Nový profil nezakládej bez Directora. | session 8 |
+| U10 | Profily `qctl` a porty pro Qwen3.6-35B, Gemmu, Mistral, EuroLLM, Nemotron, Qwen3-8B. | Na VM `$L40S_REPO/50_vllm/switch.sh`, compose soubory, `MODEL_NOTES.md`. Nový profil nezakládej bez Directora. | session 8 |
 | U11 | Aktuální API sentence-transformers pro `MatryoshkaLoss`, těžké negativy a prompty u Qwen3-Embedding. | Dokumentace sentence-transformers a karta modelu; nejdřív reprodukuj základní recall. | session 7 |
 | U12 | Rychlost a paměť ONNX int8 na 2 jádrech a 4 GB RAM (klasifikátor postoje, dotazový embedding). | Kontejner s limitem CPU a paměti na VM. | sessions 6, 7 |
 | U13 | Dostupnost a licence ASVspoof 2019 LA a In-the-Wild; zda MLAAD obsahuje `fake/cs` (karta to neuvádí, průzkum ano). | Stránky sad; u MLAAD jen čtení karty a výpisu souborů, bez stahování. | session 3 |
@@ -593,7 +593,7 @@ Sessions 1–3 běží souběžně s plánem 1. Soubory si nepřekážejí: tent
 - [ ] UC34: tabulka hledání, vektory v `index/`, oddíl v `report/UC34.md`.
 - [ ] UC38: tabulka modelů ve třech režimech, oddíl v `report/UC38.md`.
 - [ ] Každý model má `MODEL_CARD.md` s daty, licencemi a omezeními; nic není zveřejněno bez pokynu.
-- [ ] `report/TMOBILE_PSP.md` a `report/PRAVDOMER_EVAL_PSP.md` hotové; tabulka §15 odškrtaná.
+- [ ] `report/L40S_PSP.md` a `report/PRAVDOMER_EVAL_PSP.md` hotové; tabulka §15 odškrtaná.
 - [ ] Otevřené body U1–U15 mají odpověď v `recon/` nebo v PR; `MODEL_NOTES.md` doplněné.
 - [ ] V repu nejsou váhy modelů, zvuk, tajemství ani interní adresy.
 - [ ] Olin dostal seznam: co je hotové, jaká čísla vyšla, co čeká na E1–E9.

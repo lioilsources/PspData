@@ -66,7 +66,7 @@ func runGPULog(args []string) error {
 	dmon.Process.Signal(os.Interrupt)
 	dmon.Wait()
 	f.Close()
-	summ := exec.Command("python3", "-I", envOr("PSP_BENCH_SUMMARIZE", filepath.Join(os.Getenv("HOME"), "tmobile-sandbox/bench/summarize.py")), csv, "--label", label)
+	summ := exec.Command("python3", "-I", envOr("PSP_BENCH_SUMMARIZE", filepath.Join(os.Getenv("L40S_REPO"), "bench/summarize.py")), csv, "--label", label)
 	summ.Stdout, summ.Stderr = os.Stdout, os.Stderr
 	if err := summ.Run(); err != nil {
 		slog.Warn("summarize failed", "err", err)

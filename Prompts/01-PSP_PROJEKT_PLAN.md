@@ -24,7 +24,7 @@ a celou hloubkou archivu. Plány se nepřekrývají; hranici a předávané arte
 
 | Stroj | Role v tomto projektu |
 |---|---|
-| L40S VM (T-Mobile sandbox, x86_64, 1× L40S 46 GB, 8 vCPU, 23 GB RAM, Ubuntu 24.04) | jednorázová dávka: LLM průchod dvěma obdobími (§15). Trénování, zvuk a starší období jsou v plánu 2. Sandbox je zatím bez limitu (H§15/5), přesto je to dočasný stroj. |
+| L40S VM (cloudový sandbox, x86_64, 1× L40S 46 GB, 8 vCPU, 23 GB RAM, Ubuntu 24.04) | jednorázová dávka: LLM průchod dvěma obdobími (§15). Trénování, zvuk a starší období jsou v plánu 2. Sandbox je zatím bez limitu (H§15/5), přesto je to dočasný stroj. |
 | SPARK (DGX Spark, ARM64) | LLM pro denní přírůstky. **Jen přes spark-broker** (`sparkctl`, skill `spark-job`). |
 | JODA (NAS, x86_64, malý: počítej s 2 jádry a méně než 4 GB RAM) | trvalý provoz: služba `psp serve`, databáze, denní stahování. |
 | M2 (Mac) | vývoj, křížová kompilace, `sparkctl`, nasazení na JODU. |
@@ -36,8 +36,8 @@ Všechno, co vznikne na L40S, musí běžet na SPARKu a JODĚ (§17). Co tam nep
 - Výstupy a data na `/cold/datasets/psp` (`$PSP_DATA`), horké cache na `/srv` (HF váhy `/srv/hf`), venvy `/cold/venvs/<úloha>`. Volno: `/srv` 63 GB, `/cold` 243 GB.
 - GPU **jen přes `qctl`** (`~/bin/qctl add -` s JSON, `qctl ls`). `kind: cmd` přepne profil a spustí příkaz; exit 0 = hotovo. Krátké úlohy mají přednost podle `est_min`; úloha s `"filler": true` běží jen ve volnu a při SIGTERM musí uložit stav. Cizí úlohy nepřerušuj.
 - Profily, které tento plán používá: **L** = Qwen3-30B-A3B-Instruct-2507-FP8, kontext 4 096, dávkový (37 400 vstup / 4 300 výstup tok/s, H K.3); **A** = Qwen3-32B-FP8 (rozhodčí, ~250 tok/s). Porty a profil pro Qwen3.6-35B viz O2.
-- Každý běh na GPU se loguje (`~/tmobile-sandbox/bench/gpu_log.sh`, `bench/summarize.py` → `/srv/work/bench/results/<label>.json`). V tomto repu to obstará `psp gpulog` (§5.3).
-- Před každým během přečti `~/tmobile-sandbox/MODEL_NOTES.md`; nová zjištění tam doplň. Pasti, které se týkají nás: `json_schema` u každého dotazu ubere 40 % propustnosti (použij `json_object` a validuj v Go); 768 souběžných sekvencí vede k preempci (drž 512); pole bez horní meze délky model zacyklí (v promptu vždy „nejvýš N“ a v Go ořízni).
+- Každý běh na GPU se loguje (`$L40S_REPO/bench/gpu_log.sh`, `bench/summarize.py` → `/srv/work/bench/results/<label>.json`). V tomto repu to obstará `psp gpulog` (§5.3).
+- Před každým během přečti `$L40S_REPO/MODEL_NOTES.md`; nová zjištění tam doplň. Pasti, které se týkají nás: `json_schema` u každého dotazu ubere 40 % propustnosti (použij `json_object` a validuj v Go); 768 souběžných sekvencí vede k preempci (drž 512); pole bez horní meze délky model zacyklí (v promptu vždy „nejvýš N“ a v Go ořízni).
 - Tajemství jen v `.env` (není v gitu). Jen veřejná data.
 
 ### 0.3 Pravidla repa
@@ -64,7 +64,7 @@ Pravdoměru jako primární zdroj.
 
 - **Měřítko úspěchu** je přesnost verdiktů, pokrytí a čerstvost, ne čísla o GPU.
 - **L40S je jen výpočet:** archiv dvou období se zpracuje jednou, zhruba 3–4 hodiny GPU (§15). Pak stačí SPARK.
-- **Čísla UC** (UC34, UC36, UC38) tu zůstávají jako štítky dávek a reportů, aby šla čísla převzít do reportu pro T-Mobile. Ten skládá plán 2.
+- **Čísla UC** (UC34, UC36, UC38) tu zůstávají jako štítky dávek a reportů, aby šla čísla převzít do souhrnného reportu o L40S. Ten skládá plán 2.
 - **Vztah k Pravdoměru je obousměrný:** projekt mu dodává důkazy (S1, S2, S7) a fakta o světě od něj jednou převezme (§10.5).
 - **Co tu není:** ASR, klipy, detektory hlasu, dolaďování modelů a období před 2021ps. To je plán 2 (§14).
 
@@ -873,7 +873,7 @@ Session 2 a 4 mohou běžet souběžně po 1; 3 souběžně s nimi, jakmile exis
 ## 18. Reporty
 
 - `report/UC<n>.md` ve formátu z H K.5: nadpis s jedním číslem, jedna věta o nastavení, 3–5 odrážek s čísly (objem, čas, propustnost, vytížení GPU, VRAM, W, kWh, Wh a Kč na jednotku, vady), řádek „Další kroky“. Cena: ~55 Kč/h za celý systém (H příloha S).
-- Kapitolu do `T-MOBILE_L40S_REPORT.md` skládá plán 2. Odsud do ní jdou čísla z `report/UC34.md`, `UC36.md`, `UC38.md` a z `/srv/work/bench/results`.
+- Kapitolu do `L40S_REPORT.md` skládá plán 2. Odsud do ní jdou čísla z `report/UC34.md`, `UC36.md`, `UC38.md` a z `/srv/work/bench/results`.
 - **`PRAVDOMER_EVAL.md`:** čísla podle sloupce v §10.1. Zapisuje session `pravdomer-psp`; tady se jen připraví `report/PRAVDOMER_EVAL_PSP.md`.
 - `README.md` přepiš z „průzkum“ na popis projektu: co to je, jak spustit `sync → parse → index → serve`, zdroj a licence, zásady §4. `CLAUDE.md`: odkaz na tento plán, brána, odchylka od lang.md, nový User-Agent.
 
@@ -884,7 +884,7 @@ Session 2 a 4 mohou běžet souběžně po 1; 3 souběžně s nimi, jakmile exis
 | # | Co chybí | Jak to zjistit | Kdy |
 |---|---|---|---|
 | O1 | Jak poznat závěrečné hlasování o tisku. | `SELECT * FROM typ_stavu` a `typ_akce`; kandidát: řádky `hist` s `id_hlas`, jejichž přechod (`prechody.odkud → stavy.id_typ`) vychází ze stavu „3. čtení“. Na 20 náhodných tiscích (seed 1) porovnej s `hl_hlasovani.nazev_dlouhy` a s konečným stavem tisku. Když pokrytí zákonů se záznamem ve Sbírce vyjde pod 60 %, přidej záložní pravidlo: poslední hlasování s výsledkem `A`/`R` v bodu třetího čtení tisku. Postup a čísla do `recon/final_vote.json`. | session 1 |
-| O2 | Který profil `qctl` servíruje Qwen3.6-35B-A3B-FP8 a na jakých portech jsou LLM a embeddingy. | Na VM přečti `~/tmobile-sandbox/50_vllm/switch.sh`, compose soubory a `MODEL_NOTES.md`. Když profil není, pilot běž jen s profilem L a zapiš to. Nový profil nezakládej bez Directora. | session 3 |
+| O2 | Který profil `qctl` servíruje Qwen3.6-35B-A3B-FP8 a na jakých portech jsou LLM a embeddingy. | Na VM přečti `$L40S_REPO/50_vllm/switch.sh`, compose soubory a `MODEL_NOTES.md`. Když profil není, pilot běž jen s profilem L a zapiš to. Nový profil nezakládej bez Directora. | session 3 |
 | O3 | Má HTML živých částí 2025ps (bez ZIPu) stejný markup jako ZIP? | Stáhni 5 částí běžící schůze, pusť parser, porovnej podíl projevů s `id_source = href`. | session 1 |
 | O4 | Mění se části po zveřejnění (autorizace, opravy)? Jak často? | `recon/steno_changes.json` po 14 dnech denního provozu. | session 8 |
 | O5 | Vzory URL hlasování a historie tisku. | Najdi je v uložených popisných stránkách (`raw/pages`, k=1302 a k=1303; řetězce `hlasy.sqw?g=` a `historie.sqw?o=`). Stránku hlasování robotem nestahuj. | session 1 |
