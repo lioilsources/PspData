@@ -1,5 +1,5 @@
 # PSP_RECON_HANDOFF.md — průzkum otevřených dat PSP pro L40S (UC33–UC39)
-Datum průzkumu 7. 12. 2026 · běželo na L40S VM (T-Mobile Business Cloud sandbox, Ubuntu 24.04), rešerše a kód z Macu · commit repa PspData dcc4f98
+Datum průzkumu 7. 12. 2026 · běželo na L40S VM (pronajatý cloudový sandbox, Ubuntu 24.04), rešerše a kód z Macu · commit repa PspData dcc4f98
 
 Všechna čísla mají v závorce zdrojový soubor. Cesty `recon/…` jsou relativní k datovému adresáři `/cold/datasets/psp/` na VM; kopie všech `recon/*.json` je i v repu PspData (`recon/`).
 
@@ -12,7 +12,7 @@ repozitářů; všechno, co potřebuješ, je v tomto souboru. Co tu chybí, to n
 plánu jako otevřený bod s konkrétním krokem, jak to Opus zjistí.
 
 Úkol: napiš novou úplnou verzi PSP_PLAN.md, implementační plán UC33–UC39 pro Opus (Claude Code,
-Director + sub-sessions) na NVIDIA L40S 48 GB v sandboxu T-Mobile.
+Director + sub-sessions) na NVIDIA L40S 48 GB v cloudovém sandboxu.
 
 Jak má dokument vypadat:
 - Jeden samostatný soubor. Žádné přírůstky, žádné odkazy na jiné plány. Opus podle něj musí umět
@@ -35,7 +35,7 @@ Jak má dokument vypadat:
   Kde Pravdomat ještě nemá kód, navrhni kontrakt tak, aby ho šlo převzít beze změny.
 - Všechno, co vznikne na L40S, musí po skončení sandboxu běžet na Sparku (ARM64) a JODA.
   U každého modelu a indexu napiš formát a ověřovací krok na Sparku.
-- Kapitola pro T-MOBILE_L40S_REPORT.md: co tahle vlna ukazuje.
+- Kapitola pro L40S_REPORT.md: co tahle vlna ukazuje.
 - Mantinely: zásady Pravdomatu z přílohy K (§0.7) mají přednost; žádné klonování ani syntéza
   hlasů poslanců; stejné metriky pro všechny kluby; každé tvrzení o osobě s odkazem na
   stenozáznam nebo hlasování; „nenalezeno" znamená „nelze ověřit"; pravost klipu je
@@ -1291,8 +1291,8 @@ Jen fakta (recon/corpora.json, 57 záznamů; „ověřeno“ = viděno na primá
 - Index řečníků `rec` chybí pro 1996ps celé; pro 2017ps je přiřazení řečníka pořadím správné jen v 83 %.
 - P8 (zpoždění stenozáznamu) nezměřeno.
 - Sandbox: počet zbývajících dní **nezjištěno – doptat Olina** (příloha S).
-- **Číslování UC26–UC32 koliduje** s existujícími UC na stroji: `tmobile-sandbox/uc26` = BestBet, `uc27` = agenttune, `uc28`–`uc32` (ikony, emoji, frames, …) a plán 08 definuje UC29–UC31 jinak. Reporty `report/UC26.md` atd. by se přepsaly. → sekce 15, otázka 11. **Rozhodnuto (Olin, 7. 12.): PSP vlna je přečíslovaná na UC33–UC39** (UC26→UC33 … UC32→UC39, otázky Q26.x→Q33.x …).
-- Hub soubory `repos.yaml`, `downloads.yaml`, `gpu_windows.yaml` na stroji ani v TMobileSandbox **neexistují**; zápisy do hubu jsem neudělal (nevymýšlel jsem hub).
+- **Číslování UC26–UC32 koliduje** s existujícími UC na stroji: `$L40S_REPO/uc26` = BestBet, `uc27` = agenttune, `uc28`–`uc32` (ikony, emoji, frames, …) a plán 08 definuje UC29–UC31 jinak. Reporty `report/UC26.md` atd. by se přepsaly. → sekce 15, otázka 11. **Rozhodnuto (Olin, 7. 12.): PSP vlna je přečíslovaná na UC33–UC39** (UC26→UC33 … UC32→UC39, otázky Q26.x→Q33.x …).
+- Hub soubory `repos.yaml`, `downloads.yaml`, `gpu_windows.yaml` na stroji ani v repu sandboxu **neexistují**; zápisy do hubu jsem neudělal (nevymýšlel jsem hub).
 - Snapshot VM `psp-recon` a rsync na JODA **neproběhly** (pokyn Directora: čeká na Olina).
 - `/srv` (= `/data`) má 63 GB volno (90 %); plný archiv audia (~0,9 TB) se na VM nevejde ani na `/cold` (243 GB volno).
 - R7: první job `psp-r7` selhal (CUDA knihovny: CTranslate2 bez `libcublas.so.12`, onnxruntime-gpu 1.32 chce CUDA 13 → CPU fallback 23 min); opraveno a zopakováno jako `psp-r7c` a `psp-r7ab`. R7a 2018 jen jedna část – číslo nespolehlivé. R7b: předem zvolený akustický práh NCC 0,5 se ukázal nízký (cizí klipy 0,51–0,74), sestřihy nebyly od téhož řečníka. R7c: detektory přes ONNX; na Sparku (ARM64) by musely běžet z PyTorch `.pth` (Pravdoměr: ONNX na GB10 je riziko).
@@ -1301,7 +1301,7 @@ Jen fakta (recon/corpora.json, 57 záznamů; „ověřeno“ = viděno na primá
 
 Odpovědi doplní Olin. U každé otázky je moje doporučení z dat.
 
-1. **Který UC je hlavní demo pro T-Mobile?** Doporučení: UC33 zůstává nejměřitelnější (WER před/po), ale s výhradou licence delty (otázka 6) a existence `moravianai/CzechSpeech` (WER 1,8 % na ParCzech4Speech, CC BY-NC). Alternativa s jistými daty: UC34+UC35 (index + ověření citátu a klipu s časem v audiu). → **Olin: UC36** (řeč vs. hlasování; dřív UC29). Pozn. Opuse: UC36 nepotřebuje audio, stačí tabulky + stenozáznamy, které psp.cz povoluje.
+1. **Který UC je hlavní demo?** Doporučení: UC33 zůstává nejměřitelnější (WER před/po), ale s výhradou licence delty (otázka 6) a existence `moravianai/CzechSpeech` (WER 1,8 % na ParCzech4Speech, CC BY-NC). Alternativa s jistými daty: UC34+UC35 (index + ověření citátu a klipu s časem v audiu). → **Olin: UC36** (řeč vs. hlasování; dřív UC29). Pozn. Opuse: UC36 nepotřebuje audio, stačí tabulky + stenozáznamy, které psp.cz povoluje.
 2. **Jak hluboko do historie?** Doporučení: tabulky celé (77 MB), stenozáznamy od 2006ps (ZIPy 211 MB), audio od 2013ps (AudioPSP) + delta, pokud ji povolí odpověď 6. 2010ps audio jen přes psp.cz MP3. → **Olin: aktuální období 2025ps a jedno zpět (2021ps)**, ideálně.
 3. **Co smí být veřejné (repo, dataset, model, demo web)? Název repa?** Doporučení: repo s kódem veřejné (data PSP jen s uvedením zdroje), odvozený dataset jen metadata/odkazy, model podle licence trénovacích dat (CC0/CC BY ok, ne NC). Název `PspData` je pracovní. → **Olin: vše veřejné.** Návrh Opuse (Olin potvrdí): repo `lioilsources/PspData` veřejné, kód MIT; odvozená data (psp.sqlite, JSONL projevů, indexy) veřejně na Hugging Face s povinným uvedením zdroje „Poslanecká sněmovna PČR, psp.cz, datum zpracování“; modely jen z dat s licencí CC0/CC BY (ne NC), licence podle dat; demo web veřejný na olin.now.
 4. **UC36 a „tvrzení, ne lidi“:** Doporučení: jen důkazy po výrocích a agregace po klubech. → **Olin: zatím ano** – jen důkazy po výrocích a agregace po klubech.
@@ -1322,7 +1322,7 @@ Tohle jsou zvyklosti zavedené na L40S VM při předchozí práci (opraveno podl
 
 #### 0.1 Cíl
 Use casy nad veřejnými parlamentními daty, které na L40S ukážou trénink i dávkovou inferenci
-a dají čísla do reportu pro T-Mobile. Výsledky nejsou samoúčelné: hlavním odběratelem je
+a dají čísla do souhrnného reportu o L40S. Výsledky nejsou samoúčelné: hlavním odběratelem je
 **Pravdomat** (v repu „Pravdoměr“, §0.7), dál Tlumočník a Český dabing (ASR) a olin.now/business (hlídač legislativy).
 Zdroj dat: `https://www.psp.cz/sqw/hp.sqw?k=1300` („Data Poslanecké sněmovny a Senátu").
 
@@ -1331,7 +1331,7 @@ Zdroj dat: `https://www.psp.cz/sqw/hp.sqw?k=1300` („Data Poslanecké sněmovny
 | Položka | Hodnota |
 |---|---|
 | GPU | 1× NVIDIA L40S, 46 GB použitelných, Ada (sm_89), x86_64; driver 595.112.07 |
-| VM | KVM v T-Mobile Business Cloud (t-cloud.eu), Ubuntu 24.04, 8 vCPU, 23 GB RAM; disky: `/` 300 GB, `/data`=`/srv` 650 GB (90 % plno), `/cold` 1 TB Standard |
+| VM | KVM v pronajatém cloudu, Ubuntu 24.04, 8 vCPU, 23 GB RAM; disky: `/` 300 GB, `/data`=`/srv` 650 GB (90 % plno), `/cold` 1 TB Standard |
 | Přístup | jen přes VPN, bez veřejné IP |
 | Doma | DGX Spark (GB10, ARM64, 128 GB sdílené paměti), NAS JODA |
 | Sandbox | časově omezený; zbývající dny nezjištěny (příloha S) |
@@ -1339,12 +1339,12 @@ Zdroj dat: `https://www.psp.cz/sqw/hp.sqw?k=1300` („Data Poslanecké sněmovny
 #### 0.3 Pravidla
 - Výstupy jobů, datasety a výsledky na **`/cold/…`** (pro tento projekt `/cold/datasets/psp`); horké cache (HF váhy `/srv/hf`, venvy, comfy temp) na `/srv`. Malé nenahraditelné výsledky (reporty, metriky) i do `/srv/work/reports`. Denní záloha na JODA (cron 03:30) kryje `/srv/work`, `/cold` nejspíš ne. Snapshot VM po fázi jen na pokyn Olina.
 - GPU jen přes frontu **`qctl`** (`~/bin/qctl add -` s JSON, `qctl ls`); krátké úlohy první podle `est_min`, nic se nespouští mimo frontu a cizí úlohy se nepřerušují.
-- Každý běh na GPU se loguje: `~/tmobile-sandbox/bench/gpu_log.sh <label>` pustí na pozadí
+- Každý běh na GPU se loguje: `$L40S_REPO/bench/gpu_log.sh <label>` pustí na pozadí
   `nvidia-smi dmon -s pucvmt -d 1` do `/srv/work/bench/logs/<label>_<ts>.csv`;
-  `~/tmobile-sandbox/bench/summarize.py <csv> --label <label>` spočítá průměr a p95 vytížení, příkon, energii a čas
+  `$L40S_REPO/bench/summarize.py <csv> --label <label>` spočítá průměr a p95 vytížení, příkon, energii a čas
   do `/srv/work/bench/results/<label>.json`. Monitoring běží přes dcgm-exporter + Prometheus + Grafana.
-- Před každým během číst `tmobile-sandbox/MODEL_NOTES.md` a zjištění doplňovat tam.
-- Jen veřejná nebo vlastní data. Nic z firemních dat T-Mobile.
+- Před každým během číst `$L40S_REPO/MODEL_NOTES.md` a zjištění doplňovat tam.
+- Jen veřejná nebo vlastní data. Žádná firemní data.
 - Tajemství jen v `~/.env`, nikdy v repu ani v handoffu.
 - psp.cz: dodržovat `robots.txt` (zakazuje `/*.mp3$`, `/sqw/text/orig2.sqw`, `/doc/`), 1 požadavek/s, UA `PspData-recon/0.1 (+https://olin.now)`.
 - L40S je dočasný stroj. Všechno, co na něm vznikne (modely, indexy, databáze, služby), musí po
@@ -1358,7 +1358,7 @@ Zdroj dat: `https://www.psp.cz/sqw/hp.sqw?k=1300` („Data Poslanecké sněmovny
 /srv/work/bench/{logs,results}
 ```
 - Každý UC končí `report/UC<n>.md` + `bench/results/UC<n>_*.json`.
-- Souhrn pro zákazníka je `T-MOBILE_L40S_REPORT.md`; každá vlna do něj přidá kapitolu.
+- Souhrn je `L40S_REPORT.md`; každá vlna do něj přidá kapitolu.
 - Čísla UC26–UC32 měla navazovat na UC1–UC25, ale **UC26–UC32 už na stroji existují** (BestBet, agenttune, …) – číslování rozhodne Olin (sekce 15, otázka 11). **Rozhodnuto: PSP vlna = UC33–UC39.**
 
 #### 0.5 Director a hub
@@ -1407,7 +1407,7 @@ Další váhy v `/cold/models`: EuroLLM-22B-Instruct-2512, gemma-3-27b-it-FP8-dy
 
 Nové během průzkumu: `SpeechAntiSpoofingBenchmarks/W2V2-AASIST` (`w2v2-aasist.onnx`, 1,26 GB) a `SpeechAntiSpoofingBenchmarks/XLSR-SLS` (`xlsr-sls.onnx`, 1,36 GB). Venv `/cold/venvs/psp-recon` (6,8 GB: faster-whisper 1.2.1, torch 2.8.0+cu128, transformers 5.26.0, jiwer, onnxruntime-gpu 1.32.0).
 
-### K.3 Změřený throughput LLM na L40S (z `tmobile-sandbox/MODEL_NOTES.md`)
+### K.3 Změřený throughput LLM na L40S (z `$L40S_REPO/MODEL_NOTES.md`)
 
 | Model (vLLM) | Nastavení | Výsledek |
 |---|---|---|
@@ -1423,10 +1423,10 @@ Pasti z MODEL_NOTES: `json_schema` u každého dotazu −40 % propustnosti (lep�
 
 ### K.4 Fronta GPU a hub
 
-- GPU se plánuje **jen přes `qctl`** (systemd user služba na VM): `~/bin/qctl add -` s JSON `{"name","kind":"cmd"|"window","profile":"A|B|C|D|K|L|O|S|W|X|off","est_min","cmd"}`; `qctl ls`. Krátké úlohy první (podle `est_min`), výplně (`"filler": true`) jen do volna a s SIGTERM → checkpoint. Okna Pohádkomatu (3 h) běží nepřetržitě; cizí úlohy se nepřerušují. Výstupy jobů na `/cold/…`, horké cache na `/srv`. Logování GPU: `~/tmobile-sandbox/bench/gpu_log.sh <label>` → `/srv/work/bench/logs/<label>_<ts>.csv`, `bench/summarize.py <csv> --label <label>` → `/srv/work/bench/results/<label>.json`.
+- GPU se plánuje **jen přes `qctl`** (systemd user služba na VM): `~/bin/qctl add -` s JSON `{"name","kind":"cmd"|"window","profile":"A|B|C|D|K|L|O|S|W|X|off","est_min","cmd"}`; `qctl ls`. Krátké úlohy první (podle `est_min`), výplně (`"filler": true`) jen do volna a s SIGTERM → checkpoint. Okna Pohádkomatu (3 h) běží nepřetržitě; cizí úlohy se nepřerušují. Výstupy jobů na `/cold/…`, horké cache na `/srv`. Logování GPU: `$L40S_REPO/bench/gpu_log.sh <label>` → `/srv/work/bench/logs/<label>_<ts>.csv`, `bench/summarize.py <csv> --label <label>` → `/srv/work/bench/results/<label>.json`.
 - `repos.yaml` a `gpu_windows.yaml` (ani `downloads.yaml`) **neexistují** – rezervace GPU nahrazuje `qctl`, repa se evidují v Director session. Obsah tedy nelze vložit.
 
-### K.5 Vzor reportu (nejkratší existující, `tmobile-sandbox/reports/uc10-storyteller-styly.md`, doslova)
+### K.5 Vzor reportu (nejkratší existující, `$L40S_REPO/reports/uc10-storyteller-styly.md`, doslova)
 
 ````md
 # UC10 · Storyteller: 9 912 ilustrací (test vytrvalosti)
@@ -1443,7 +1443,7 @@ Další kroky: vizuální prompt bez věty děje + „no text“, dávka 2–4, 
 
 ### K.6 Rozdíly proti plánu (stroj a provedení)
 
-- `/data/datasets/psp` → **`/cold/datasets/psp`** (`/data` je surový svazek pro `/srv` a containerd, výstupy mají jít na `/cold`); `/data/models/hf` → **`/srv/hf`**; `/data/bench/{logs,results}` → **`/srv/work/bench/{logs,results}`**; `bench/gpu_log.sh` je v `~/tmobile-sandbox/bench/`.
+- `/data/datasets/psp` → **`/cold/datasets/psp`** (`/data` je surový svazek pro `/srv` a containerd, výstupy mají jít na `/cold`); `/data/models/hf` → **`/srv/hf`**; `/data/bench/{logs,results}` → **`/srv/work/bench/{logs,results}`**; `bench/gpu_log.sh` je v `$L40S_REPO/bench/`.
 - Denní rsync na JODA kryje `/srv/work` (cron 03:30), `/cold` nejspíš ne. Snapshot VM po fázi: v tomto průzkumu neproveden.
 - GPU rezervace: `qctl`, ne `gpu_windows.yaml`. Hub soubory neexistují.
 - Go na VM je `/usr/local/go/bin/go` (není v PATH ne-login shellu); binárka se křížově kompiluje na Macu.
@@ -1810,6 +1810,6 @@ Ukrajinštinu a ruštinu Canary/Parakeet pokrývají. Výsledek: Canary je v če
 ## Příloha S — stav sandboxu
 
 - VM běží (uptime 1 den 22 h k 7. 12. 2026 10:47), GPU obsazená frontou (Pohádkomat okna 3 h, naproti, …), průzkum běžel bez výpadku.
-- Sandbox zprovozněn 25. 10. 2026 a plánovaný na „~1 měsíc“ (provisioning plán, memory TMobileSandbox). K 7. 12. tedy běží ~6 týdnů. **Do kdy poběží a kolik dní zbývá: nezjištěno – doptat Olina** (sekce 15, otázka 5). Cena podle portálu ~40 000 Kč/měsíc (≈ 55 Kč/h) za celý systém.
+- Sandbox zprovozněn 25. 10. 2026 a plánovaný na „~1 měsíc“ (provisioning plán, paměť projektu). K 7. 12. tedy běží ~6 týdnů. **Do kdy poběží a kolik dní zbývá: nezjištěno – doptat Olina** (sekce 15, otázka 5). Pro výpočty se počítá ~55 Kč/h za celý systém.
 - Kde co běželo: R0–R6, R8 a R9 na L40S VM (síť, CPU, disk) a Macu (kód, rešerše R0b/R8); R7a–R7c na L40S jako qctl job `psp-r7` (profil `off`). Spark nepoužit.
 - Volné místo na konci: `/srv` 63 GB, `/cold` 243 GB.
