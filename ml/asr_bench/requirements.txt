@@ -1,0 +1,9 @@
+# venv /cold/venvs/asr (uv, torch from the cu128 index; CT2 needs libcublas.so.12 from the torch wheels)
+torch==2.9.*
+torchaudio==2.9.*
+transformers>=4.57,<5
+accelerate>=1.10
+faster-whisper==1.2.1
+jiwer>=4.0
+soundfile>=0.13
+numpy>=2.0

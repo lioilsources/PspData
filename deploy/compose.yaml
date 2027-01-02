@@ -1,0 +1,18 @@
+# Placeholders only; real values live in the private conventions (jodadeploy).
+services:
+  psp:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: pspdata:latest
+    restart: unless-stopped
+    environment:
+      PSP_PUBLIC_URL: ${PSP_PUBLIC_URL}        # e.g. https://psp.example
+      PSP_INTERNAL_TOKEN: ${PSP_INTERNAL_TOKEN}
+      PSP_FETCH_BUDGET_MB: "500"
+      TZ: Europe/Prague
+    volumes:
+      - ${PSP_DATA_DIR}:/data                   # dataset with psp.sqlite and app.sqlite
+    ports:
+      - "127.0.0.1:${PSP_PORT:-8080}:8080"
+    mem_limit: 1536m

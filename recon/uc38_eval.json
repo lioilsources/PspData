@@ -1,0 +1,106 @@
+{
+  "accuracy": 1,
+  "by_type": {
+    "T1": {
+      "N": 793,
+      "OK": 793,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T2": {
+      "N": 798,
+      "OK": 798,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T3": {
+      "N": 816,
+      "OK": 816,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T4": {
+      "N": 781,
+      "OK": 781,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T5": {
+      "N": 793,
+      "OK": 793,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T6": {
+      "N": 795,
+      "OK": 795,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T7": {
+      "N": 803,
+      "OK": 803,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T8": {
+      "N": 388,
+      "OK": 387,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 1,
+      "InvalidEvidence": 0
+    },
+    "T9": {
+      "N": 523,
+      "OK": 523,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    }
+  },
+  "failures": [
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000112",
+      "reason": "no_record",
+      "text": "Pavel Blažek vystoupil na 15. schůzi (2021ps) k bodu „Vládní návrh zákona o některých opatřeních v souvislosti s ozbrojeným konfliktem na území Ukrajiny vyvolaným invazí vojsk Ruské federace“."
+    }
+  ],
+  "gates": {
+    "accuracy_ge_0.99": true,
+    "false_refuted_0": true,
+    "invalid_evidence_0": true
+  },
+  "llm": false,
+  "prompt": "",
+  "seconds": 17.47,
+  "split": "test",
+  "total": {
+    "N": 6490,
+    "OK": 6489,
+    "FalseRefuted": 0,
+    "Flipped": 0,
+    "Unverifiable": 1,
+    "InvalidEvidence": 0
+  },
+  "unverifiable_reasons": {
+    "T8:no_record": 1
+  }
+}

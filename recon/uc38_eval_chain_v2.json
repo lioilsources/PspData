@@ -1,0 +1,325 @@
+{
+  "accuracy": 0.97,
+  "by_type": {
+    "T1": {
+      "N": 793,
+      "OK": 778,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 15,
+      "InvalidEvidence": 0
+    },
+    "T2": {
+      "N": 798,
+      "OK": 798,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T3": {
+      "N": 816,
+      "OK": 690,
+      "FalseRefuted": 0,
+      "Flipped": 1,
+      "Unverifiable": 125,
+      "InvalidEvidence": 0
+    },
+    "T4": {
+      "N": 781,
+      "OK": 763,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 18,
+      "InvalidEvidence": 0
+    },
+    "T5": {
+      "N": 793,
+      "OK": 792,
+      "FalseRefuted": 1,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T6": {
+      "N": 795,
+      "OK": 795,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    },
+    "T7": {
+      "N": 803,
+      "OK": 796,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 7,
+      "InvalidEvidence": 0
+    },
+    "T8": {
+      "N": 383,
+      "OK": 364,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 19,
+      "InvalidEvidence": 0
+    },
+    "T9": {
+      "N": 523,
+      "OK": 523,
+      "FalseRefuted": 0,
+      "Flipped": 0,
+      "Unverifiable": 0,
+      "InvalidEvidence": 0
+    }
+  },
+  "failures": [
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000043",
+      "reason": "ambiguous_person",
+      "text": "Poslankyně Lenka Martínková Španihelová hlasovala 13. 10. 2026 v hlasování č. 50 na 34. schůzi pro."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000264",
+      "reason": "ambiguous_person",
+      "text": "Poslankyně Irena Ferčíková Konečná hlasovala 10. 2. 2026 v hlasování č. 18 na 7. schůzi proti."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000281",
+      "reason": "ambiguous_person",
+      "text": "Poslankyně Irena Ferčíková Konečná hlasovala 3. 6. 2026 v hlasování č. 167 na 20. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000313",
+      "reason": "ambiguous_person",
+      "text": "Poslanec Matěj Ondřej Havel hlasoval 16. 2. 2022 v hlasování č. 16 na 9. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T1-000330",
+      "reason": "ambiguous_person",
+      "text": "Poslanec Matěj Ondřej Havel hlasoval 26. 8. 2022 v hlasování č. 28 na 33. schůzi pro."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T1-000347",
+      "reason": "ambiguous_person",
+      "text": "Poslanec Matěj Ondřej Havel hlasoval 17. 5. 2023 v hlasování č. 79 na 65. schůzi proti."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T3-000022",
+      "reason": "ambiguous_person",
+      "text": "Jozef Šoltész byl ke dni 3. 8. 1946 ve funkci předseda v orgánu Ústavodárné Národní shromáždění."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000023",
+      "reason": "ambiguous_person",
+      "text": "Ludovít Okánik byl ke dni 28. 12. 1918 ve funkci předseda v orgánu Výbor zemědělský."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T3-000040",
+      "reason": "ambiguous_person",
+      "text": "Jozef Sivák byl ke dni 6. 4. 1938 ve funkci předseda národního shromáždění v orgánu Poslanecká sněmovna."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000049",
+      "reason": "ambiguous_person",
+      "text": "Rudolf Beran byl ke dni 23. 3. 1919 ve funkci místopředseda výboru v orgánu Výbor pro potrestání válečných vinníků."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000057",
+      "reason": "ambiguous_person",
+      "text": "Marta Švecová byla ke dni 19. 10. 2022 ve funkci místopředseda v orgánu Rada Státního fondu kinematografie."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T3-000075",
+      "reason": "ambiguous_person",
+      "text": "Ivan Markovič byl ke dni 6. 4. 1937 ve funkci místopředseda národního shromáždění v orgánu Poslanecká sněmovna."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000080",
+      "reason": "ambiguous_person",
+      "text": "Jaroslava Pokorná Jermanová byla ke dni 19. 2. 2023 členkou poslaneckého klubu Nezařaz."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000082",
+      "reason": "ambiguous_club",
+      "text": "Jan Morava byl ke dni 29. 7. 2007 členem poslaneckého klubu Nez.-SZ."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000116",
+      "reason": "ambiguous_person",
+      "text": "Jana Zwyrtek Hamplová byla ke dni 3. 1. 2006 členkou poslaneckého klubu US-DEU."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T4-000145",
+      "reason": "ambiguous_person",
+      "text": "Hana Kordová Marvanová byla ke dni 31. 3. 1997 členkou poslaneckého klubu ODS."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T4-000171",
+      "reason": "ambiguous_club",
+      "text": "Přemysl Rabas byl ke dni 21. 9. 2006 členem poslaneckého klubu Nez.-SZ."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T4-000220",
+      "reason": "ambiguous_person",
+      "text": "Hana Aulická Jírovcová byla ke dni 22. 10. 2019 členkou poslaneckého klubu KDU-ČSL."
+    },
+    {
+      "gold": "supported",
+      "got": "refuted",
+      "id": "qa1-T5-000527",
+      "reason": "",
+      "text": "Sněmovní tisk č. 460 (1998ps) „Přepracovaný rozpočet FDM na rok 2000“ předložil navrhovatel FDM dne 5. 5. 2000."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000097",
+      "reason": "ambiguous_person",
+      "text": "Pavla Pivoňka Vaňková byla ve volebním období 2025ps zvolena ve volebním kraji Jihočeský."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T7-000258",
+      "reason": "ambiguous_person",
+      "text": "Irena Ferčíková Konečná byla ve volebním období 2025ps zvolena ve volebním kraji Plzeňský."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000445",
+      "reason": "ambiguous_person",
+      "text": "Augustin Karel Andrle Sylor byl ve volebním období 2013ps zvolen ve volebním kraji Pardubický."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T7-000665",
+      "reason": "ambiguous_person",
+      "text": "Jana Mračková Vildumetzová byla ve volebním období 2021ps zvolena ve volebním kraji Karlovarský."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T7-000668",
+      "reason": "ambiguous_person",
+      "text": "Zuzka Bebarová Rujbrová byla ve volebním období 2002ps zvolena ve volebním kraji Středočeský."
+    },
+    {
+      "gold": "refuted",
+      "got": "unverifiable",
+      "id": "qa1-T7-000752",
+      "reason": "ambiguous_person",
+      "text": "Hana Kordová Marvanová byla ve volebním období 2002ps zvolena ve volebním kraji Zlínský."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000053",
+      "reason": "ambiguous_person",
+      "text": "Jaroslava Pokorná Jermanová vystoupila na 35. schůzi (2021ps) k bodu „Vládní návrh zákona o vstupu a dovozu některých kulturních statků na celní území Evropské unie a o změně některých souvisejících zákonů“."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000074",
+      "reason": "ambiguous_person",
+      "text": "Michal Šalomoun vystoupil na 74. schůzi (2021ps) k bodu „Vládní návrh, kterým se předkládá Parlamentu České republiky k vyslovení souhlasu s ratifikací Smlouva mezi vládou České republiky a vládou Srílanské demokratické socialistické republiky o zamezení dvojímu zdanění v oboru daní z příjmu a o zabránění daňovému úniku a vyhýbání se daňové povinnosti, která byla podepsána v Kolombu dne 3. února 2023“."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000093",
+      "reason": "ambiguous_person",
+      "text": "Jozef Síkela vystoupil na 16. schůzi (2021ps) k bodu „Vládní návrh zákona, kterým se mění zákon č. 480/2004 Sb., o některých službách informační společnosti a o změně některých zákonů (zákon o některých službách informační společnosti), ve znění pozdějších předpisů“."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000112",
+      "reason": "no_record",
+      "text": "Pavel Blažek vystoupil na 15. schůzi (2021ps) k bodu „Vládní návrh zákona o některých opatřeních v souvislosti s ozbrojeným konfliktem na území Ukrajiny vyvolaným invazí vojsk Ruské federace“."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000127",
+      "reason": "ambiguous_person",
+      "text": "Zdeněk Nekula vystoupil na 45. schůzi (2021ps) k bodu „Dotační programy zemědělství pro rok 2023 poskytované podle § 1, § 2 a § 2d zákona č. 252/1997 Sb., o zemědělství, ve znění pozdějších předpisů“."
+    },
+    {
+      "gold": "supported",
+      "got": "unverifiable",
+      "id": "qa1-T8-000144",
+      "reason": "ambiguous_person",
+      "text": "Michal Šalomoun vystoupil na 74. schůzi (2021ps) k bodu „Vládní návrh, kterým se předkládají Parlamentu České republiky k vyslovení souhlasu s ratifikací nová příloha VI a změny přílohy II Protokolu o ochraně životního prostředí ke Smlouvě o Antarktidě, přijatých ve Stockholmu, Švédsko dne 17. června 2005 a v Baltimore, Spojené státy americké dne 17. dubna 2009“."
+    }
+  ],
+  "gates": {
+    "accuracy_ge_0.99": false,
+    "chain_accuracy_ge_0.90": true,
+    "chain_false_refuted_le_0.5pct": true,
+    "false_refuted_0": false,
+    "invalid_evidence_0": true
+  },
+  "llm": true,
+  "prompt": "struct-v2",
+  "seconds": 38.09,
+  "split": "test",
+  "total": {
+    "N": 6485,
+    "OK": 6299,
+    "FalseRefuted": 1,
+    "Flipped": 1,
+    "Unverifiable": 184,
+    "InvalidEvidence": 0
+  },
+  "unverifiable_reasons": {
+    "T1:ambiguous_person": 15,
+    "T3:ambiguous_person": 118,
+    "T3:no_record": 7,
+    "T4:ambiguous_club": 4,
+    "T4:ambiguous_person": 14,
+    "T7:ambiguous_person": 7,
+    "T8:ambiguous_person": 18,
+    "T8:no_record": 1
+  }
+}

@@ -1,0 +1,6 @@
+# venv /cold/venvs/stance (uv, torch from the cu128 index; onnxruntime CPU for the U12 measurement)
+torch==2.9.*
+transformers>=4.57,<5
+onnx>=1.17
+onnxruntime==1.22.0
+numpy>=2.0

@@ -112,6 +112,24 @@ func norm(s string) string {
 // ParsePart parses one part file (raw cp1250 bytes).
 func ParsePart(raw []byte) Part {
 	p := parsePart(raw)
+	if p.Chars == 0 {
+		// 2006ps markup: the text sits inside a layout table cell; the content region is
+		// delimited by <!-- eh --> … <!-- sf -->. Parse only that region.
+		src := Decode(raw)
+		if i := strings.Index(src, "<!-- eh -->"); i >= 0 {
+			if j := strings.Index(src[i:], "<!-- sf -->"); j > 0 {
+				start := ""
+				if m := reSttm.FindString(src); m != "" {
+					start = m
+				}
+				inner := "<html><body>" + start + src[i+len("<!-- eh -->"):i+j] + "</body></html>"
+				enc, err := charmap.Windows1250.NewEncoder().String(inner)
+				if err == nil {
+					p = parsePart([]byte(enc))
+				}
+			}
+		}
+	}
 	k := 0
 	for i := range p.Speeches {
 		if p.Speeches[i].Aname == -1 {

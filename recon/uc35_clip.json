@@ -1,0 +1,76 @@
+{
+ "turbo": {
+  "thresholds": {
+   "ncc_match": 0.85,
+   "splice_offset_s": 2.0
+  },
+  "groups": {
+   "faithful": {
+    "n": 300,
+    "found_pct": 95.0,
+    "seconds_median": 0.176,
+    "by_transform_pct": {
+     "aac128": 90.0,
+     "aac64": 98.0,
+     "mp3_64_16k": 96.0,
+     "opus24": 98.0,
+     "band8k": 94.0,
+     "gain-12db": 94.0
+    },
+    "offset_error_median_s": 0.0,
+    "flagged_as_splice_pct": 1.7
+   },
+   "short": {
+    "n": 100,
+    "found_pct": 83.0,
+    "seconds_median": 0.103,
+    "by_transform_pct": {
+     "aac128_5s": 72.0,
+     "aac128_10s": 94.0
+    },
+    "offset_error_median_s": 0.0,
+    "flagged_as_splice_pct": 0.0
+   },
+   "speed": {
+    "n": 60,
+    "found_pct": 78.3,
+    "seconds_median": 0.291,
+    "by_transform_pct": {
+     "atempo_1.03": 83.3,
+     "atempo_0.97": 73.3
+    },
+    "offset_error_median_s": 0.01,
+    "flagged_as_splice_pct": 28.3
+   },
+   "noise": {
+    "n": 60,
+    "found_pct": 88.3,
+    "seconds_median": 0.179,
+    "by_transform_pct": {
+     "babble_10db": 86.7,
+     "pink_15db": 90.0
+    },
+    "offset_error_median_s": 0.0,
+    "flagged_as_splice_pct": 18.3
+   },
+   "splice": {
+    "n": 100,
+    "found_pct": 82.0,
+    "seconds_median": 0.282,
+    "by_transform_pct": {
+     "aac128": 82.0
+    },
+    "flagged_as_splice_pct": 76.0
+   },
+   "foreign": {
+    "n": 100,
+    "rejected_pct": 100.0,
+    "seconds_median": 1.868,
+    "by_transform_pct": {
+     "aac128": 100.0
+    },
+    "flagged_as_splice_pct": 0.0
+   }
+  }
+ }
+}

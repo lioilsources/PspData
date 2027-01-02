@@ -1,0 +1,20 @@
+{
+ "train_segments_on_disk": 460000,
+ "train_hours_on_disk_x100": 75837,
+ "drop_wav2vec": 24537,
+ "drop_duration": 27419,
+ "hours_after_filters_x100": 73268,
+ "train_items_pc4s": 272975,
+ "merged_items": 87500,
+ "fleurs_train_files": 2811,
+ "fleurs_hours_x100": 844,
+ "train_items_total": 281408,
+ "train_hours_total": 758.0,
+ "heldout_speakers": 59,
+ "wav2vec_threshold": 0.009259259259259259,
+ "sha256": {
+  "train.jsonl": "a41ce2c49147563bfb44fc2fec9b658884be343d5f391f26e3c31d61e54efbd0",
+  "dev.jsonl": "681885a1bf1734decb4fe73b76fb5835fec6709ab64f6e8dc94b3da30093f304"
+ },
+ "voxpopuli": "not mixed (U5 open); FLEURS cs_cz train CC BY 4.0 mixed 3x"
+}

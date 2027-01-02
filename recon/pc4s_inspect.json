@@ -1,0 +1,180 @@
+{
+ "dev": {
+  "segments": 11434,
+  "hours": 20.65
+ },
+ "test": {
+  "segments": 5123,
+  "hours": 10.15
+ },
+ "card": {
+  "dev": [
+   5094,
+   10.14
+  ],
+  "test": [
+   11379,
+   20.63
+  ],
+  "train": [
+   682254,
+   1131
+  ]
+ },
+ "audio_ext": [
+  [
+   "flac",
+   11434
+  ]
+ ],
+ "sample_rate": 48000,
+ "key_example": "0000000000",
+ "fields": [
+  "align_edit_dist_max",
+  "dur",
+  "end_token_id",
+  "key",
+  "n_numbers",
+  "n_true_words",
+  "rec_text",
+  "seg_edit_dist",
+  "speaker",
+  "speaker_text_cnt",
+  "start_token_id",
+  "tar",
+  "true_char_avg_dur",
+  "true_text",
+  "vert",
+  "wav2vec_rec",
+  "wav2vec_rec_edit_dist"
+ ],
+ "dev_adjacent_pairs_in_tar_order": 6093,
+ "dev_adjacent_pct": 53.3,
+ "token_id_example": [
+  "ps2013-004-02-004-031.u2.p2.s2.w1",
+  "ps2013-004-02-004-031.u2.p2.s2.w21"
+ ],
+ "dev_quantiles": {
+  "seg_edit_dist": {
+   "0.5": 0.0,
+   "0.9": 4.0,
+   "0.95": 6.0,
+   "0.99": 9.0
+  },
+  "align_edit_dist_max": {
+   "0.5": 0.0,
+   "0.9": 2.0,
+   "0.95": 2.0,
+   "0.99": 4.0
+  },
+  "wav2vec_rec_edit_dist": {
+   "0.5": 0.125,
+   "0.9": 0.22598870056497175,
+   "0.95": 0.2727272727272727,
+   "0.99": 0.35
+  }
+ },
+ "U3_threshold_wav2vec_ratio_p95": 0.009259259259259259,
+ "U3_dropped_examples": [
+  {
+   "true_text": "Dobrý den vám všem.",
+   "wav2vec_rec": "dobrýdon vam šem",
+   "dur": 1.620999999999981
+  },
+  {
+   "true_text": "A má další otázka.",
+   "wav2vec_rec": "ma dalši otazka",
+   "dur": 1.3210000000000264
+  },
+  {
+   "true_text": "A měla pravdu.",
+   "wav2vec_rec": "měla pravd",
+   "dur": 0.7000000000000455
+  },
+  {
+   "true_text": "Jsme tu k ničemu vlastně.",
+   "wav2vec_rec": "vetuvničemu vlastně",
+   "dur": 1.320999999999998
+  },
+  {
+   "true_text": "Jsem pro přilby.",
+   "wav2vec_rec": "sajem pro přilbi",
+   "dur": 1.1610000000000014
+  },
+  {
+   "true_text": "Prosím, mohl byste...?",
+   "wav2vec_rec": "rosimm mohl bsted",
+   "dur": 1.6399999999999864
+  },
+  {
+   "true_text": "Co můžeme udělat?",
+   "wav2vec_rec": "o mužeme audělat",
+   "dur": 0.9609999999999559
+  },
+  {
+   "true_text": "On totiž nemůže.",
+   "wav2vec_rec": "om totiž nemluže",
+   "dur": 1.3009999999999877
+  },
+  {
+   "true_text": "Děkuji za slovo, paní předsedající.",
+   "wav2vec_rec": "jakojiš zaslovo paň předsedaici o",
+   "dur": 2.301999999999964
+  },
+  {
+   "true_text": "Děkuji za slovo.",
+   "wav2vec_rec": "eklujiš za slovo",
+   "dur": 1.6410000000000764
+  },
+  {
+   "true_text": "Kýváte hlavou.",
+   "wav2vec_rec": "tivete hlavu",
+   "dur": 1.099999999999909
+  },
+  {
+   "true_text": "Já myslím, že ne.",
+   "wav2vec_rec": "ja myslim žene",
+   "dur": 1.0410000000000537
+  },
+  {
+   "true_text": "Děkuji za slovo.",
+   "wav2vec_rec": "ěkuji za slovoha",
+   "dur": 1.32000000000005
+  },
+  {
+   "true_text": "Dobrý den, kolegyně a kolegové.",
+   "wav2vec_rec": "dobrý den kology nějakolegovem měly",
+   "dur": 2.0609999999999786
+  },
+  {
+   "true_text": "Děkuju.",
+   "wav2vec_rec": "děkujl",
+   "dur": 0.6999999999999886
+  },
+  {
+   "true_text": "A to doslova.",
+   "wav2vec_rec": "to doslova",
+   "dur": 0.6800000000000068
+  },
+  {
+   "true_text": "To doufám, že ne.",
+   "wav2vec_rec": "todufam že ne",
+   "dur": 1.0
+  },
+  {
+   "true_text": "My jsme si ji zvolili.",
+   "wav2vec_rec": "jsme si zvolilý",
+   "dur": 1.1809999999999832
+  },
+  {
+   "true_text": "Jim nic jiného nezbývalo.",
+   "wav2vec_rec": "jevnicj neho n nezbývalo",
+   "dur": 1.9809999999999945
+  },
+  {
+   "true_text": "Bylo to pravděpodobné, říká mi kolega.",
+   "wav2vec_rec": "toto bylo to pravděvhodomnem řika měni kolega",
+   "dur": 2.9819999999999993
+  }
+ ]
+}

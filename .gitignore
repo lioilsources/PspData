@@ -4,3 +4,4 @@ bin/
 run/
 __pycache__/
 .venv/
+/psp

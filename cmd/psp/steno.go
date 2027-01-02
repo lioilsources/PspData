@@ -19,7 +19,7 @@ import (
 )
 
 func init() {
-	register("steno", "steno [sample|sizes|parse|all]: steno ZIP sizes per period (HEAD), sample meetings, parser → recon/steno.json", runSteno)
+	register("steno", "steno fetch [--obdobi 2021ps,2025ps] [--recheck-days 14]: meeting ZIPs, parts of running meetings, audio day indexes; recon modes: sample|sizes|parse|all", runSteno)
 }
 
 type stenoZip struct {
@@ -59,6 +59,9 @@ func runSteno(args []string) error {
 	mode := "all"
 	if len(args) > 0 {
 		mode = args[0]
+	}
+	if mode == "fetch" {
+		return runStenoFetch(args[1:])
 	}
 	if mode == "sample" || mode == "all" {
 		if err := stenoSample(); err != nil {

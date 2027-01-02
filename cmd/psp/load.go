@@ -33,8 +33,10 @@ func sqlType(doc string) string {
 	return "TEXT"
 }
 
-func openDB() (*sql.DB, error) {
-	db, err := sql.Open("sqlite", P("psp.sqlite")+"?_pragma=journal_mode(OFF)&_pragma=synchronous(OFF)&_pragma=cache_size(-200000)")
+func openDB() (*sql.DB, error) { return openPSP(P("psp.sqlite")) }
+
+func openPSP(path string) (*sql.DB, error) {
+	db, err := sql.Open("sqlite", path+"?_pragma=journal_mode(OFF)&_pragma=synchronous(OFF)&_pragma=cache_size(-200000)")
 	if err != nil {
 		return nil, err
 	}
@@ -51,8 +53,10 @@ func runLoad(args []string) error {
 	for _, t := range sc.Tables {
 		tables[t.Name] = t
 	}
-	os.Remove(P("psp.sqlite"))
-	db, err := openDB()
+	// build next to the live mirror and swap only after success
+	next := P("psp.sqlite.new")
+	os.Remove(next)
+	db, err := openPSP(next)
 	if err != nil {
 		return err
 	}
@@ -161,7 +165,16 @@ func runLoad(args []string) error {
 			fmt.Fprintln(os.Stderr, "index:", q, err)
 		}
 	}
+	if err := buildHelpers(db); err != nil {
+		return err
+	}
 	db.Exec("ANALYZE")
+	if err := db.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(next, P("psp.sqlite")); err != nil {
+		return fmt.Errorf("swap psp.sqlite: %w", err)
+	}
 	return writeJSON(P("recon", "load.json"), map[string]any{"rows_per_table": summary, "assumed_table_mapping": assumedTables,
 		"note": "omluvy.unl and zmatecne.unl are identical in every hl-*.zip and loaded once; _period = period from hlXXXX file name; _src = zip/file"})
 }

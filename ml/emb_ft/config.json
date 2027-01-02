@@ -1,0 +1,15 @@
+{
+  "base": "Qwen/Qwen3-Embedding-0.6B",
+  "out": "models/emb-psp/run",
+  "lr": 1e-05,
+  "batch": 32,
+  "dims": [
+    1024,
+    512,
+    256
+  ],
+  "warmup": 100,
+  "eval_every": 500,
+  "save_every": 500,
+  "note": "batch 64 (64 queries + 448 documents x 512 tokens) ran out of 44 GB on the L40S; 32 keeps 6 hard negatives per query"
+}

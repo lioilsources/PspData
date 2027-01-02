@@ -18,7 +18,7 @@ import (
 )
 
 func init() {
-	register("audio", "audio [calendars|days|lindat|sample|probe]: audio index, LINDAT metadata, sample via AudioPSP (psp.cz MP3 is disallowed by robots.txt) → recon/audio*.json", runAudio)
+	register("audio", "audio [calendars|days|lindat|sample|probe|plan|tar NAME]: audio index, LINDAT metadata, sample via AudioPSP (psp.cz MP3 is disallowed by robots.txt) → recon/audio*.json", runAudio)
 }
 
 type audioDay struct {
@@ -60,6 +60,9 @@ func runAudio(args []string) error {
 	}
 	if f, ok := steps[mode]; ok {
 		return f()
+	}
+	if mode == "plan" || mode == "tar" {
+		return audioPassCmd(args)
 	}
 	return fmt.Errorf("unknown mode %s", mode)
 }

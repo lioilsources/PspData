@@ -149,37 +149,8 @@ func runLinks(args []string) error {
 		}
 	}
 	fmt.Println("integrity done", time.Since(t0))
-	// helper tables
-	setup := []string{
-		`CREATE INDEX IF NOT EXISTS i_hist_hlas ON hist(id_hlas)`,
-		`CREATE INDEX IF NOT EXISTS i_bod_sch ON bod_schuze(id_schuze)`,
-		`CREATE INDEX IF NOT EXISTS i_po_os ON poslanec(id_osoba, id_obdobi)`,
-		`DROP TABLE IF EXISTS x_schuze`,
-		`CREATE TABLE x_schuze AS SELECT id_schuze, id_org, "schůze" AS schuze FROM schuze WHERE pozvanka IS NULL`,
-		`CREATE INDEX x_s1 ON x_schuze(id_org, schuze)`,
-		`DROP TABLE IF EXISTS x_bod`,
-		`CREATE TABLE x_bod AS SELECT b.id_bod, b.id_schuze, b.bod, b.id_tisk, b.id_sd, b.id_typ, s.id_org, s.schuze FROM bod_schuze b JOIN x_schuze s USING(id_schuze) WHERE b.pozvanka IS NULL`,
-		`CREATE INDEX x_b1 ON x_bod(id_org, schuze, bod)`, `CREATE INDEX x_b2 ON x_bod(id_bod)`,
-		// vote → bod → tisk (via number of bod within the same meeting)
-		`DROP TABLE IF EXISTS x_vote_tisk`,
-		`CREATE TABLE x_vote_tisk AS SELECT h.id_hlasovani, h.id_organ, h.bod AS bod_no, b.id_bod, b.id_tisk, (SELECT max(hi.id_tisk) FROM hist hi WHERE hi.id_hlas = h.id_hlasovani) AS hist_tisk
-		 FROM hl_hlasovani h LEFT JOIN x_bod b ON b.id_org = h.id_organ AND b.schuze = h.schuze AND b.bod = h.bod AND h.bod > 0`,
-		`CREATE INDEX x_vt ON x_vote_tisk(id_hlasovani)`,
-		// speech → bod → tisk
-		`DROP TABLE IF EXISTS x_speech`,
-		`CREATE TABLE x_speech AS SELECT r.rowid AS rid, r.id_steno, r.id_osoba, r.aname, r.id_bod, r.druh, s.id_org, s.schuze, s.turn, s.od_steno, b.id_tisk
-		 FROM rec r JOIN steno s USING(id_steno) LEFT JOIN (SELECT DISTINCT id_bod, id_tisk FROM x_bod) b ON b.id_bod = r.id_bod AND r.id_bod > 0`,
-		`CREATE INDEX x_sp1 ON x_speech(id_org)`, `CREATE INDEX x_sp2 ON x_speech(id_osoba)`,
-		// club memberships with ISO dates
-		`DROP TABLE IF EXISTS x_klub`,
-		`CREATE TABLE x_klub AS SELECT z.id_osoba, z.id_of AS id_klub, o.organ_id_organ AS id_obdobi, substr(z.od_o,1,10) AS od, coalesce(substr(z.do_o,1,10),'9999-12-31') AS do
-		 FROM zarazeni z JOIN organy o ON o.id_organ = z.id_of WHERE z.cl_funkce = 0 AND o.id_typ_organu = 1`,
-		`CREATE INDEX x_k1 ON x_klub(id_osoba, od, do)`,
-	}
-	for _, q := range setup {
-		if _, err := db.Exec(q); err != nil {
-			return fmt.Errorf("%w\n%s", err, q)
-		}
+	if err := buildHelpers(db); err != nil {
+		return err
 	}
 	fmt.Println("setup done", time.Since(t0))
 	var cov []map[string]any

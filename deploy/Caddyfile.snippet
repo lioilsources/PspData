@@ -1,0 +1,13 @@
+# Add to the host's Caddyfile; PSP_HOST and PSP_PORT come from the private configuration.
+{$PSP_HOST} {
+	encode zstd gzip
+	@internal path /internal/*
+	# the internal LLM queue is reachable only from the private network
+	handle @internal {
+		@lan remote_ip private_ranges
+		reverse_proxy @lan 127.0.0.1:{$PSP_PORT}
+		respond 403
+	}
+	reverse_proxy 127.0.0.1:{$PSP_PORT}
+	header -Server
+}
